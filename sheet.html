@@ -2523,8 +2523,83 @@ function openFolderView(folderId, pushHist) {
   });
 
   sheets.forEach(s => grid.appendChild(buildItemCard(s)));
+  fv.appendChild(fvSearchBar(folderId, grid));
   fv.appendChild(grid);
   renderTree();
+}
+
+/* ── 폴더 안 검색: 현재 폴더와 하위 폴더의 카드 제목·본문 (2026-11-29) ── */
+const _fvTextCache = {};
+function fvCardText(s) {
+  const key = s.id, stamp = s.updated || 0;
+  const c = _fvTextCache[key];
+  if (c && c.stamp === stamp) return c.text;
+  let t = '';
+  try {
+    const d = loadSheetData(s.id);
+    if (d) {
+      t = typeof d.html === 'string' ? d.html : JSON.stringify(d);
+      t = t.replace(/data:[a-z]+\/[a-z0-9.+-]+;base64,[A-Za-z0-9+\/=]+/gi, ' ')
+           .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
+           .replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&amp;|&lt;|&gt;|&quot;|\\n|\\"/g, ' ').replace(/\s+/g, ' ');
+      if (t.length > 400000) t = t.slice(0, 400000);
+    }
+  } catch (_) {}
+  _fvTextCache[key] = { stamp, text: t, low: t.toLowerCase() };
+  return t;
+}
+function fvSubtreeFolderIds(folderId) {
+  const out = [folderId || null]; let i = 0;
+  while (i < out.length) { const cur = out[i++]; meta.folders.forEach(f => { if ((f.parent || null) === cur && !out.includes(f.id)) out.push(f.id); }); }
+  return out;
+}
+function fvSearchBar(folderId, grid) {
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'display:flex;gap:8px;align-items:center;margin:0 0 12px;flex-wrap:wrap';
+  const inp = document.createElement('input');
+  inp.type = 'search'; inp.placeholder = '🔍 이 폴더 안에서 검색 — 제목·본문 (띄어쓰기 = 모두 포함)'; inp.autocomplete = 'off';
+  inp.style.cssText = 'flex:1;min-width:200px;font-size:16px;padding:8px 12px;border:1px solid var(--border,#d8dce6);border-radius:10px;background:var(--panel,#fff);color:inherit';
+  const info = document.createElement('span'); info.style.cssText = 'font-size:12.5px;color:var(--text-dim,#6b7280)';
+  const res = document.createElement('div'); res.className = 'folder-grid'; res.style.display = 'none';
+  wrap.append(inp, info);
+  const holder = document.createElement('div'); holder.append(wrap, res);
+  const esc = x => String(x).replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]));
+  let timer = null;
+  const run = () => {
+    const q = inp.value.trim().toLowerCase();
+    if (!q) { res.style.display = 'none'; res.innerHTML = ''; grid.style.display = ''; info.textContent = ''; return; }
+    const terms = q.split(/\s+/).filter(Boolean);
+    const fids = fvSubtreeFolderIds(folderId);
+    const hits = [];
+    meta.sheets.forEach(s => {
+      if (!fids.includes(s.folder || null)) return;
+      const name = (s.name || '').toLowerCase();
+      fvCardText(s); const low = (_fvTextCache[s.id] || {}).low || '';
+      if (!terms.every(t => name.includes(t) || low.includes(t))) return;
+      const inTitle = terms.every(t => name.includes(t));
+      let snip = '';
+      const bt = terms.find(t => low.includes(t));
+      if (bt) { const txt = _fvTextCache[s.id].text, i = low.indexOf(bt), a0 = Math.max(0, i - 50), b0 = Math.min(txt.length, i + bt.length + 90);
+        snip = (a0 > 0 ? '…' : '') + esc(txt.slice(a0, i)) + '<mark>' + esc(txt.slice(i, i + bt.length)) + '</mark>' + esc(txt.slice(i + bt.length, b0)) + (b0 < txt.length ? '…' : ''); }
+      hits.push({ s, inTitle, snip });
+    });
+    hits.sort((x, y) => (y.inTitle - x.inTitle) || ((y.s.updated || 0) - (x.s.updated || 0)));
+    res.innerHTML = ''; grid.style.display = 'none'; res.style.display = '';
+    const MAX = 40;
+    hits.slice(0, MAX).forEach(h => {
+      const card = buildItemCard(h.s);
+      const extra = document.createElement('div');
+      extra.style.cssText = 'font-size:12.5px;line-height:1.5;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border,#d8dce6);color:var(--text-dim,#6b7280);white-space:normal;word-break:break-all';
+      const where = (h.s.folder || null) !== (folderId || null) ? '<div style="font-size:11.5px;margin-bottom:3px">📂 ' + esc(folderPath(h.s.folder)) + '</div>' : '';
+      extra.innerHTML = where + (h.snip ? '<div>' + h.snip + '</div>' : (h.inTitle ? '<div>제목 일치</div>' : ''));
+      card.appendChild(extra); res.appendChild(card);
+    });
+    if (!hits.length) res.innerHTML = '<div class="empty-tip" style="padding:40px 20px;grid-column:1/-1">검색 결과가 없어요.</div>';
+    info.textContent = hits.length ? `${hits.length}건` + (hits.length > MAX ? ` (앞 ${MAX}건 표시)` : '') + ' · 하위 폴더 포함' : '';
+  };
+  inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 220); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Escape') { inp.value = ''; run(); } });
+  return holder;
 }
 
 function buildItemCard(s) {
