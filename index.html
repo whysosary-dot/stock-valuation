@@ -6260,10 +6260,15 @@ function renderFeedScenarioV2() {
     const idx = new Map(shown.map((x, i) => [x, i])); shown.sort((x, y) => (w(y) - w(x)) || (idx.get(x) - idx.get(y))); }
   const rrOrder = { best: 0, go: 1, no: 2, none: 3, miss: 4 };
   const mkItem = (item) => {
-    const p = scnPriceInfo(item);
     const el = document.createElement('div'); el.className = 'scn2-item' + (item.held ? ' held' : '') + (open.has(item.id) || !item.name ? ' open' : '');
     el.dataset.id = item.id;
     const row = document.createElement('div'); row.className = 'scn2-row';
+    const bodyEl = document.createElement('div'); bodyEl.className = 'scn2-body';
+    const mount = () => { if (!bodyEl.childElementCount) bodyEl.appendChild(makeScenarioCard(item)); };
+    if (el.classList.contains('open')) mount();
+    // 위 행(가격 막대·손익비·수정일)은 paint() 로 그린다 — 카드 안에서 안전마진·매도 주가·시총을 고치면 바로 다시 그려 손익비가 즉시 바뀐다
+    const paint = () => {
+    const p = scnPriceInfo(item);
     const rrTxt = p.rr == null ? '—' : p.rr === Infinity ? '∞' : p.rr.toFixed(1);
     const rrLab = { best: '안전가 이하', go: '', no: '', none: '상방 없음', miss: '가격 미설정' }[p.state];   // '접근 가능/금지' 문구는 2026-12-01 삭제 (기준: 손익비 3)
     let barHtml;
@@ -6278,12 +6283,12 @@ function renderFeedScenarioV2() {
       <div class="scn2-bar">${barHtml}</div>
       <div class="scn2-rr">${scIsCash(item) ? '' : `<div class="v ${p.state}">${rrTxt}</div><div class="k">손익비${rrLab ? ' · ' + rrLab : ''}</div>`}</div>
       <div class="scn2-meta">${item.updated ? '수정 ' + esc0(item.updated) : ''}${(item.hist || []).length ? ' · <button class="scn2-hist" title="과거 기록 보기 (날짜별)">🕘 ' + item.hist.length + '</button>' : ''}<span class="chev">▾</span></div>`;
-    const bodyEl = document.createElement('div'); bodyEl.className = 'scn2-body';
-    const mount = () => { if (!bodyEl.childElementCount) bodyEl.appendChild(makeScenarioCard(item)); };
-    if (el.classList.contains('open')) mount();
     { const hb = row.querySelector('.scn2-hist'); if (hb) hb.addEventListener('click', (e) => { e.stopPropagation();
         if (!el.classList.contains('open')) { el.classList.add('open'); mount(); open.add(item.id); scnOpenSave(open); } else mount();
         const inner = bodyEl.querySelector('.dcard-header > .sc-btn:not(.sc-arch-btn)'); if (inner) inner.click(); }); }
+    };
+    paint();
+    { let pt = null; bodyEl.addEventListener('input', () => { clearTimeout(pt); pt = setTimeout(paint, 120); }); }
     row.addEventListener('click', (e) => { if (e.target.closest('a,button,input,textarea,[contenteditable]')) return; const now = !el.classList.contains('open'); el.classList.toggle('open', now); if (now) { mount(); open.add(item.id); } else open.delete(item.id); scnOpenSave(open); });
     el.appendChild(row); el.appendChild(bodyEl); return el;
   };
