@@ -4897,7 +4897,7 @@ function makePortfolioCard(activeItemsRaw) {
       // 주가 자동 연동: 수량 입력 → 현재가 × 수량 (USD 는 환율 자동 적용)
       const px = Number(stk.price_native);
       const pxKrw = pfPxKrw(stk);
-      if (it.qty) { it.amt = Math.round(it.qty * pxKrw) || undefined; saveDeb(); } // 렌더 시 최신 주가로 재계산
+      if (it.qty) { it.amt = Math.round(it.qty * pxKrw) || undefined; } // 렌더 시 최신 주가로 재계산 — 여기서 저장하지 않는다: 탭을 두 개 열어두면 서로 저장→storage 이벤트→재렌더→저장이 반복돼 펼친 기록·보관됨이 바로 접혔음 (2026-12-01)
 
       const qty = document.createElement('input'); qty.className = 'pf-amt pf-qty';
       qty.type = 'text'; qty.inputMode = 'numeric'; qty.placeholder = '수량';
