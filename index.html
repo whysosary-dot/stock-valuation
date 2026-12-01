@@ -1028,7 +1028,7 @@
   /* 보유·보관은 잔고 업데이트 때 자동 처리 → 펼친 카드에는 🕘 기록 버튼만. 보관된 카드에만 ↩ 복원·× 삭제를 남긴다 */
   .scn2-body > .sc-card > .dcard-header > .sc-held { display:none !important; }
   .scn2-body > .sc-card:not(.archived) > .dcard-header > .sc-arch-btn, .scn2-body > .sc-card:not(.archived) > .dcard-header > .dcard-del { display:none !important; }
-  .scn2-body > .sc-card > .dcard-header:not(:has(> .sc-btn:not(.sc-arch-btn), > .sc-name:empty)) { display:none !important; }
+  .scn2-body > .sc-card:not(.archived) > .dcard-header:not(:has(> .sc-btn:not(.sc-arch-btn), > .sc-name:empty)) { display:none !important; }
   .scn2-body > .sc-card.archived > .dcard-header { display:flex !important; }
   @media (max-width: 700px) { .scn2-row { grid-template-columns: 1fr auto; } .scn2-bar { grid-column:1 / -1; } .scn2-meta { display:none; } }
   .diary-new-card-btn {
