@@ -668,6 +668,17 @@
   .sc-body { padding: 12px 16px 16px; }
   .sc-row { display: flex; gap: 10px; margin-top: 10px; align-items: flex-start; }
   .sc-row:first-child { margin-top: 0; }
+  /* 매도 시기 시각화 (분기 칸) */
+  .sc-when-viz { flex: 1 1 100%; margin: 2px 0 0; }
+  .swv-bar { display: flex; gap: 3px; }
+  .swv-seg { position: relative; flex: 1 1 0; min-width: 0; height: 22px; border-radius: 5px; background: var(--panel-2); border: 1px solid var(--border); overflow: hidden; }
+  .swv-seg span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; color: var(--text-dim); white-space: nowrap; }
+  .swv-seg.past { background: #c7d2fe; border-color: #a5b4fc; } .swv-seg.past span { color: #3730a3; }
+  .swv-seg.now { border-color: #6366f1; } .swv-seg.now i { position: absolute; left: 0; top: 0; bottom: 0; background: #a5b4fc; } .swv-seg.now span { color: #312e81; }
+  .swv-seg.goal { border: 2px solid #2563eb; } .swv-seg.goal span { color: #1d4ed8; }
+  .swv-txt { font-size: 12px; color: var(--text-dim); margin-top: 5px; } .swv-txt b { color: var(--text); } .swv-txt b.late { color: #d3273e; }
+  .swv-chip { font-style: normal; font-size: 10.5px; font-weight: 700; border-radius: 5px; padding: 1px 6px; background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; white-space: nowrap; margin-left: 2px; }
+  .swv-chip.late { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
   .sc-sub .sc-cap { width: 104px; }
   .sc-sub .sc-cap:disabled { opacity: .5; }
   .sc-sub .sc-cap-lab { margin-left: 6px; }
@@ -4496,6 +4507,11 @@ function makeScenarioCard(item) {
     whenInp.value = item[whenKey] || '';
     whenInp.addEventListener('input', () => scSave(item, whenKey, whenInp.value));
     sub.append(pxLab, pxInp, ...mkCapInp(pxInp, pxKey, pxKey === 'sellPx' ? 'sellCap' : pxKey + 'Cap', refresh), updn, whenLab, whenInp);
+    if (whenKey === 'sellWhen') {   // 시기 시각화 — 줄 전체 폭으로 아래에
+      const viz = document.createElement('div'); viz.className = 'sc-when-viz';
+      const paintViz = () => { viz.innerHTML = scWhenViz(item); viz.style.display = viz.innerHTML ? '' : 'none'; };
+      whenInp.addEventListener('input', paintViz); paintViz(); sub.appendChild(viz);
+    }
     return sub;
   };
 
@@ -6158,6 +6174,55 @@ function renderFeedScenario() {
 function scnUiMode() { try { return localStorage.getItem('sv_scn_ui') || 'v2'; } catch (_) { return 'v2'; } }
 function scnOpenSet() { try { return new Set(JSON.parse(localStorage.getItem('sv_scn_open') || '[]')); } catch (_) { return new Set(); } }
 function scnOpenSave(set) { try { localStorage.setItem('sv_scn_open', JSON.stringify([...set].slice(-50))); } catch (_) {} }
+/* ── 매도 '시기' 시각화: 글로 적은 시기(2027년 4분기 · 2027년 6월 · 27.2Q · 2029년 이전 …)를 분기로 읽어
+   시작 분기 ~ 목표 분기를 칸으로 그리고, 오늘이 어디까지 왔는지 채워서 보여준다 ── */
+function scWhenParse(txt) {
+  const t = String(txt || ''); let m;
+  const Y = y => { y = Number(y); return y < 100 ? 2000 + y : y; };
+  if ((m = t.match(/(\d{4}|\d{2})\s*년?\s*([1-4])\s*분기/))) return { qi: Y(m[1]) * 4 + (m[2] - 1) };
+  if ((m = t.match(/(\d{4}|\d{2})\s*[.\-]?\s*([1-4])\s*Q/i))) return { qi: Y(m[1]) * 4 + (m[2] - 1) };
+  if ((m = t.match(/([1-4])\s*Q\s*'?(\d{4}|\d{2})/i))) return { qi: Y(m[2]) * 4 + (m[1] - 1) };
+  if ((m = t.match(/(\d{4})\s*년\s*(\d{1,2})\s*월/))) { const mo = Math.min(12, Math.max(1, Number(m[2]))); return { qi: Y(m[1]) * 4 + Math.floor((mo - 1) / 3) }; }
+  if ((m = t.match(/(\d{4})\s*년?\s*(상반기|하반기|연말|말|초|이전|전)/))) {
+    const y = Y(m[1]), k = m[2];
+    if (k === '상반기') return { qi: y * 4 + 1 }; if (k === '초') return { qi: y * 4 };
+    if (k === '이전' || k === '전') return { qi: (y - 1) * 4 + 3 };
+    return { qi: y * 4 + 3 };
+  }
+  if ((m = t.match(/(20\d{2})\s*년?/))) return { qi: Y(m[1]) * 4 + 3 };
+  return null;
+}
+function scWhenInfo(item) {
+  const tg = scWhenParse(item && item.sellWhen); if (!tg) return null;
+  const now = new Date(), y = now.getFullYear(), q = Math.floor(now.getMonth() / 3);
+  const cur = y * 4 + q;
+  const qs = new Date(y, q * 3, 1), qe = new Date(y, q * 3 + 3, 1);
+  const frac = Math.min(1, Math.max(0, (now - qs) / (qe - qs)));
+  // 시작 분기 = 이 종목의 가장 이른 기록 날짜(없으면 지금)
+  let start = cur;
+  [...((item.hist || []).map(h => h && h.d)), item.updated].forEach(d => { const mm = /^(\d{4})-(\d{2})/.exec(String(d || '')); if (mm) start = Math.min(start, Number(mm[1]) * 4 + Math.floor((Number(mm[2]) - 1) / 3)); });
+  start = Math.min(start, tg.qi);
+  if (tg.qi - start > 15) start = Math.max(start, Math.min(cur, tg.qi - 15));
+  const left = tg.qi - cur;                      // 남은 분기 수 (이번 분기 포함 안 함). 0 = 이번 분기가 목표
+  const end = new Date(Math.floor(tg.qi / 4), (tg.qi % 4) * 3 + 3, 0);
+  const months = Math.max(0, Math.round((end - now) / (30.44 * 864e5)));
+  const lab = i => String(Math.floor(i / 4)).slice(2) + '.' + (i % 4 + 1) + 'Q';
+  return { tg: tg.qi, cur, start, frac, left, months, lab };
+}
+function scWhenViz(item) {
+  const w = scWhenInfo(item); if (!w) return '';
+  const n = w.tg - w.start + 1; let segs = '';
+  for (let i = w.start; i <= w.tg; i++) {
+    const st = i < w.cur ? 'past' : i === w.cur ? 'now' : 'next';
+    const showLab = n <= 9 || i === w.start || i === w.tg || i === w.cur || i % 4 === 0;
+    segs += `<div class="swv-seg ${st}${i === w.tg ? ' goal' : ''}" title="${w.lab(i)}">${st === 'now' ? `<i style="width:${Math.round(w.frac * 100)}%"></i>` : ''}<span>${showLab ? w.lab(i) : ''}</span></div>`;
+  }
+  let txt;
+  if (w.left < 0) txt = `<b class="late">목표 시기(${w.lab(w.tg)})가 ${-w.left}분기 지났어요</b>`;
+  else if (w.left === 0) txt = `이번 분기(${w.lab(w.tg)})가 목표 · 분기의 <b>${Math.round(w.frac * 100)}%</b> 지남 · 약 ${w.months}개월 남음`;
+  else txt = `지금 <b>${w.lab(w.cur)}</b> (분기의 ${Math.round(w.frac * 100)}% 지남) → 목표 <b>${w.lab(w.tg)}</b>까지 <b>${w.left}분기</b> · 약 ${w.months}개월 남음`;
+  return `<div class="swv-bar">${segs}</div><div class="swv-txt">${txt}</div>`;
+}
 function scnPriceInfo(item) {
   const stk = scFindStock(item.name);
   const px = stk && Number(stk.price_native) > 0 ? Number(stk.price_native) : (Number(item.avgPx) > 0 ? Number(item.avgPx) : 0);
@@ -6278,7 +6343,8 @@ function renderFeedScenarioV2() {
         <div class="tr"><i class="${pos <= 0 ? 'lo' : pos >= 100 ? 'hi' : ''}" style="left:${pos}%"></i></div>`;
     } else if (scIsCash(item)) barHtml = '';
     else barHtml = `<div class="none">${p.px > 0 ? `${p.src} ${fmtPx(p.px, p.cur)}${p.ret != null ? ` · 수익률 ${p.ret >= 0 ? '+' : ''}${p.ret.toFixed(1)}%` : ''} · ` : ''}안전마진가·매도주가를 넣으면 위치와 손익비가 표시됩니다</div>`;
-    const sub = (item.sellWhen ? esc0(item.sellWhen) : '') || '';
+    const wInfo = scWhenInfo(item);
+    const sub = ((item.sellWhen ? esc0(item.sellWhen) : '') || '') + (wInfo ? ` <em class="swv-chip${wInfo.left < 0 ? ' late' : ''}">${wInfo.left < 0 ? (-wInfo.left) + '분기 지남' : wInfo.left === 0 ? '이번 분기' : wInfo.left + '분기 남음'}</em>` : '');
     row.innerHTML = `<div class="scn2-nm"><span class="n">${esc0(item.name || '(이름 없음)')}</span>${item.held ? '<span class="hb">보유</span>' : ''}${g6Badge(item)}${sub ? `<span class="sub">${sub}</span>` : ''}</div>
       <div class="scn2-bar">${barHtml}</div>
       <div class="scn2-rr">${scIsCash(item) ? '' : `<div class="v ${p.state}">${rrTxt}</div><div class="k">손익비${rrLab ? ' · ' + rrLab : ''}</div>`}</div>
