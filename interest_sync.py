@@ -22,7 +22,7 @@ TOK = (os.environ.get('GH_TOKEN') or (Path(__file__).resolve().parent / '.github
 REPO = 'whysosary-dot/invest-private'
 WL_PATH, DIARY_PATH, SV_PATH = 'interest/watchlist.json', 'sv/diary.json', 'sv/stocks.json'
 SECTOR_MAP = [  # SV sector 부분일치 → watchlist 섹터 id (위에서부터 먼저 맞는 것)
-    ('조선', 'ship'), ('반도체', 'semi'), ('빅테크', 'dc'), ('데이터센터', 'dc'), ('게임', 'game'),
+    ('조선', 'ship'), ('2차전지', 'battery'), ('이차전지', 'battery'), ('배터리', 'battery'), ('반도체', 'semi'), ('빅테크', 'dc'), ('데이터센터', 'dc'), ('게임', 'game'),
     ('미용', 'beauty'), ('화장', 'beauty'), ('공작기계', 'mtool'), ('원자재', 'commodity'),
 ]
 SCEN_SECTOR = {'id': 'scenario', 'name': '시나리오 종목', 'icon': '📝', 'color': '#6b5b95', 'hdr_color': '#4a3f73', 'companies': []}
