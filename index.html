@@ -673,8 +673,11 @@
   .scn2-when .lab { display:flex; justify-content:space-between; gap:6px; font-size:11px; color:var(--text-dim); margin-bottom:3px; white-space:nowrap; }
   .scn2-when .lab span { overflow:hidden; text-overflow:ellipsis; min-width:0; }
   .scn2-when .lab b { color:#3730a3; font-weight:700; flex:none; } .scn2-when .lab b.late { color:#d3273e; }
-  .scn2-when .swv-bar { gap:2px; } .scn2-when .swv-seg { height:8px; border-radius:3px; border:0; background:#c5ccd9; } .scn2-when .swv-seg span { display:none; }
-  .scn2-when .swv-seg.past { background:#6366f1; } .scn2-when .swv-seg.now i { background:#6366f1; } .scn2-when .swv-seg.goal { border:0; }   /* 남은 칸은 테두리 없이 진한 회색, 지난 칸은 진한 남색 */
+  /* 시기 막대 — 주가 막대와 같은 모양: 지난 기간은 남색으로 채우고 지금 위치에 점 */
+  .scn2-when .tr { position:relative; height:8px; border-radius:4px; background:#c5ccd9; border:1px solid #b4bccb; }
+  .scn2-when .tr em { position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:#6366f1; }
+  .scn2-when .tr i { position:absolute; top:-4px; width:14px; height:14px; border-radius:50%; background:var(--text); border:2px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.3); transform:translateX(-50%); }
+  .scn2-when .tr i.hi { background:#d3273e; }
   .scn2-when .none { font-size:11px; color:var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .scn2-rr { min-width:0; } .scn2-meta { min-width:0; overflow:hidden; }
   /* 매도 시기 시각화 (분기 칸) */
@@ -6238,11 +6241,10 @@ function scWhenInfo(item) {
 function scWhenRow(item) {   // 종목 행용: 적어둔 시기 + 남은 분기 + 글자 없는 분기 칸
   const txt = String(item && item.sellWhen || '').trim(); const w = scWhenInfo(item);
   if (!w) return txt ? `<div class="none" title="${esc0(txt)}">시기 ${esc0(txt)}</div>` : '';
-  let segs = '';
-  for (let i = w.start; i <= w.tg; i++) { const st = i < w.cur ? 'past' : i === w.cur ? 'now' : 'next';
-    segs += `<div class="swv-seg ${st}${i === w.tg ? ' goal' : ''}" title="${w.lab(i)}">${st === 'now' ? `<i style="width:${Math.round(w.frac * 100)}%"></i>` : ''}</div>`; }
+  const n = w.tg - w.start + 1;
+  const pos = Math.max(0, Math.min(100, (w.cur - w.start + w.frac) / n * 100));   // 시작 분기 첫날 0% ~ 목표 분기 말일 100%
   const left = w.left < 0 ? `<b class="late">${-w.left}분기 지남</b>` : w.left === 0 ? '<b>이번 분기</b>' : `<b>${w.left}분기 남음</b>`;
-  return `<div class="lab"><span title="${esc0(txt)}">${esc0(txt)}</span>${left}</div><div class="swv-bar" title="${w.lab(w.start)} ~ ${w.lab(w.tg)} · 지금 ${w.lab(w.cur)}">${segs}</div>`;
+  return `<div class="lab"><span title="${esc0(txt)}">${esc0(txt)}</span>${left}</div><div class="tr" title="${w.lab(w.start)} ~ ${w.lab(w.tg)} · 지금 ${w.lab(w.cur)} (분기의 ${Math.round(w.frac * 100)}% 지남)"><em style="width:${pos}%"></em><i class="${w.left < 0 ? 'hi' : ''}" style="left:${pos}%"></i></div>`;
 }
 function scWhenViz(item) {
   const w = scWhenInfo(item); if (!w) return '';
