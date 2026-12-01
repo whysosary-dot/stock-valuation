@@ -687,7 +687,7 @@
   .swv-seg span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; color: #475569; white-space: nowrap; }
   .swv-seg.past { background: #6366f1; } .swv-seg.past span { color: #fff; }
   .swv-seg.now i { position: absolute; left: 0; top: 0; bottom: 0; background: #6366f1; } .swv-seg.now span { color: #fff; text-shadow: 0 0 3px rgba(30,27,75,.9), 0 0 1px rgba(30,27,75,.9); }
-  .swv-seg.goal span { color: #1e293b; }
+  .swv-seg.goal:not(.now):not(.past) span { color: #1e293b; }   /* 목표 분기가 이번 분기(채워진 칸)일 때는 흰 글자 유지 */
   .swv-txt { font-size: 12px; color: var(--text-dim); margin-top: 5px; } .swv-txt b { color: var(--text); } .swv-txt b.late { color: #d3273e; }
   .swv-chip { font-style: normal; font-size: 10.5px; font-weight: 700; border-radius: 5px; padding: 1px 6px; background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; white-space: nowrap; margin-left: 2px; }
   .swv-chip.late { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
