@@ -24,3 +24,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.SV_PAT }}
         run: python3 daily_update.py 2>&1 | tail -25
+      # 밸류에이션(PER·추정PER·PBR·EPS·배당·외인·52주 고저) — 네이버 증권. 2026-10-21 이후 자동 실행이 없어 값이 멈춰 있었음 → 매일 함께 갱신 (2026-12-01)
+      - name: val_update.py (PER·PBR·EPS·배당·외인·52주 고저)
+        if: success() || failure()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.SV_PAT }}
+        run: python3 val_update.py 2>&1 | tail -8
