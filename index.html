@@ -1030,6 +1030,10 @@
   .scn2-body > .sc-card:not(.archived) > .dcard-header > .sc-arch-btn, .scn2-body > .sc-card:not(.archived) > .dcard-header > .dcard-del { display:none !important; }
   .scn2-body > .sc-card:not(.archived) > .dcard-header:not(:has(> .sc-btn:not(.sc-arch-btn), > .sc-name:empty)) { display:none !important; }
   .scn2-body > .sc-card.archived > .dcard-header { display:flex !important; }
+  /* 🕘 기록은 위 행의 버튼으로 연다 → PC 에서는 안쪽 머리줄(빈 줄) 자체를 없앤다. 모바일은 위 행에 수정일·기록이 안 보이므로 안쪽 버튼 유지 */
+  .scn2-hist { border:0; background:none; padding:1px 4px; margin:0; font:inherit; color:inherit; cursor:pointer; border-radius:6px; }
+  .scn2-hist:hover { background:var(--panel-2); color:#6d28d9; }
+  @media (min-width: 701px) { .scn2-body > .sc-card:not(.archived) > .dcard-header:not(:has(> .sc-name:empty)) { display:none !important; } }
   @media (max-width: 700px) { .scn2-row { grid-template-columns: 1fr auto; } .scn2-bar { grid-column:1 / -1; } .scn2-meta { display:none; } }
   .diary-new-card-btn {
     width: 100%; padding: 15px; border: 2px dashed var(--border);
@@ -6226,10 +6230,13 @@ function renderFeedScenarioV2() {
     row.innerHTML = `<div class="scn2-nm"><span class="n">${esc0(item.name || '(이름 없음)')}</span>${item.held ? '<span class="hb">보유</span>' : ''}${g6Badge(item)}${sub ? `<span class="sub">${sub}</span>` : ''}</div>
       <div class="scn2-bar">${barHtml}</div>
       <div class="scn2-rr">${scIsCash(item) ? '' : `<div class="v ${p.state}">${rrTxt}</div><div class="k">손익비 · ${rrLab}</div>`}</div>
-      <div class="scn2-meta">${item.updated ? '수정 ' + esc0(item.updated) : ''}${(item.hist || []).length ? ' · 🕘 ' + item.hist.length : ''}<span class="chev">▾</span></div>`;
+      <div class="scn2-meta">${item.updated ? '수정 ' + esc0(item.updated) : ''}${(item.hist || []).length ? ' · <button class="scn2-hist" title="과거 기록 보기 (날짜별)">🕘 ' + item.hist.length + '</button>' : ''}<span class="chev">▾</span></div>`;
     const bodyEl = document.createElement('div'); bodyEl.className = 'scn2-body';
     const mount = () => { if (!bodyEl.childElementCount) bodyEl.appendChild(makeScenarioCard(item)); };
     if (el.classList.contains('open')) mount();
+    { const hb = row.querySelector('.scn2-hist'); if (hb) hb.addEventListener('click', (e) => { e.stopPropagation();
+        if (!el.classList.contains('open')) { el.classList.add('open'); mount(); open.add(item.id); scnOpenSave(open); } else mount();
+        const inner = bodyEl.querySelector('.dcard-header > .sc-btn:not(.sc-arch-btn)'); if (inner) inner.click(); }); }
     row.addEventListener('click', (e) => { if (e.target.closest('a,button,input,textarea,[contenteditable]')) return; const now = !el.classList.contains('open'); el.classList.toggle('open', now); if (now) { mount(); open.add(item.id); } else open.delete(item.id); scnOpenSave(open); });
     el.appendChild(row); el.appendChild(bodyEl); return el;
   };
