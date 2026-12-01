@@ -4236,14 +4236,16 @@ const G6_DEF = [
 const G6_SYM = ['·', '○', '△', '✕'];
 function g6Score(item) {
   const g = item && item.grid6 || {};
-  let ok = 0, set = 0;
-  G6_DEF.forEach(([k]) => { const s = Number((g[k] || {}).s) || 0; if (s) set++; if (s === 1) ok++; });
-  return { ok, set, total: G6_DEF.length };
+  // 점수: ○ 1점 · △ 0.5점 · ✕ 0점 · 미평가 0점 (6점 만점)
+  let ok = 0, tri = 0, no = 0, set = 0;
+  G6_DEF.forEach(([k]) => { const s = Number((g[k] || {}).s) || 0; if (s) set++; if (s === 1) ok++; else if (s === 2) tri++; else if (s === 3) no++; });
+  const pts = ok + tri * 0.5;
+  return { ok, tri, no, set, pts, ptsTxt: String(pts).replace(/\.0$/, ''), total: G6_DEF.length };
 }
 function g6Badge(item) {
   const sc = g6Score(item);
   if (!sc.set) return '';
-  return `<span class="g6b ${sc.ok >= 4 ? 'ok' : ''}" title="6격자 가치 점검: ○ ${sc.ok} / 평가 ${sc.set}">6격자 ${sc.ok}/${sc.total}</span>`;
+  return `<span class="g6b ${sc.pts >= 4 ? 'ok' : ''}" title="6격자 가치 점검 ${sc.ptsTxt}점 / ${sc.total}점 — ○ ${sc.ok}개(1점) · △ ${sc.tri}개(0.5점) · ✕ ${sc.no}개(0점) · 미평가 ${sc.total - sc.set}개">6격자 ${sc.ptsTxt}/${sc.total}</span>`;
 }
 function makeG6(item) {
   if (!item.grid6 || typeof item.grid6 !== 'object') item.grid6 = {};
@@ -4252,7 +4254,8 @@ function makeG6(item) {
   const score = document.createElement('span'); score.className = 'sc-g6-score';
   const refreshScore = () => {
     const sc = g6Score(item);
-    score.innerHTML = sc.set ? `○ <b>${sc.ok}</b> / ${sc.total} · 평가 ${sc.set}` : '칸을 눌러 ○ △ ✕ 로 평가';
+    score.innerHTML = sc.set ? `<b>${sc.ptsTxt}</b> / ${sc.total}점 · ○ ${sc.ok} △ ${sc.tri} ✕ ${sc.no}` + (sc.set < sc.total ? ` · 미평가 ${sc.total - sc.set}` : '') : '칸을 눌러 ○ △ ✕ 로 평가 (○ 1점 · △ 0.5점 · ✕ 0점)';
+    score.title = '○ 1점 · △ 0.5점 · ✕ 0점 · 미평가 0점';
     const b = document.querySelector(`.scn2-item[data-id="${item.id}"] .scn2-nm`);
     if (b) { b.querySelector('.g6b')?.remove(); b.insertAdjacentHTML('beforeend', g6Badge(item)); }
   };
