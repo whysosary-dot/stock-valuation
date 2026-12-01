@@ -1024,8 +1024,12 @@
   /* 펼친 카드 안쪽 머리줄: 종목명·수정일은 위 행에 이미 있으므로 숨기고 버튼만 오른쪽에 (이름 변경은 ✎) */
   .scn2-body > .sc-card > .dcard-header { background:none !important; border:0 !important; box-shadow:none !important; padding:4px 8px 0 !important; justify-content:flex-end; min-height:0; flex-wrap:nowrap !important; }
   .scn2-body > .sc-card > .dcard-header > .sc-grip, .scn2-body > .sc-card > .dcard-header > .sc-upd { display:none !important; }
-  .scn2-body > .sc-card:not(.sc-rename) > .dcard-header > .sc-name:not(:empty) { display:none !important; }
-  .scn2-body > .sc-card.sc-rename > .dcard-header > .sc-name { flex:1 1 auto !important; order:0 !important; }
+  .scn2-body > .sc-card > .dcard-header > .sc-name:not(:empty) { display:none !important; }
+  /* 보유·보관은 잔고 업데이트 때 자동 처리 → 펼친 카드에는 🕘 기록 버튼만. 보관된 카드에만 ↩ 복원·× 삭제를 남긴다 */
+  .scn2-body > .sc-card > .dcard-header > .sc-held { display:none !important; }
+  .scn2-body > .sc-card:not(.archived) > .dcard-header > .sc-arch-btn, .scn2-body > .sc-card:not(.archived) > .dcard-header > .dcard-del { display:none !important; }
+  .scn2-body > .sc-card > .dcard-header:not(:has(> .sc-btn:not(.sc-arch-btn), > .sc-name:empty)) { display:none !important; }
+  .scn2-body > .sc-card.archived > .dcard-header { display:flex !important; }
   @media (max-width: 700px) { .scn2-row { grid-template-columns: 1fr auto; } .scn2-bar { grid-column:1 / -1; } .scn2-meta { display:none; } }
   .diary-new-card-btn {
     width: 100%; padding: 15px; border: 2px dashed var(--border);
@@ -4387,7 +4391,7 @@ function makeScenarioCard(item) {
   });
   header.appendChild(heldBtn);
 
-  const archBtn = document.createElement('button'); archBtn.className = 'sc-btn';
+  const archBtn = document.createElement('button'); archBtn.className = 'sc-btn sc-arch-btn';
   archBtn.title = item.archived ? '복원' : '보관 (목록에서 숨기고 보관됨으로 이동)';
   archBtn.textContent = item.archived ? '↩ 복원' : '📦';
   archBtn.addEventListener('click', () => {
@@ -6224,10 +6228,7 @@ function renderFeedScenarioV2() {
       <div class="scn2-rr">${scIsCash(item) ? '' : `<div class="v ${p.state}">${rrTxt}</div><div class="k">손익비 · ${rrLab}</div>`}</div>
       <div class="scn2-meta">${item.updated ? '수정 ' + esc0(item.updated) : ''}${(item.hist || []).length ? ' · 🕘 ' + item.hist.length : ''}<span class="chev">▾</span></div>`;
     const bodyEl = document.createElement('div'); bodyEl.className = 'scn2-body';
-    const mount = () => { if (bodyEl.childElementCount) return; const c = makeScenarioCard(item); bodyEl.appendChild(c);
-      const hd = c.querySelector(':scope > .dcard-header'), nmEl = hd && hd.querySelector('.sc-name');
-      if (hd && nmEl) { const rn = document.createElement('button'); rn.className = 'sc-btn'; rn.textContent = '✎'; rn.title = '종목명 바꾸기';
-        rn.addEventListener('click', () => { const on = c.classList.toggle('sc-rename'); if (on) nmEl.focus(); }); nmEl.after(rn); } };
+    const mount = () => { if (!bodyEl.childElementCount) bodyEl.appendChild(makeScenarioCard(item)); };
     if (el.classList.contains('open')) mount();
     row.addEventListener('click', (e) => { if (e.target.closest('a,button,input,textarea,[contenteditable]')) return; const now = !el.classList.contains('open'); el.classList.toggle('open', now); if (now) { mount(); open.add(item.id); } else open.delete(item.id); scnOpenSave(open); });
     el.appendChild(row); el.appendChild(bodyEl); return el;
