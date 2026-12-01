@@ -852,7 +852,7 @@
   .pfm-rows { min-width: 300px; }
   .pfm-sum { font-size: 12px; color: var(--text-dim); padding: 0 0 8px; }
   .pfm-sum b { color: var(--text); }
-  .pfm-row { display: grid; grid-template-columns: minmax(96px, 1.1fr) minmax(90px, 1.6fr) 104px 118px 14px; gap: 12px; align-items: center; padding: 9px 4px; cursor: pointer; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .pfm-row { display: grid; grid-template-columns: minmax(96px, 1.1fr) minmax(90px, 1.6fr) 104px 118px 68px 14px; gap: 12px; align-items: center; padding: 9px 4px; cursor: pointer; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
   .pfm-row:hover { background: var(--row-hover); }
   .pfm-head { cursor: default; border-top: 0; padding: 0 4px 5px; font-size: 11px; color: var(--text-dim); font-weight: 600; }
   .pfm-head:hover { background: none; }
@@ -872,7 +872,8 @@
   .pfm-num small { font-size: 12px; color: var(--text-dim); }
   .pfm-diff { text-align: right; font-size: 12px; font-weight: 700; white-space: nowrap; }
   .pfm-diff.over { color: #d97706; } .pfm-diff.under { color: #2563eb; } .pfm-diff.ok { color: #16a34a; } .pfm-diff.none { color: var(--text-dim); font-weight: 500; }
-  .pfm-head .pfm-num, .pfm-head .pfm-diff { font-size: 11px; font-weight: 600; color: var(--text-dim); }
+  .pfm-ret { text-align: right; font-size: 13px; font-weight: 700; white-space: nowrap; } .pfm-ret.up { color: #dc2626; } .pfm-ret.dn { color: #2563eb; } .pfm-ret.flat { color: var(--text-dim); font-weight: 500; }
+  .pfm-head .pfm-ret, .pfm-head .pfm-num, .pfm-head .pfm-diff { font-size: 11px; font-weight: 600; color: var(--text-dim); }
   .pfm-chev { color: var(--text-dim); font-size: 15px; transition: transform .15s; text-align: center; }
   .pfm-item.open .pfm-chev { transform: rotate(90deg); }
   .pfm-detail { display: none; margin: 0 0 10px; padding: 10px 12px; background: var(--readonly); border: 1px solid var(--border); border-radius: 10px; }
@@ -902,8 +903,8 @@
   .pfm-add { margin-top: 10px; width: 100%; padding: 7px 0; font-size: 12.5px; }
   @media (max-width: 640px) {
     .pfm-rows { min-width: 0; }
-    .pfm-row { grid-template-columns: 1fr auto 14px; grid-template-areas: "nm num chev" "bar diff chev"; gap: 6px 10px; padding: 10px 2px; }
-    .pfm-name { grid-area: nm; } .pfm-bar { grid-area: bar; } .pfm-num { grid-area: num; } .pfm-diff { grid-area: diff; } .pfm-chev { grid-area: chev; }
+    .pfm-row { grid-template-columns: 1fr auto auto 14px; grid-template-areas: "nm num num chev" "bar diff ret chev"; gap: 6px 10px; padding: 10px 2px; }
+    .pfm-name { grid-area: nm; } .pfm-bar { grid-area: bar; } .pfm-num { grid-area: num; } .pfm-diff { grid-area: diff; } .pfm-ret { grid-area: ret; } .pfm-chev { grid-area: chev; }
     .pfm-head { display: none; }
     .pfm-blk { flex-direction: column; gap: 2px; } .pfm-lab { padding-top: 0; flex: none; }
     .pfm-detail .pf-row { display: flex; }
@@ -5965,7 +5966,7 @@ function makeMergedPortfolioCard(heldItems) {
 
   const sumLine = document.createElement('div'); sumLine.className = 'pfm-sum'; rows.appendChild(sumLine);
   const head = document.createElement('div'); head.className = 'pfm-row pfm-head';
-  head.innerHTML = '<span>종목</span><span class="pfm-legend"><i class="a"></i>실제 <i class="t"></i>목표</span><span class="pfm-num">실제 / 목표</span><span class="pfm-diff">목표까지</span><span></span>';
+  head.innerHTML = '<span>종목</span><span class="pfm-legend"><i class="a"></i>실제 <i class="t"></i>목표</span><span class="pfm-num">실제 / 목표</span><span class="pfm-diff">목표까지</span><span class="pfm-ret">수익률</span><span></span>';
   rows.appendChild(head);
 
   const ui = [];
@@ -5985,8 +5986,9 @@ function makeMergedPortfolioCard(heldItems) {
     bar.append(fill, mark);
     const num = document.createElement('span'); num.className = 'pfm-num';
     const diff = document.createElement('span'); diff.className = 'pfm-diff';
+    const retEl = document.createElement('span'); retEl.className = 'pfm-ret';
     const chev = document.createElement('span'); chev.className = 'pfm-chev'; chev.textContent = '›';
-    row.append(nmEl, bar, num, diff, chev);
+    row.append(nmEl, bar, num, diff, retEl, chev);
     row.addEventListener('click', () => { const o = item.classList.toggle('open'); if (o) window._pfmOpen.add(m.key); else window._pfmOpen.delete(m.key); });
     item.appendChild(row);
 
@@ -6047,7 +6049,7 @@ function makeMergedPortfolioCard(heldItems) {
     }
     item.appendChild(det);
     rows.appendChild(item);
-    ui.push({ m, name, fill, mark, num, diff, rankEl, fillLine, sumEl });
+    ui.push({ m, name, fill, mark, num, diff, retEl, rankEl, fillLine, sumEl });
   });
 
   const addBtn = document.createElement('button'); addBtn.className = 'sc-btn pfm-add'; addBtn.textContent = '＋ 목표 종목 추가';
@@ -6082,6 +6084,12 @@ function makeMergedPortfolioCard(heldItems) {
         else { cls = 'under'; txt = `▼ ${won} 부족`; }
       } else if (!(act > 0)) txt = '';
       u.diff.className = 'pfm-diff ' + cls; u.diff.textContent = txt; u.diff.title = tip;
+      // 종목별 수익률: 주가 연동 종목은 현재가 ÷ 평단, 그 외는 평가금액 ÷ 매수금액 (매수가를 안 적었으면 빈칸)
+      { const sc0 = u.m.sc; let rt = null;
+        if (sc0 && !u.m.cash) { const stk = scFindStock(sc0.name), px = stk ? Number(stk.price_native) : 0, avg = Number(sc0.avgPx) || 0;
+          if (px > 0 && avg > 0 && pfPxKrw(stk) > 0) rt = (px / avg - 1) * 100; else if (Number(sc0.cost) > 0 && Number(sc0.amt) > 0) rt = (Number(sc0.amt) / Number(sc0.cost) - 1) * 100; }
+        u.retEl.className = 'pfm-ret ' + (rt == null ? 'flat' : rt > 0 ? 'up' : rt < 0 ? 'dn' : 'flat');
+        u.retEl.textContent = rt == null ? '' : (rt > 0 ? '+' : rt < 0 ? '−' : '') + Math.abs(rt).toFixed(1) + '%'; }
       const t = u.m.tg;
       u.rankEl.textContent = t && t.rank != null ? (t.rank === 'etc' ? '기타' : t.rank) : ''; u.rankEl.style.display = u.rankEl.textContent ? '' : 'none';
       if (u.sumEl && t) u.sumEl.innerHTML = `= 목표 <b>${f1(Number(t.pct) || 0)}%</b>` + (A.sum > 0 && Number(t.pct) > 0 ? ` <small>(${pfmEok(A.sum * t.pct / 100)})</small>` : '');
