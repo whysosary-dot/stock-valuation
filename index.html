@@ -6927,12 +6927,16 @@ async function ghCommitAllRun(pat) {
         const v = s[f];
         if (v !== null && v !== undefined && v !== '') fields[f] = v;
       }
-      if (Object.keys(fields).length) liveInputs[s.ticker] = fields;
+      liveInputs[s.ticker] = fields;   // 비어 있어도 등록 — 화면에서 지운 칸을 구분하기 위해
     }
     stocksData.stocks = (stocksData.stocks || []).map(s => {
+      const has = Object.prototype.hasOwnProperty.call(liveInputs, s.ticker);
       const ui = liveInputs[s.ticker] || {};
       const out = { ...s };
-      for (const f of USER_FIELDS) { if (ui[f] !== undefined) out[f] = ui[f]; }
+      for (const f of USER_FIELDS) {
+        if (ui[f] !== undefined) out[f] = ui[f];
+        else if (has && out[f] !== undefined && out[f] !== null && out[f] !== '') out[f] = null;   // 화면에서 지운 값은 커밋 때 실제로 지운다 (예전엔 지워도 GitHub 값이 남아 새로고침하면 되살아났음, 2026-12-01)
+      }
       return out;
     });
     const stocksPutRes = await ghApiPut(pat, GH.PATH, JSON.stringify(stocksData, null, 2), stocksSha,
