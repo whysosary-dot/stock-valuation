@@ -86,6 +86,7 @@ function render() {
     <div class="sec"><h3>📜 투자 과정</h3><p>${esc(cur.process)}</p></div>
     <div class="sec good"><h3>✅ 잘한 것 · 장점</h3><ul>${li(cur.good)}</ul></div>
     <div class="sec bad"><h3>❌ 실수</h3><ul>${li(cur.mistakes)}</ul></div>
+    ${cur.portfolio ? `<div class="sec"><h3>💼 포트폴리오 검토</h3><p>${esc(cur.portfolio)}</p></div>` : ''}
     <div class="sec crit"><h3>🔍 비판적 검토</h3><p>${esc(cur.critique)}</p></div>
     <div class="sec imp"><h3>🛠 개선 사항</h3><ul>${li(cur.improve)}</ul></div>
     <div class="sec adv"><h3>🧭 조언</h3><p>${esc(cur.advice)}</p></div>
