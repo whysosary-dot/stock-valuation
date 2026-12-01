@@ -6087,6 +6087,9 @@ function renderFeedScenario() {
     feed.appendChild(bar);
   }
   const shown = active.filter(s => scFilt === 'held' ? s.held : scFilt === 'unheld' ? !s.held : true);
+  // 보유 종목은 보유 비중(평가금액) 큰 순으로 위에, 현금은 보유 종목 맨 뒤, 미보유는 기존 순서 그대로 (정렬은 화면에서만, 저장 순서는 안 바꿈)
+  { const A = pfmActuals(active.filter(x => x.held)); const w = x => !x.held ? -2 : pfmKey(x.name) === '현금' ? -1 : (A.amt[pfmKey(x.name)] || 0);
+    const idx = new Map(shown.map((x, i) => [x, i])); shown.sort((x, y) => (w(y) - w(x)) || (idx.get(x) - idx.get(y))); }
 
   const activeWrap = document.createElement('div');
   if (active.length) feed.appendChild(mkSearch('🔍 종목 검색...', activeWrap));
@@ -6211,6 +6214,9 @@ function renderFeedScenarioV2() {
 
   const open = scnOpenSet();
   const shown = active.filter(s => scFilt === 'held' ? s.held : scFilt === 'unheld' ? !s.held : true);
+  // 보유 종목은 보유 비중(평가금액) 큰 순으로 위에, 현금은 보유 종목 맨 뒤, 미보유는 기존 순서 그대로 (정렬은 화면에서만, 저장 순서는 안 바꿈)
+  { const A = pfmActuals(active.filter(x => x.held)); const w = x => !x.held ? -2 : pfmKey(x.name) === '현금' ? -1 : (A.amt[pfmKey(x.name)] || 0);
+    const idx = new Map(shown.map((x, i) => [x, i])); shown.sort((x, y) => (w(y) - w(x)) || (idx.get(x) - idx.get(y))); }
   const rrOrder = { best: 0, go: 1, no: 2, none: 3, miss: 4 };
   const mkItem = (item) => {
     const p = scnPriceInfo(item);
@@ -7037,6 +7043,9 @@ window.addEventListener('pagehide', () => {
    새 탭에서 입력한 값(매수가 등)이 사라진다 — 2026-10-11 실제 발생 */
 window.addEventListener('storage', (e) => {
   if (e.key !== DIARY_KEY || !e.newValue) return;
+  // 주가로 다시 계산되는 값(수량 연동 종목의 금액, 목표 자동 채움)만 다른 저장은 무시 — 탭마다 주가 시점이 달라 서로 저장·재렌더를 주고받으며 화면이 계속 다시 그려지는 것을 막는다
+  const _sig = (d) => { try { return JSON.stringify(d, function (k, v) { if (k === 'entryAct' || k === 'coreAct' || k === 'alphaAct') return undefined; if (k === 'amt' && this && Number(this.qty) > 0 && !('pct' in this)) return undefined; return v; }); } catch (_) { return ''; } };
+  try { if (diary.data && _sig(JSON.parse(e.newValue)) === _sig(diary.data)) return; } catch (_) {}
   const apply = () => {
     try { diary.data = JSON.parse(e.newValue); } catch (_) { return; }
     Object.values(diary.saveTimers || {}).forEach(t => clearTimeout(t)); diary.saveTimers = {};
