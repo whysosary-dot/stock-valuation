@@ -668,6 +668,14 @@
   .sc-body { padding: 12px 16px 16px; }
   .sc-row { display: flex; gap: 10px; margin-top: 10px; align-items: flex-start; }
   .sc-row:first-child { margin-top: 0; }
+  /* 종목 행의 시기 열 — 위: 적어둔 시기 + 남은 분기, 아래: 분기 칸(글자 없음) */
+  .scn2-when { min-width:0; }
+  .scn2-when .lab { display:flex; justify-content:space-between; gap:6px; font-size:11px; color:var(--text-dim); margin-bottom:3px; white-space:nowrap; }
+  .scn2-when .lab span { overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .scn2-when .lab b { color:#3730a3; font-weight:700; flex:none; } .scn2-when .lab b.late { color:#d3273e; }
+  .scn2-when .swv-bar { gap:2px; } .scn2-when .swv-seg { height:8px; border-radius:3px; } .scn2-when .swv-seg span { display:none; } .scn2-when .swv-seg.goal { border-width:1.5px; }
+  .scn2-when .none { font-size:11px; color:var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .scn2-rr { min-width:0; } .scn2-meta { min-width:0; overflow:hidden; }
   /* 매도 시기 시각화 (분기 칸) */
   .sc-when-viz { flex: 1 1 100%; margin: 2px 0 0; }
   .swv-bar { display: flex; gap: 3px; }
@@ -1015,7 +1023,7 @@
   .scn2-lh .add:hover { border-color:var(--accent); color:var(--accent); }
   .scn2-item { background:var(--panel); border:1px solid var(--border); border-radius:12px; margin:0 0 8px; box-shadow:var(--shadow); overflow:hidden; }
   .scn2-item.held { border-left:4px solid #16a34a; }
-  .scn2-row { display:grid; grid-template-columns: minmax(120px,1.3fr) minmax(220px,2.2fr) auto auto; gap:12px; align-items:center; padding:10px 14px; cursor:pointer; }
+  .scn2-row { display:grid; grid-template-columns: 290px minmax(180px,1fr) 230px 92px 168px; gap:12px; align-items:center; padding:10px 14px; cursor:pointer; }
   .scn2-row:hover { background:var(--panel-2); }
   .scn2-nm { font-weight:800; font-size:14px; display:flex; align-items:center; gap:6px; min-width:0; }
   .scn2-nm span.n { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -1051,7 +1059,8 @@
   .scn2-hist { border:0; background:none; padding:1px 4px; margin:0; font:inherit; color:inherit; cursor:pointer; border-radius:6px; }
   .scn2-hist:hover { background:var(--panel-2); color:#6d28d9; }
   @media (min-width: 701px) { .scn2-body > .sc-card:not(.archived) > .dcard-header:not(:has(> .sc-name:empty)) { display:none !important; } }
-  @media (max-width: 700px) { .scn2-row { grid-template-columns: 1fr auto; } .scn2-bar { grid-column:1 / -1; } .scn2-meta { display:none; } }
+  @media (max-width: 1180px) { .scn2-row { grid-template-columns: 220px minmax(140px,1fr) 170px 76px 150px; gap:10px; } }
+  @media (max-width: 700px) { .scn2-row { grid-template-columns: 1fr auto; } .scn2-bar, .scn2-when { grid-column:1 / -1; } .scn2-meta { display:none; } }
   .diary-new-card-btn {
     width: 100%; padding: 15px; border: 2px dashed var(--border);
     border-radius: 12px; background: transparent; cursor: pointer;
@@ -1694,7 +1703,6 @@ td input, td textarea{border-radius:8px}
       <button class="dtab active" data-tab="daily">📔 일기<span class="dtab-cnt" id="cnt-daily">0</span></button>
       <button class="dtab" data-tab="scenario">💼 포트폴리오<span class="dtab-cnt" id="cnt-scenario">0</span></button>
       <button class="dtab" data-tab="highlights">🔴 강조<span class="dtab-cnt" id="cnt-highlights">0</span></button>
-      <button class="dtab" data-tab="rules">📏 규칙</button>
       <button class="dtab" data-tab="advice">🧭 조언</button>
     </div>
     <span class="spacer"></span>
@@ -1707,9 +1715,6 @@ td input, td textarea{border-radius:8px}
     <div id="feed-daily"  class="diary-feed active"></div>
     <div id="feed-scenario" class="diary-feed"></div>
     <div id="feed-highlights" class="diary-feed"></div>
-    <div id="feed-rules" class="diary-feed" style="padding:0;overflow:hidden">
-      <iframe id="rules-frame" style="width:100%;height:100%;border:none;display:block;" title="규칙 — 투자 규칙 · 자동 점검"></iframe>
-    </div>
     <div id="feed-advice" class="diary-feed" style="padding:0;overflow:hidden">
       <iframe id="advice-frame" style="width:100%;height:100%;border:none;display:block;" title="조언 — 투자 과정 코칭"></iframe>
     </div>
@@ -3656,12 +3661,13 @@ function autoSnapshotDiary() {
   const sc = Array.isArray(d.scenario) ? d.scenario : [];
   sc.forEach(item => {
     if (!item || item.archived) return;
-    if (!probeText((item.buy || '') + (item.sell || '') + (item.cmt || ''))) return;
+    const g6now = g6Snap(item.grid6);
+    if (!probeText((item.buy || '') + (item.sell || '') + (item.cmt || '')) && !g6now) return;
     if (!Array.isArray(item.hist)) item.hist = [];
     const snap = { d: today, buy: item.buy || '', sell: item.sell || '', cmt: item.cmt || '',
-                   safePx: item.safePx || '', sellPx: item.sellPx || '', sellWhen: item.sellWhen || '' };
+                   safePx: item.safePx || '', sellPx: item.sellPx || '', sellWhen: item.sellWhen || '', g6: g6now };
     const last = item.hist[0];
-    if (last && ['buy','sell','cmt','safePx','sellPx','sellWhen'].every(k => (last[k] || '') === (snap[k] || ''))) return;
+    if (last && ['buy','sell','cmt','safePx','sellPx','sellWhen'].every(k => (last[k] || '') === (snap[k] || '')) && g6Sig(last.g6) === g6Sig(g6now)) return;
     item.hist = item.hist.filter(h => h.d !== today); item.hist.unshift(snap);
     if (item.hist.length > 30) item.hist.length = 30;
     done.push('🗂 ' + (item.name || '(이름 없음)'));
@@ -4222,7 +4228,7 @@ function scList() {
 /* 이력 비교용 키 — 서식·공백·문장 끝 마침표 차이는 같은 내용으로 본다 */
 function scHistKey(h) {
   const txt = v => { const p = document.createElement('div'); p.innerHTML = v || ''; return (p.innerText || p.textContent || '').replace(/\s+/g, ' ').trim().replace(/[.。]+$/, ''); };
-  return JSON.stringify([txt(h.buy), txt(h.sell), txt(h.cmt), String(h.safePx || '').trim(), String(h.sellPx || '').trim(), String(h.sellWhen || '').trim()]);
+  return JSON.stringify([txt(h.buy), txt(h.sell), txt(h.cmt), String(h.safePx || '').trim(), String(h.sellPx || '').trim(), String(h.sellWhen || '').trim(), g6Sig(h.g6 !== undefined ? h.g6 : g6Snap(h.grid6))]);
 }
 /* 내용이 같은 이력이 연달아 있으면 과거 것 하나만 남김 (hist 는 최신순) */
 function scDedupeHist(item) {
@@ -4247,6 +4253,14 @@ const G6_DEF = [
   ['rr',    '손익비',            '가격 기준 — 하방 vs 상방',                     '예: 하방 -15%(안전마진가) · 상방 +60%(목표가) → 4:1'],
 ];
 const G6_SYM = ['·', '○', '△', '✕'];
+// 기록(이력)용 6격자 스냅샷 — 평가(s)나 메모(n)가 있는 칸만. 아무것도 없으면 null
+function g6Snap(grid6) {
+  const g = grid6 || {}; const out = {}; let any = false;
+  G6_DEF.forEach(([k]) => { const s = Number((g[k] || {}).s) || 0, n = String((g[k] || {}).n || '').trim(); if (s || n) { out[k] = { s, n }; any = true; } });
+  return any ? out : null;
+}
+function g6Sig(x) { return x ? JSON.stringify(G6_DEF.map(([k]) => [Number((x[k] || {}).s) || 0, String((x[k] || {}).n || '').trim()])) : ''; }
+const G6_BEFORE = new WeakMap();   // 카드가 그려질 때의 6격자 상태 — 다른 날 처음 고칠 때 '고치기 전' 값을 이력에 남기기 위해
 function g6Score(item) {
   const g = item && item.grid6 || {};
   // 점수: ○ 1점 · △ 0.5점 · ✕ 0점 · 미평가 0점 (6점 만점)
@@ -4262,6 +4276,7 @@ function g6Badge(item) {
 }
 function makeG6(item) {
   if (!item.grid6 || typeof item.grid6 !== 'object') item.grid6 = {};
+  G6_BEFORE.set(item, g6Snap(item.grid6));
   const box = document.createElement('div'); box.className = 'sc-g6';
   const head = document.createElement('div'); head.className = 'sc-g6-head';
   const score = document.createElement('span'); score.className = 'sc-g6-score';
@@ -4301,10 +4316,11 @@ function scSave(item, field, value) {
     if ((!item.hist.length || item.hist[0].d !== item.updated) && !(item.hist.length && scHistKey(item.hist[0]) === scHistKey(item))) {
       const probe = document.createElement('div');
       probe.innerHTML = (item.buy || '') + (item.sell || '') + (item.cmt || '');
-      if ((probe.innerText || '').trim()) {
+      const g6b = G6_BEFORE.has(item) ? G6_BEFORE.get(item) : g6Snap(item.grid6);
+      if ((probe.innerText || '').trim() || g6b) {
         item.hist.unshift({ d: item.updated, buy: item.buy || '', sell: item.sell || '', cmt: item.cmt || '',
                             safePx: item.safePx || '',
-                            sellPx: item.sellPx || '', sellWhen: item.sellWhen || '' });
+                            sellPx: item.sellPx || '', sellWhen: item.sellWhen || '', g6: g6b });
         if (item.hist.length > 20) item.hist.length = 20;
       }
     }
@@ -4587,6 +4603,15 @@ function makeScenarioCard(item) {
       line.innerHTML = `<span style="opacity:.75;">${lab} · </span>` + meta.join(' · ').replace(/</g, '&lt;');
       div.appendChild(line);
     });
+    if (h.g6) {   // 6격자: 점수 + ○△✕ + 메모가 있는 칸
+      const sc6 = g6Score({ grid6: h.g6 });
+      const line = document.createElement('div');
+      line.innerHTML = `<span style="opacity:.75;">6격자 · </span><b>${sc6.ptsTxt}</b> / ${sc6.total}점 · ` + G6_DEF.map(([k, lab], i) => `${i + 1}${G6_SYM[Number((h.g6[k] || {}).s) || 0]}`).join(' ');
+      div.appendChild(line);
+      G6_DEF.forEach(([k, lab], i) => { const n = String((h.g6[k] || {}).n || '').trim(); if (!n) return;
+        const nl = document.createElement('div'); nl.style.cssText = 'padding-left:14px;opacity:.9;';
+        nl.textContent = `${i + 1}. ${lab} ${G6_SYM[Number((h.g6[k] || {}).s) || 0]} — ${n}`; div.appendChild(nl); });
+    }
     histBox.appendChild(div);
   });
   body.insertBefore(histBox, body.firstChild);   // 과거 기록은 카드 맨 위에 — 버튼을 누르면 스크롤 없이 바로 보이게 (2026-12-01)
@@ -6209,6 +6234,15 @@ function scWhenInfo(item) {
   const lab = i => String(Math.floor(i / 4)).slice(2) + '.' + (i % 4 + 1) + 'Q';
   return { tg: tg.qi, cur, start, frac, left, months, lab };
 }
+function scWhenRow(item) {   // 종목 행용: 적어둔 시기 + 남은 분기 + 글자 없는 분기 칸
+  const txt = String(item && item.sellWhen || '').trim(); const w = scWhenInfo(item);
+  if (!w) return txt ? `<div class="none" title="${esc0(txt)}">시기 ${esc0(txt)}</div>` : '';
+  let segs = '';
+  for (let i = w.start; i <= w.tg; i++) { const st = i < w.cur ? 'past' : i === w.cur ? 'now' : 'next';
+    segs += `<div class="swv-seg ${st}${i === w.tg ? ' goal' : ''}" title="${w.lab(i)}">${st === 'now' ? `<i style="width:${Math.round(w.frac * 100)}%"></i>` : ''}</div>`; }
+  const left = w.left < 0 ? `<b class="late">${-w.left}분기 지남</b>` : w.left === 0 ? '<b>이번 분기</b>' : `<b>${w.left}분기 남음</b>`;
+  return `<div class="lab"><span title="${esc0(txt)}">${esc0(txt)}</span>${left}</div><div class="swv-bar" title="${w.lab(w.start)} ~ ${w.lab(w.tg)} · 지금 ${w.lab(w.cur)}">${segs}</div>`;
+}
 function scWhenViz(item) {
   const w = scWhenInfo(item); if (!w) return '';
   const n = w.tg - w.start + 1; let segs = '';
@@ -6343,10 +6377,10 @@ function renderFeedScenarioV2() {
         <div class="tr"><i class="${pos <= 0 ? 'lo' : pos >= 100 ? 'hi' : ''}" style="left:${pos}%"></i></div>`;
     } else if (scIsCash(item)) barHtml = '';
     else barHtml = `<div class="none">${p.px > 0 ? `${p.src} ${fmtPx(p.px, p.cur)}${p.ret != null ? ` · 수익률 ${p.ret >= 0 ? '+' : ''}${p.ret.toFixed(1)}%` : ''} · ` : ''}안전마진가·매도주가를 넣으면 위치와 손익비가 표시됩니다</div>`;
-    const wInfo = scWhenInfo(item);
-    const sub = ((item.sellWhen ? esc0(item.sellWhen) : '') || '') + (wInfo ? ` <em class="swv-chip${wInfo.left < 0 ? ' late' : ''}">${wInfo.left < 0 ? (-wInfo.left) + '분기 지남' : wInfo.left === 0 ? '이번 분기' : wInfo.left + '분기 남음'}</em>` : '');
-    row.innerHTML = `<div class="scn2-nm"><span class="n">${esc0(item.name || '(이름 없음)')}</span>${item.held ? '<span class="hb">보유</span>' : ''}${g6Badge(item)}${sub ? `<span class="sub">${sub}</span>` : ''}</div>
+    const whenHtml = scIsCash(item) ? '' : scWhenRow(item);
+    row.innerHTML = `<div class="scn2-nm"><span class="n">${esc0(item.name || '(이름 없음)')}</span>${item.held ? '<span class="hb">보유</span>' : ''}${g6Badge(item)}</div>
       <div class="scn2-bar">${barHtml}</div>
+      <div class="scn2-when">${whenHtml}</div>
       <div class="scn2-rr">${scIsCash(item) ? '' : `<div class="v ${p.state}">${rrTxt}</div><div class="k">손익비${rrLab ? ' · ' + rrLab : ''}</div>`}</div>
       <div class="scn2-meta">${item.updated ? '수정 ' + esc0(item.updated) : ''}${(item.hist || []).length ? ' · <button class="scn2-hist" title="과거 기록 보기 (날짜별)">🕘 ' + item.hist.length + '</button>' : ''}<span class="chev">▾</span></div>`;
     { const hb = row.querySelector('.scn2-hist'); if (hb) hb.addEventListener('click', (e) => { e.stopPropagation();
@@ -6494,7 +6528,6 @@ function initDiary() {
       // 강조·시나리오 탭은 들어올 때마다 최신 상태로 새로 그림
       if (diary.activeTab === 'highlights') renderFeedHighlights();
       if (diary.activeTab === 'scenario') renderFeedScenario();
-      if (diary.activeTab === 'rules') { const f = document.getElementById('rules-frame'); if (f) f.src = './rules/index.html?v=' + Date.now(); }
       if (diary.activeTab === 'advice') { const f = document.getElementById('advice-frame'); if (f) f.src = './advice/index.html?v=' + Date.now(); }
       // 탭이 보여진 후 모든 textarea 높이 재계산 (display:none 상태에서 scrollHeight=0 문제 해결)
       requestAnimationFrame(() => {
