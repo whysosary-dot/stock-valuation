@@ -4500,7 +4500,7 @@ function makeScenarioCard(item) {
   if (!isCash) {
     body.appendChild(mkRow('매도', 'sell', 'sell', '언제 파는가? (목표가 · 손절 기준 · 논리 훼손 조건)'));
     body.appendChild(mkSub('매도 주가', 'sellPx', 'sellWhen', '목표가', '예: 2Q 실적 발표 후 · 2026년 말'));
-    body.appendChild(mkRow('코멘트', 'cmt', 'cmt', '자유 메모 (근황 · 고민 · 체크할 것)'));
+    // 코멘트 칸은 2026-12-01 화면에서 제거 (일기에 쓰므로). item.cmt 데이터와 과거 기록은 그대로 둠
     body.appendChild(makeG6(item));
   }
 
