@@ -6071,11 +6071,11 @@ function renderFeedScenario() {
 
   if (archived.length) {
     const head = document.createElement('div'); head.className = 'sc-arch-head';
-    const wrap = document.createElement('div'); wrap.style.display = 'none';
-    let open = false;
+    const wrap = document.createElement('div');
+    let open = !!window._scnArchOpen; wrap.style.display = open ? 'block' : 'none';
     const label = () => `📦 보관됨 ${archived.length}개 ${open ? '접기 ▴' : '보기 ▾'}`;
     head.textContent = label();
-    head.addEventListener('click', () => { open = !open; wrap.style.display = open ? 'block' : 'none'; head.textContent = label(); });
+    head.addEventListener('click', () => { open = !open; window._scnArchOpen = open; wrap.style.display = open ? 'block' : 'none'; head.textContent = label(); });
     const archSearch = mkSearch('🔍 보관함 검색...', wrap);
     archSearch.style.marginTop = '10px';
     wrap.appendChild(archSearch);
@@ -6213,9 +6213,9 @@ function renderFeedScenarioV2() {
   if (!active.length && !archived.length) { const e = document.createElement('div'); e.className = 'diary-empty-state'; e.textContent = '종목별로 매수·보유·매도 기준을 미리 정해두고, 흔들릴 때 꺼내보세요!'; listWrap.appendChild(e); }
   feed.appendChild(listWrap);
   if (archived.length) {
-    const head = document.createElement('div'); head.className = 'sc-arch-head'; const wrap = document.createElement('div'); wrap.style.display = 'none'; let o = false;
+    const head = document.createElement('div'); head.className = 'sc-arch-head'; const wrap = document.createElement('div'); let o = !!window._scnArchOpen; wrap.style.display = o ? 'block' : 'none';   // 재렌더돼도 펼침 상태 유지
     const label = () => `📦 보관됨 ${archived.length}개 ${o ? '접기 ▴' : '보기 ▾'}`; head.textContent = label();
-    head.addEventListener('click', () => { o = !o; wrap.style.display = o ? 'block' : 'none'; head.textContent = label(); });
+    head.addEventListener('click', () => { o = !o; window._scnArchOpen = o; wrap.style.display = o ? 'block' : 'none'; head.textContent = label(); });
     archived.forEach(item => wrap.appendChild(mkItem(item)));
     feed.appendChild(head); feed.appendChild(wrap);
   }
