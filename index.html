@@ -741,6 +741,8 @@
   .sc-held.on { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
   .sc-hist { margin-top: 12px; border-top: 1px dashed #ddd6fe; padding-top: 4px; display: none; }
   .sc-hist.show { display: block; }
+  .sc-hist:first-child { margin: 0 0 12px; border-top: 0; border-bottom: 1px dashed #ddd6fe; padding: 0 0 8px; }   /* 카드 맨 위에 놓일 때 */
+  .sc-hist:not(.show) + .sc-row { margin-top: 0; }
   .sc-hist-item {
     font-size: 12.5px; color: var(--text-dim); background: var(--panel-2);
     border-radius: 10px; padding: 8px 11px; margin-top: 7px; line-height: 1.6;
