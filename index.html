@@ -670,6 +670,9 @@
   .sc-row:first-child { margin-top: 0; }
   /* [52주 위치 막대 — 2026-12-01 시험 추가] 주가 막대 왼쪽: 52주 최저~최고 사이에서 현재가 위치 */
   .scn2-w52 { min-width:0; }
+  /* 세 막대(52주·주가·시기)는 칸 아래쪽에 맞춘다 — 글자가 두 줄로 넘어가는 칸이 있어도 막대 높이가 같게 */
+  .scn2-w52, .scn2-bar, .scn2-when { align-self:end; padding-bottom:3px; }
+  .scn2-bar .lab { align-items:flex-end; gap:4px; } .scn2-bar .lab > span { min-width:0; }
   .scn2-w52 .lab { display:flex; justify-content:space-between; gap:4px; font-size:11px; color:var(--text-dim); margin-bottom:3px; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .scn2-w52 .lab b { color:var(--text); font-weight:700; }
   .scn2-w52 .tr { position:relative; height:8px; border-radius:4px; background:linear-gradient(90deg,#9aa6ba,#d3d9e4); border:1px solid #b4bccb; }
