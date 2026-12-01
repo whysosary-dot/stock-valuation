@@ -1021,6 +1021,11 @@
   .scn2-body { display:none; border-top:1px dashed var(--border); padding:4px 6px 6px; }
   .scn2-item.open .scn2-body { display:block; }
   .scn2-body > .dcard { margin:0 !important; border:0 !important; box-shadow:none !important; }
+  /* 펼친 카드 안쪽 머리줄: 종목명·수정일은 위 행에 이미 있으므로 숨기고 버튼만 오른쪽에 (이름 변경은 ✎) */
+  .scn2-body > .sc-card > .dcard-header { background:none !important; border:0 !important; box-shadow:none !important; padding:4px 8px 0 !important; justify-content:flex-end; min-height:0; flex-wrap:nowrap !important; }
+  .scn2-body > .sc-card > .dcard-header > .sc-grip, .scn2-body > .sc-card > .dcard-header > .sc-upd { display:none !important; }
+  .scn2-body > .sc-card:not(.sc-rename) > .dcard-header > .sc-name:not(:empty) { display:none !important; }
+  .scn2-body > .sc-card.sc-rename > .dcard-header > .sc-name { flex:1 1 auto !important; order:0 !important; }
   @media (max-width: 700px) { .scn2-row { grid-template-columns: 1fr auto; } .scn2-bar { grid-column:1 / -1; } .scn2-meta { display:none; } }
   .diary-new-card-btn {
     width: 100%; padding: 15px; border: 2px dashed var(--border);
@@ -6203,7 +6208,10 @@ function renderFeedScenarioV2() {
       <div class="scn2-rr">${scIsCash(item) ? '' : `<div class="v ${p.state}">${rrTxt}</div><div class="k">손익비 · ${rrLab}</div>`}</div>
       <div class="scn2-meta">${item.updated ? '수정 ' + esc0(item.updated) : ''}${(item.hist || []).length ? ' · 🕘 ' + item.hist.length : ''}<span class="chev">▾</span></div>`;
     const bodyEl = document.createElement('div'); bodyEl.className = 'scn2-body';
-    const mount = () => { if (!bodyEl.childElementCount) bodyEl.appendChild(makeScenarioCard(item)); };
+    const mount = () => { if (bodyEl.childElementCount) return; const c = makeScenarioCard(item); bodyEl.appendChild(c);
+      const hd = c.querySelector(':scope > .dcard-header'), nmEl = hd && hd.querySelector('.sc-name');
+      if (hd && nmEl) { const rn = document.createElement('button'); rn.className = 'sc-btn'; rn.textContent = '✎'; rn.title = '종목명 바꾸기';
+        rn.addEventListener('click', () => { const on = c.classList.toggle('sc-rename'); if (on) nmEl.focus(); }); nmEl.after(rn); } };
     if (el.classList.contains('open')) mount();
     row.addEventListener('click', (e) => { if (e.target.closest('a,button,input,textarea,[contenteditable]')) return; const now = !el.classList.contains('open'); el.classList.toggle('open', now); if (now) { mount(); open.add(item.id); } else open.delete(item.id); scnOpenSave(open); });
     el.appendChild(row); el.appendChild(bodyEl); return el;
