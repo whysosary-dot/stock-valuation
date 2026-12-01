@@ -6236,6 +6236,12 @@ function renderFeedScenarioV2() {
   const search = document.createElement('input'); search.type = 'search'; search.className = 'sc-search'; search.placeholder = '🔍 종목 검색...'; search.autocomplete = 'off';
   search.addEventListener('input', () => { const q = search.value.trim().toLowerCase(); listWrap.querySelectorAll('.scn2-item').forEach(c => { c.style.display = !q || (c.innerText || '').toLowerCase().includes(q) ? '' : 'none'; }); });
   lh.appendChild(search);
+  // 전체 펼치기 / 전체 접기 — 지금 목록에 보이는 종목(필터 적용) 기준
+  [['전체 펼치기', true], ['전체 접기', false]].forEach(([lab, on]) => {
+    const bt = document.createElement('button'); bt.className = 'add'; bt.textContent = lab;
+    bt.addEventListener('click', () => { const o = scnOpenSet(); shown.forEach(x => { if (on) o.add(x.id); else o.delete(x.id); }); scnOpenSave(o); renderFeedScenario(); });
+    lh.appendChild(bt);
+  });
   const add = document.createElement('button'); add.className = 'add'; add.textContent = '+ 종목 추가';
   add.addEventListener('click', () => {
     const id = 'sc' + Date.now().toString(36);
