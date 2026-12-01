@@ -1019,7 +1019,7 @@
   .scn2-bar .none { font-size:11.5px; color:var(--text-dim); }
   .scn2-rr { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .scn2-rr .v { font-weight:800; font-size:14px; }
-  .scn2-rr .v.go { color:#16a34a; } .scn2-rr .v.no { color:#d3273e; } .scn2-rr .v.best { color:#16a34a; }
+  .scn2-rr .v, .scn2-rr .v.go, .scn2-rr .v.no, .scn2-rr .v.best { color:#2563eb; }
   .scn2-rr .k { font-size:10.5px; color:var(--text-dim); }
   .scn2-meta { font-size:11px; color:var(--text-dim); white-space:nowrap; text-align:right; }
   .scn2-meta .chev { display:inline-block; margin-left:6px; transition:transform .15s; }
@@ -6265,7 +6265,7 @@ function renderFeedScenarioV2() {
     el.dataset.id = item.id;
     const row = document.createElement('div'); row.className = 'scn2-row';
     const rrTxt = p.rr == null ? '—' : p.rr === Infinity ? '∞' : p.rr.toFixed(1);
-    const rrLab = { best: '안전가 이하', go: '접근 가능', no: '접근 금지', none: '상방 없음', miss: '가격 미설정' }[p.state];
+    const rrLab = { best: '안전가 이하', go: '', no: '', none: '상방 없음', miss: '가격 미설정' }[p.state];   // '접근 가능/금지' 문구는 2026-12-01 삭제 (기준: 손익비 3)
     let barHtml;
     if (p.px > 0 && p.safe > 0 && p.sell > 0 && p.sell > p.safe) {
       const pos = Math.max(0, Math.min(100, (p.px - p.safe) / (p.sell - p.safe) * 100));
@@ -6276,7 +6276,7 @@ function renderFeedScenarioV2() {
     const sub = (item.sellWhen ? esc0(item.sellWhen) : '') || '';
     row.innerHTML = `<div class="scn2-nm"><span class="n">${esc0(item.name || '(이름 없음)')}</span>${item.held ? '<span class="hb">보유</span>' : ''}${g6Badge(item)}${sub ? `<span class="sub">${sub}</span>` : ''}</div>
       <div class="scn2-bar">${barHtml}</div>
-      <div class="scn2-rr">${scIsCash(item) ? '' : `<div class="v ${p.state}">${rrTxt}</div><div class="k">손익비 · ${rrLab}</div>`}</div>
+      <div class="scn2-rr">${scIsCash(item) ? '' : `<div class="v ${p.state}">${rrTxt}</div><div class="k">손익비${rrLab ? ' · ' + rrLab : ''}</div>`}</div>
       <div class="scn2-meta">${item.updated ? '수정 ' + esc0(item.updated) : ''}${(item.hist || []).length ? ' · <button class="scn2-hist" title="과거 기록 보기 (날짜별)">🕘 ' + item.hist.length + '</button>' : ''}<span class="chev">▾</span></div>`;
     const bodyEl = document.createElement('div'); bodyEl.className = 'scn2-body';
     const mount = () => { if (!bodyEl.childElementCount) bodyEl.appendChild(makeScenarioCard(item)); };
