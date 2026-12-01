@@ -810,6 +810,67 @@
 
   /* 데스크톱: 값 묶음은 투명 컨테이너 (기존 한 줄 레이아웃 유지) */
   .pf-vals { display: contents; }
+  /* ── 💼 포트폴리오 통합 카드 (실제 vs 목표) ── */
+  .pfm-rows { min-width: 300px; }
+  .pfm-sum { font-size: 12px; color: var(--text-dim); padding: 0 0 8px; }
+  .pfm-sum b { color: var(--text); }
+  .pfm-row { display: grid; grid-template-columns: minmax(96px, 1.1fr) minmax(90px, 1.6fr) 104px 118px 14px; gap: 12px; align-items: center; padding: 9px 4px; cursor: pointer; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .pfm-row:hover { background: var(--row-hover); }
+  .pfm-head { cursor: default; border-top: 0; padding: 0 4px 5px; font-size: 11px; color: var(--text-dim); font-weight: 600; }
+  .pfm-head:hover { background: none; }
+  .pfm-legend i { display: inline-block; vertical-align: middle; margin: 0 3px 0 0; }
+  .pfm-legend i.a { width: 14px; height: 7px; border-radius: 3px; background: #a78bfa; }
+  .pfm-legend i.t { width: 2px; height: 11px; background: var(--text); margin-left: 8px; }
+  .pfm-name { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .pfm-name b { font-size: 13.5px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pfm-rank, .pfm-tag { font-style: normal; font-size: 10px; font-weight: 700; border-radius: 5px; padding: 0 5px; line-height: 16px; white-space: nowrap; }
+  .pfm-rank { background: var(--panel-2); color: var(--text-dim); }
+  .pfm-tag { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; }
+  .pfm-bar { position: relative; height: 10px; border-radius: 5px; background: var(--panel-2); }
+  .pfm-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; transition: width .2s; }
+  .pfm-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--text); border-radius: 1px; }
+  .pfm-num { text-align: right; white-space: nowrap; }
+  .pfm-num b { font-size: 14px; font-weight: 800; color: var(--text); }
+  .pfm-num small { font-size: 12px; color: var(--text-dim); }
+  .pfm-diff { text-align: right; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .pfm-diff.over { color: #d97706; } .pfm-diff.under { color: #2563eb; } .pfm-diff.ok { color: #16a34a; } .pfm-diff.none { color: var(--text-dim); font-weight: 500; }
+  .pfm-head .pfm-num, .pfm-head .pfm-diff { font-size: 11px; font-weight: 600; color: var(--text-dim); }
+  .pfm-chev { color: var(--text-dim); font-size: 15px; transition: transform .15s; text-align: center; }
+  .pfm-item.open .pfm-chev { transform: rotate(90deg); }
+  .pfm-detail { display: none; margin: 0 0 10px; padding: 10px 12px; background: var(--readonly); border: 1px solid var(--border); border-radius: 10px; }
+  .pfm-item.open .pfm-detail { display: block; }
+  .pfm-blk { display: flex; gap: 10px; align-items: flex-start; }
+  .pfm-blk + .pfm-blk { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+  .pfm-lab { flex: 0 0 34px; font-size: 11px; font-weight: 700; color: var(--text-dim); padding-top: 7px; }
+  .pfm-cnt { flex: 1; min-width: 0; }
+  .pfm-dim { font-size: 12px; color: var(--text-dim); padding-top: 6px; }
+  .pfm-detail .pf-row { padding: 2px 0 4px; border: 0 !important; }
+  .pfm-detail .pf-row > .pf-dot, .pfm-detail .pf-row > .pf-nm, .pfm-detail .pf-row > .pf-pct { display: none; }
+  .pfm-detail .pf-ret, .pfm-detail .pf-info { margin-left: 0; }
+  .pfm-detail .pf-info { margin-bottom: 2px; }
+  .pfm-detail .pf-amt-view { margin-left: auto; }
+  .pfm-tin { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .pfm-seg { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--text-dim); font-weight: 600; }
+  .pfm-seg input.pf-amt { width: 46px; text-align: center; padding: 3px 4px; font-size: 13px; flex: none; }
+  .pfm-tsum { font-size: 12.5px; color: var(--text-dim); white-space: nowrap; margin-right: 6px; }
+  .pfm-tsum b { color: #6d28d9; font-size: 13.5px; }
+  .pfm-btn { font-size: 11.5px !important; padding: 3px 9px !important; }
+  .pfm-fillline { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin-top: 7px; font-size: 11.5px; color: var(--text-dim); }
+  .pfm-fillline em { font-style: normal; font-weight: 700; margin-right: 2px; }
+  .pfm-fillline span { border-radius: 6px; padding: 1px 7px; background: var(--panel-2); white-space: nowrap; }
+  .pfm-fillline span.ok { background: #eef7ee; color: #166534; } .pfm-fillline span.over { background: #fff7e6; color: #b45309; }
+  .pfm-fillline span.part { background: #eef3ff; color: #1d4ed8; }
+  .pfm-fillline span.hint { background: none; padding-left: 2px; }
+  .pfm-add { margin-top: 10px; width: 100%; padding: 7px 0; font-size: 12.5px; }
+  @media (max-width: 640px) {
+    .pfm-rows { min-width: 0; }
+    .pfm-row { grid-template-columns: 1fr auto 14px; grid-template-areas: "nm num chev" "bar diff chev"; gap: 6px 10px; padding: 10px 2px; }
+    .pfm-name { grid-area: nm; } .pfm-bar { grid-area: bar; } .pfm-num { grid-area: num; } .pfm-diff { grid-area: diff; } .pfm-chev { grid-area: chev; }
+    .pfm-head { display: none; }
+    .pfm-blk { flex-direction: column; gap: 2px; } .pfm-lab { padding-top: 0; flex: none; }
+    .pfm-detail .pf-row { display: flex; }
+  }
+
   /* 목표 포트 모바일 전용 보조 요소 — 데스크톱에선 숨김 */
   .pf-tgt-break, .pf-tgt-lab { display: none; }
   .pf-target-card .pf-row > .pf-pct { flex: 0 0 72px; }
@@ -5694,6 +5755,236 @@ function makePfReturnCard() {
 }
 
 function scIsCash(item) { return /^\s*현금/.test(item && item.name || ''); }
+/* ── 💼 포트폴리오 통합 카드 — 실제 비중(평가금액 ÷ 계좌 합계) vs 목표 % 를 종목당 한 줄로 ──
+   기본 화면: 종목 · 막대(색=실제, 세로선=목표) · 실제% / 목표% · 목표까지 금액.
+   행을 누르면 펼침: 보유(수량·매수가·수익률) + 목표(리서치·메인·추가 %, 순위).
+   리서치·메인·추가의 '실제'는 직접 입력하지 않고 실제 비중을 리서치→메인→추가 순으로 자동 배분한다. */
+window._pfmOpen = window._pfmOpen || new Set();
+function pfmKey(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+function pfmEok(v) {
+  v = Math.abs(Math.round(v || 0));
+  if (v >= 1e8) return (+(v / 1e8).toFixed(2)).toLocaleString('ko-KR') + '억';
+  if (v >= 1e4) return Math.round(v / 1e4).toLocaleString('ko-KR') + '만';
+  return v.toLocaleString('ko-KR') + '원';
+}
+/* 보유 종목 실제 비중(%) — 수량 연동 종목은 최신 주가로 */
+function pfmActuals(heldItems) {
+  let sum = 0; const amt = {};
+  (heldItems || []).forEach(it => {
+    const stk = scFindStock(it.name); const krw = stk ? pfPxKrw(stk) : 0;
+    let a = Number(it.amt) || 0;
+    if (it.qty && krw > 0) a = Math.round(it.qty * krw) || 0;
+    amt[pfmKey(it.name)] = (amt[pfmKey(it.name)] || 0) + a; sum += a;
+  });
+  const pct = {}; if (sum > 0) Object.keys(amt).forEach(k => { pct[k] = amt[k] / sum * 100; });
+  return { sum, amt, pct };
+}
+/* 실제 비중을 리서치→메인→추가 순으로 채워 pfTarget 의 entryAct·coreAct·alphaAct 에 기록 (요약 띠·보관 기록이 이 값을 씀) */
+function pfmSyncActuals(heldItems) {
+  const list = Array.isArray(diary.data.pfTarget) ? diary.data.pfTarget : [];
+  const A = pfmActuals(heldItems);
+  if (!(A.sum > 0)) return A;
+  const r1 = v => v > 0.04 ? +v.toFixed(1) : undefined;
+  list.forEach(t => {
+    const a = A.pct[pfmKey(t.name)] || 0;
+    const e = Math.min(a, Number(t.entry) || 0), c = Math.min(a - e, Number(t.core) || 0), al = Math.max(0, a - e - c);
+    t.entryAct = r1(e); t.coreAct = r1(c); t.alphaAct = r1(al);
+  });
+  return A;
+}
+function makeMergedPortfolioCard(heldItems) {
+  const tgt = () => { if (!Array.isArray(diary.data.pfTarget)) diary.data.pfTarget = []; return diary.data.pfTarget; };
+  // 기존 두 카드를 화면 밖에서 만들어 부품(합계·차트·보유 입력줄·메모·보관 기록)을 그대로 옮겨 쓴다
+  const oldPf = makePortfolioCard(heldItems);
+  const oldTg = makeTargetPortfolioCard(heldItems);
+  const heldParts = {};   // 시나리오 id → [입력줄, 수익률줄, 밸류줄]
+  { let cur = null;
+    const box = oldPf.querySelector('.pf-rows');
+    if (box) [...box.children].forEach(el => {
+      if (el.classList.contains('pf-row')) { const nm = el.querySelector('.pf-nm'); cur = nm && nm.dataset.pfid ? (heldParts[nm.dataset.pfid] = []) : null; }
+      if (cur) cur.push(el);
+    });
+  }
+
+  const card = document.createElement('div'); card.className = 'dcard pf-card pfm-card';
+  const header = document.createElement('div'); header.className = 'dcard-header';
+  const title = document.createElement('span'); title.className = 'dcard-date'; title.style.color = '#6d28d9'; title.textContent = '💼 포트폴리오';
+  header.appendChild(title);
+  const total = oldPf.querySelector('.pf-total') || document.createElement('span'); total.classList.add('pf-total');
+  header.appendChild(total);
+  const pfHistBox = oldPf.querySelector('.pf-hist'), tgHistBox = oldTg.querySelector('.pf-hist');
+  const histBtn = (box, n, lab, tip) => {
+    if (!box || !n) return;
+    const b = document.createElement('button'); b.className = 'sc-btn'; b.title = tip; b.textContent = `${lab} ${n}`;
+    b.addEventListener('click', () => box.classList.toggle('show')); header.appendChild(b);
+  };
+  histBtn(pfHistBox, (diary.data.pfHist || []).length, '🕘 비중', '보관된 비중 기록 보기');
+  histBtn(tgHistBox, (diary.data.pfTargetHist || []).length, '🎯 목표', '보관된 목표 기록 보기');
+  card.appendChild(header);
+
+  const body = document.createElement('div'); body.className = 'pf-body';
+  const chart = oldPf.querySelector('.pf-chart'); if (chart) body.appendChild(chart);
+  const rows = document.createElement('div'); rows.className = 'pf-rows pfm-rows'; body.appendChild(rows);
+
+  // 행 모델: 보유 종목 + 목표에만 있는 종목 + 현금
+  const isCashNm = n => pfmKey(n) === '현금';
+  const model = [];
+  heldItems.forEach(sc => model.push({ key: 's' + sc.id, sc, tg: isCashNm(sc.name) ? null : tgt().find(t => pfmKey(t.name) === pfmKey(sc.name)) || null, cash: isCashNm(sc.name) }));
+  tgt().forEach(t => { if (!isCashNm(t.name) && !model.some(m => m.tg === t)) model.push({ key: 't' + t.id, sc: null, tg: t, cash: false }); });
+  if (!model.some(m => m.cash)) model.push({ key: 'cash', sc: null, tg: null, cash: true });
+  const rk = t => !t ? 600 : t.rank === 'etc' ? 999 : (Number(t.rank) || 500);
+  const amt0 = m => m.sc ? (Number(m.sc.amt) || 0) : 0;
+  model.sort((a, b) => (a.cash - b.cash) || (amt0(b) - amt0(a)) || (rk(a.tg) - rk(b.tg)));
+
+  const saveDeb = () => { clearTimeout(diary.saveTimers['pfTarget']); diary.saveTimers['pfTarget'] = setTimeout(() => saveDiaryData(diary.data), 500); };
+  const rerender = () => { saveDiaryData(diary.data); renderFeedScenario(); };
+
+  const sumLine = document.createElement('div'); sumLine.className = 'pfm-sum'; rows.appendChild(sumLine);
+  const head = document.createElement('div'); head.className = 'pfm-row pfm-head';
+  head.innerHTML = '<span>종목</span><span class="pfm-legend"><i class="a"></i>실제 <i class="t"></i>목표</span><span class="pfm-num">실제 / 목표</span><span class="pfm-diff">목표까지</span><span></span>';
+  rows.appendChild(head);
+
+  const ui = [];
+  model.forEach(m => {
+    const name = m.cash ? '현금' : (m.sc ? m.sc.name : m.tg.name) || '';
+    const item = document.createElement('div'); item.className = 'pfm-item' + (window._pfmOpen.has(m.key) ? ' open' : '');
+    const row = document.createElement('div'); row.className = 'pfm-row'; row.title = '누르면 수량·매수가·목표 구간을 펼쳐요';
+    const nmEl = document.createElement('span'); nmEl.className = 'pfm-name';
+    const dot = document.createElement('i'); dot.className = 'pf-dot'; dot.style.background = m.cash ? PF_CASH_GRAY : pfColorFor(name);
+    const nmTxt = document.createElement('b'); nmTxt.textContent = m.cash ? '💵 현금' : (name || '(이름 없음)');
+    const rankEl = document.createElement('em'); rankEl.className = 'pfm-rank';
+    const noHold = document.createElement('em'); noHold.className = 'pfm-tag'; noHold.textContent = '미보유';
+    nmEl.append(dot, nmTxt, rankEl); if (!m.sc && !m.cash) nmEl.appendChild(noHold);
+    const bar = document.createElement('span'); bar.className = 'pfm-bar';
+    const fill = document.createElement('span'); fill.className = 'pfm-fill'; fill.style.background = m.cash ? PF_CASH_GRAY : pfColorFor(name);
+    const mark = document.createElement('span'); mark.className = 'pfm-mark';
+    bar.append(fill, mark);
+    const num = document.createElement('span'); num.className = 'pfm-num';
+    const diff = document.createElement('span'); diff.className = 'pfm-diff';
+    const chev = document.createElement('span'); chev.className = 'pfm-chev'; chev.textContent = '›';
+    row.append(nmEl, bar, num, diff, chev);
+    row.addEventListener('click', () => { const o = item.classList.toggle('open'); if (o) window._pfmOpen.add(m.key); else window._pfmOpen.delete(m.key); });
+    item.appendChild(row);
+
+    // ── 펼침 ──
+    const det = document.createElement('div'); det.className = 'pfm-detail';
+    const blk = (lab) => { const b = document.createElement('div'); b.className = 'pfm-blk'; const l = document.createElement('div'); l.className = 'pfm-lab'; l.textContent = lab; const c = document.createElement('div'); c.className = 'pfm-cnt'; b.append(l, c); det.appendChild(b); return c; };
+    const hc = blk('보유');
+    const parts = m.sc ? heldParts[m.sc.id] : null;
+    if (parts && parts.length) parts.forEach(el => hc.appendChild(el));
+    else { hc.className += ' pfm-dim'; hc.textContent = m.cash ? '현금 시나리오 카드에서 [보유]를 켜면 금액을 적을 수 있어요.' : '아직 보유하지 않은 종목입니다. 종목 시나리오 카드에서 [보유]를 켜면 수량을 적을 수 있어요.'; }
+    const tc = blk('목표');
+    let fillLine = null, sumEl = null;
+    if (m.cash) { tc.className += ' pfm-dim'; tc.textContent = '현금 목표는 100% − 종목 목표 합계로 자동 계산됩니다.'; }
+    else if (!m.tg) {
+      const add = document.createElement('button'); add.className = 'sc-btn pfm-btn'; add.textContent = '＋ 목표 비중 정하기';
+      add.addEventListener('click', e => { e.stopPropagation(); tgt().push({ id: 'tg' + Math.random().toString(36).slice(2, 8), name: m.sc.name }); window._pfmOpen.add(m.key); rerender(); });
+      tc.appendChild(add);
+    } else {
+      const t = m.tg;
+      if (t.pct != null && t.entry == null && t.core == null && t.alpha == null) { const p = Number(t.pct) || 0; t.core = Math.min(7, p) || undefined; t.alpha = p > 7 ? +(p - 7).toFixed(2) : undefined; }
+      const line = document.createElement('div'); line.className = 'pfm-tin';
+      if (!m.sc) {
+        const nm = document.createElement('input'); nm.className = 'pf-amt'; nm.type = 'text'; nm.placeholder = '종목명'; nm.style.cssText = 'width:120px;text-align:left;font-weight:600;'; nm.value = t.name || '';
+        nm.addEventListener('input', () => { t.name = nm.value.trim(); nmTxt.textContent = t.name || '(이름 없음)'; saveDeb(); });
+        line.appendChild(nm);
+      }
+      const mk = (key, lab, tip) => {
+        const w = document.createElement('label'); w.className = 'pfm-seg'; w.title = tip;
+        const s = document.createElement('span'); s.textContent = lab;
+        const inp = document.createElement('input'); inp.className = 'pf-amt'; inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = '%';
+        inp.value = t[key] != null ? String(t[key]) : '';
+        inp.addEventListener('input', () => {
+          const v = parseFloat(String(inp.value).replace(/[^\d.]/g, '')); t[key] = isFinite(v) ? v : undefined;
+          const s2 = (Number(t.entry) || 0) + (Number(t.core) || 0) + (Number(t.alpha) || 0); t.pct = s2 > 0 ? +s2.toFixed(2) : undefined; saveDeb();
+        });
+        w.append(s, inp); return w;
+      };
+      line.appendChild(mk('entry', '리서치', '리서치 물량 — 리서치 진행하며 조금씩 사는 소액~3% 구간'));
+      line.appendChild(mk('core', '메인', '메인 물량 — 최소 7% 권장 (끝까지 안 파는 초장기 수량)'));
+      line.appendChild(mk('alpha', '추가', '추가 물량 — 이슈 급등 시 분할 매도하는 물량'));
+      sumEl = document.createElement('span'); sumEl.className = 'pfm-tsum'; line.appendChild(sumEl);
+      const rw = document.createElement('label'); rw.className = 'pfm-seg'; rw.title = '포트 순위 — 숫자 (1이 최상위). 후보·실험 종목은 "기타"';
+      const rs = document.createElement('span'); rs.textContent = '순위';
+      const ri = document.createElement('input'); ri.className = 'pf-amt'; ri.type = 'text'; ri.placeholder = '–';
+      ri.value = t.rank === 'etc' ? '기타' : (t.rank != null ? String(t.rank) : '');
+      ri.addEventListener('input', () => {
+        const raw = ri.value.trim();
+        if (!raw) t.rank = undefined; else if (/[기타etcETC]/.test(raw)) t.rank = 'etc'; else { const n = parseInt(raw.replace(/[^\d]/g, ''), 10); t.rank = n > 0 ? n : undefined; }
+        saveDeb();
+      });
+      ri.addEventListener('change', () => { const rv = x => x.rank === 'etc' ? 999 : (Number(x.rank) || 500); diary.data.pfTarget = tgt().slice().sort((a, b) => rv(a) - rv(b)); saveDeb(); });
+      rw.append(rs, ri); line.appendChild(rw);
+      const del = document.createElement('button'); del.className = 'sc-btn pfm-btn'; del.textContent = '목표에서 빼기';
+      del.addEventListener('click', e => { e.stopPropagation(); svConfirm(`목표 포트에서 '${t.name || '(이름 없음)'}' 을 뺄까요?`, () => { diary.data.pfTarget = tgt().filter(x => x !== t); diaryTombstone('pfTarget', t); rerender(); }); });
+      line.appendChild(del);
+      tc.appendChild(line);
+      fillLine = document.createElement('div'); fillLine.className = 'pfm-fillline'; tc.appendChild(fillLine);
+    }
+    item.appendChild(det);
+    rows.appendChild(item);
+    ui.push({ m, name, fill, mark, num, diff, rankEl, fillLine, sumEl });
+  });
+
+  const addBtn = document.createElement('button'); addBtn.className = 'sc-btn pfm-add'; addBtn.textContent = '＋ 목표 종목 추가';
+  addBtn.title = '아직 보유하지 않은 종목의 목표 비중을 미리 정해둘 때';
+  addBtn.addEventListener('click', () => { const t = { id: 'tg' + Math.random().toString(36).slice(2, 8), name: '' }; tgt().push(t); window._pfmOpen.add('t' + t.id); rerender(); });
+  rows.appendChild(addBtn);
+
+  const f1 = v => (+v.toFixed(1)).toFixed(1).replace(/\.0$/, '');
+  const refresh = () => {
+    const A = pfmSyncActuals(heldItems);
+    const pctSum = tgt().reduce((a, t) => a + (isCashNm(t.name) ? 0 : (Number(t.pct) || 0)), 0);
+    const cashT = pctSum > 0 && pctSum < 100 - 0.05 ? 100 - pctSum : 0;
+    const vals = ui.map(u => {
+      const k = pfmKey(u.name);
+      const act = u.m.sc ? (A.pct[k] || 0) : (u.m.cash ? (A.pct['현금'] || 0) : 0);
+      const tg = u.m.cash ? (pctSum > 0 ? cashT : null) : (u.m.tg && Number(u.m.tg.pct) > 0 ? Number(u.m.tg.pct) : null);
+      return { act, tg };
+    });
+    const scale = Math.max(20, Math.ceil(Math.max(...vals.map(v => Math.max(v.act, v.tg || 0))) / 10) * 10);
+    ui.forEach((u, i) => {
+      const { act, tg } = vals[i];
+      u.fill.style.width = Math.min(100, act / scale * 100) + '%';
+      u.mark.style.display = tg != null && tg > 0 ? '' : 'none';
+      u.mark.style.left = Math.min(100, (tg || 0) / scale * 100) + '%';
+      u.num.innerHTML = `<b>${act > 0 ? f1(act) + '%' : '–'}</b><small>${tg != null ? ' / ' + f1(tg) + '%' : ''}</small>`;
+      let cls = 'none', txt = '목표 없음', tip = '';
+      if (tg != null) {
+        const d = act - tg; tip = `실제 ${f1(act)}% − 목표 ${f1(tg)}% = ${d >= 0 ? '+' : ''}${f1(d)}%p`;
+        const won = A.sum > 0 ? pfmEok(A.sum * d / 100) : f1(Math.abs(d)) + '%p';
+        if (Math.abs(d) < 1.5) { cls = 'ok'; txt = '✓ 적정'; }
+        else if (d > 0) { cls = 'over'; txt = `▲ ${won} 초과`; }
+        else { cls = 'under'; txt = `▼ ${won} 부족`; }
+      } else if (!(act > 0)) txt = '';
+      u.diff.className = 'pfm-diff ' + cls; u.diff.textContent = txt; u.diff.title = tip;
+      const t = u.m.tg;
+      u.rankEl.textContent = t && t.rank != null ? (t.rank === 'etc' ? '기타' : t.rank) : ''; u.rankEl.style.display = u.rankEl.textContent ? '' : 'none';
+      if (u.sumEl && t) u.sumEl.innerHTML = `= 목표 <b>${f1(Number(t.pct) || 0)}%</b>` + (A.sum > 0 && Number(t.pct) > 0 ? ` <small>(${pfmEok(A.sum * t.pct / 100)})</small>` : '');
+      if (u.fillLine && t) {
+        const seg = (lab, a, g) => { a = Number(a) || 0; g = Number(g) || 0; if (!a && !g) return ''; const c = g > 0 && a >= g - 0.05 ? (a > g + 1.5 ? 'over' : 'ok') : (a > 0 ? 'part' : 'zero'); return `<span class="${c}">${lab} <b>${f1(a)}</b> / ${f1(g)}%</span>`; };
+        let h = [seg('리서치', t.entryAct, t.entry), seg('메인', t.coreAct, t.core), seg('추가', t.alphaAct, t.alpha)].filter(Boolean).join('');
+        const al = Number(t.alphaAct) || 0, q = u.m.sc ? Number(u.m.sc.qty) || 0 : 0;
+        if (al > 0 && act > 0) h += `<span class="hint">추가 물량 = 보유분의 ${Math.round(al / act * 100)}%${q > 0 ? ` (약 ${Math.round(q * al / act).toLocaleString('ko-KR')}주)` : ''}</span>`;
+        u.fillLine.innerHTML = h ? '<em>채움(자동)</em>' + h : '';
+      }
+    });
+    sumLine.innerHTML = pctSum > 0
+      ? `목표 구성 · 종목 <b${pctSum > 100.05 ? ' style="color:#d97706"' : ''}>${f1(pctSum)}%</b>` + (pctSum > 100.05 ? ' <span style="color:#d97706">(100% 초과)</span>' : ` + 현금 <b>${f1(cashT)}%</b>`)
+      : '목표 비중을 아직 정하지 않았어요. 종목 행을 눌러 [목표 비중 정하기]를 눌러 보세요.';
+  };
+  let rt = null;
+  card.addEventListener('input', () => { clearTimeout(rt); rt = setTimeout(refresh, 80); });
+  refresh();
+
+  // 메모·보관 기록 (기존 것 그대로)
+  const m1 = oldPf.querySelector('.pf-memo'), m2 = oldTg.querySelector('.pf-memo');
+  if (m1) body.appendChild(m1); if (m2) body.appendChild(m2);
+  if (pfHistBox) body.appendChild(pfHistBox); if (tgHistBox) body.appendChild(tgHistBox);
+  card.appendChild(body);
+  return card;
+}
+
 function renderFeedScenario() {
   if (scnUiMode() === 'v2') return renderFeedScenarioV2();
   try { let ch = false; scList().forEach(it => { if (scDedupeHist(it)) ch = true; }); if (ch) saveDiaryData(diary.data); } catch (_) {}
@@ -5718,10 +6009,8 @@ function renderFeedScenario() {
   const active = list.filter(s => s && !s.archived);
   const archived = list.filter(s => s && s.archived);
 
-  // 🎯 목표 포트폴리오 — 맨 위 고정
-  feed.appendChild(makeTargetPortfolioCard(active.filter(s => s.held)));
-  // 포트 비중 카드 — 그 아래 (보유중으로 표시한 종목만)
-  feed.appendChild(makePortfolioCard(active.filter(s => s.held)));
+  // 💼 포트폴리오 통합 카드 (실제 비중 vs 목표) — 맨 위 고정
+  feed.appendChild(makeMergedPortfolioCard(active.filter(s => s.held)));
   const newBtn = document.createElement('button');
   newBtn.className = 'diary-new-card-btn'; newBtn.textContent = '+ 종목 시나리오 추가';
   newBtn.addEventListener('click', () => {
@@ -5835,6 +6124,7 @@ function renderFeedScenarioV2() {
   const strip = document.createElement('div'); strip.className = 'scn2-strip';
   const tot = held.reduce((s, it) => s + (Number(it.amt) || 0), 0);
   const tgt = Array.isArray(diary.data.pfTarget) ? diary.data.pfTarget : [];
+  try { pfmSyncActuals(held); } catch (_) {}
   const tgtAct = tgt.reduce((s, it) => s + (Number(it.entryAct) || 0) + (Number(it.coreAct) || 0) + (Number(it.alphaAct) || 0), 0);
   const tgtPct = tgt.reduce((s, it) => s + (Number(it.pct) || 0), 0);
   const maxW = tgt.reduce((m, it) => Math.max(m, (Number(it.entryAct) || 0) + (Number(it.coreAct) || 0) + (Number(it.alphaAct) || 0)), 0);
@@ -5853,15 +6143,15 @@ function renderFeedScenarioV2() {
   const panel = document.createElement('div'); panel.className = 'scn2-panel';
   const ph = document.createElement('div'); ph.className = 'scn2-ph';
   const seg = document.createElement('div'); seg.className = 'scn2-seg';
-  let pv = localStorage.getItem('sv_scn_panel') || 'target';
+  let pv = localStorage.getItem('sv_scn_panel') || 'pf'; if (pv === 'target') pv = 'pf';
   let folded = localStorage.getItem('sv_scn_panel_fold') === '1';
   const body = document.createElement('div'); body.className = 'scn2-pb';
-  const views = [['target', '🎯 목표 포트'], ['pf', '💼 포트 비중'], ['ret', '📈 월간 수익률']];
+  const views = [['pf', '💼 포트폴리오'], ['ret', '📈 월간 수익률']];
   const drawPanel = () => {
     seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === pv));
     body.innerHTML = ''; body.style.display = folded ? 'none' : '';
     if (folded) return;
-    body.appendChild(pv === 'target' ? makeTargetPortfolioCard(held) : pv === 'pf' ? makePortfolioCard(held) : makePfReturnCard());
+    body.appendChild(pv === 'pf' ? makeMergedPortfolioCard(held) : makePfReturnCard());
   };
   views.forEach(([v, lab]) => { const b = document.createElement('button'); b.dataset.v = v; b.textContent = lab; b.addEventListener('click', () => { pv = v; folded = false; localStorage.setItem('sv_scn_panel', v); localStorage.setItem('sv_scn_panel_fold', '0'); drawPanel(); }); seg.appendChild(b); });
   const fold = document.createElement('button'); fold.className = 'fold'; fold.textContent = folded ? '펼치기 ▾' : '접기 ▴';
