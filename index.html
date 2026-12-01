@@ -677,7 +677,7 @@
   .scn2-when .tr { position:relative; height:8px; border-radius:4px; background:#c5ccd9; border:1px solid #b4bccb; }
   .scn2-when .tr em { position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:#6366f1; }
   .scn2-when .tr i { position:absolute; top:-4px; width:14px; height:14px; border-radius:50%; background:var(--text); border:2px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.3); transform:translateX(-50%); }
-  .scn2-when .tr i.hi { background:#d3273e; }
+
   .scn2-when .none { font-size:11px; color:var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .scn2-rr { min-width:0; } .scn2-meta { min-width:0; overflow:hidden; }
   /* 매도 시기 시각화 (분기 칸) */
@@ -1036,9 +1036,9 @@
   .scn2-bar { min-width:0; }
   .scn2-bar .lab { display:flex; justify-content:space-between; font-size:11px; color:var(--text-dim); margin-bottom:3px; font-variant-numeric:tabular-nums; }
   .scn2-bar .lab b { color:var(--text); font-weight:700; }
-  .scn2-bar .tr { position:relative; height:8px; border-radius:4px; background:linear-gradient(90deg,#4f6ef2,#c9cfe0 50%,#ef5f70); border:1px solid #aab3c6; }
+  .scn2-bar .tr { position:relative; height:8px; border-radius:4px; background:linear-gradient(90deg,#8298f5,#dde1ec 50%,#f28e9a); border:1px solid #b9c1d2; }
   .scn2-bar .tr i { position:absolute; top:-4px; width:14px; height:14px; border-radius:50%; background:var(--text); border:2px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.3); transform:translateX(-50%); }
-  .scn2-bar .tr i.lo { background:#2f56e8; } .scn2-bar .tr i.hi { background:#d3273e; }
+  /* 점은 위치와 상관없이 항상 검정 (양 끝에서 파랑·빨강으로 바뀌던 것 제거, 2026-12-01) */
   .scn2-bar .none { font-size:11.5px; color:var(--text-dim); }
   .scn2-rr { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .scn2-rr .v { font-weight:800; font-size:14px; }
