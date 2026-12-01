@@ -4571,7 +4571,7 @@ function makeScenarioCard(item) {
     });
     histBox.appendChild(div);
   });
-  body.appendChild(histBox);
+  body.insertBefore(histBox, body.firstChild);   // 과거 기록은 카드 맨 위에 — 버튼을 누르면 스크롤 없이 바로 보이게 (2026-12-01)
   card.appendChild(body);
   return card;
 }
