@@ -10,7 +10,7 @@ interest_sync.py — Diary 탭 「종목 시나리오」(보관 제외, 현금 �
 - 시나리오에 있는데 watchlist 어느 섹터에도 없는 종목 → 추가. 표기는 {"name","aliases","dart","auto":"diary"}.
   섹터는 Stock Valuation(sv/stocks.json)의 sector 를 SECTOR_MAP 으로 대응, 없으면 'scenario'(📝 시나리오 종목) 섹터에.
   aliases = 이름 + 하이픈·공백 제거형 + 영문 티커(해외). dart = 한국 상장(티커 .KS/.KQ)일 때만 true.
-- 이전에 이 스크립트가 넣은 종목(auto:"diary")인데 시나리오에서 빠졌거나 보관됐으면 → 제거. 손으로 넣은 종목은 절대 건드리지 않는다.
+- 한 번 들어간 종목은 시나리오에서 빠지거나 보관(매도)돼도 제거하지 않는다 — 계속 트래킹하다 다시 매수할 수 있으므로 (2026-12-01 사용자 지정). 빼려면 watchlist.json 에서 직접 삭제.
 - 이름 매칭은 공백·하이픈·대소문자 무시 ('와이지-원' = '와이지원'). alias 에 걸려도 '있음'으로 본다.
 토큰은 옆의 .github_token (출력 금지). 실행: 관심종목 브리핑 예약 작업 Step 1 에서 collect 직전에 호출.
 """
@@ -84,7 +84,8 @@ def main():
     for sec in wl['sectors']:
         keep = []
         for c in sec['companies']:
-            if c.get('auto') == 'diary' and not any(norm(a) in active for a in [c['name']] + list(c.get('aliases') or [])):
+            # (2026-12-01) 자동 제거 안 함 — 매도·보관한 종목도 계속 트래킹
+            if False and c.get('auto') == 'diary' and not any(norm(a) in active for a in [c['name']] + list(c.get('aliases') or [])):
                 removed.append(c['name']); continue
             keep.append(c)
         sec['companies'] = keep
