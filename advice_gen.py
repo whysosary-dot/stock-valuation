@@ -2,7 +2,7 @@
 """
 투자 조언(코칭) 생성 보조 — Diary 탭 「🧭 조언」. 스케줄 태스크(Claude)가 쓰는 두 명령.
 
-  python3 advice_gen.py data weekly  [YYYY-Www]   # 그 주(월~일) 일기·매매·포트 변화·시나리오 변경 + 규칙 점검 + 직전 조언 → Claude 가 읽고 조언을 쓴다
+  python3 advice_gen.py data weekly  [YYYY-Www]   # 그 주(월~일) 일기·매매·포트 변화·시나리오 변경 + 포트폴리오 전체 + 직전 조언 → Claude 가 읽고 조언을 쓴다
   python3 advice_gen.py data monthly [YYYY-MM]
   python3 advice_gen.py data yearly  [YYYY]
   python3 advice_gen.py write weekly|monthly|yearly /path/advice.json   # 검증 후 invest-private sv/advice.json 에 추가(같은 기간은 교체, 이력 유지)
@@ -23,10 +23,9 @@ JSON 형식 (Claude 가 작성):
  "improve": ["개선 사항 — 구체적·측정 가능하게"],
  "advice": "조언 (5~8문장, 직설적이되 존중)",
  "next": ["다음 기간 과제 2~4개"],
- "rules": {"kept": ["지킨 규칙"], "broken": ["어긴 규칙 (날짜)"]},
- "score": 7   # 10점 만점 자기 규칙 준수·과정 점수 (결과 아님)
+ "score": 7   # 10점 만점 과정 점수 (결과 아님)
 }
-규칙: 결과(수익률)가 아니라 과정을 평가. 매수·매도 권유 금지. 인용은 일기 원문 그대로 짧게. 날짜는 반드시.
+작성 원칙: 결과(수익률)가 아니라 과정을 평가. 규칙 준수 여부(지킨 규칙/어긴 규칙)는 쓰지 않는다 — 2026-12-01 규칙 탭·규칙 점검 삭제. 매수·매도 권유 금지. 인용은 일기 원문 그대로 짧게. 날짜는 반드시.
 """
 import sys, json, base64, urllib.request, datetime, re, html
 from pathlib import Path
@@ -158,8 +157,6 @@ def data(kind, period):
     if d.get("pfMemo"): print("포트 메모:", strip(d["pfMemo"]))
     if d.get("pfTargetMemo"): print("목표 메모:", strip(d["pfTargetMemo"]))
     portfolio_review(d, a, b)
-    print("\n## 규칙 — 점검 기준")
-    print("1 매수 전 시나리오(매수근거·매도조건·안전가) 필수 · 2 한 종목 35%·최소 3종목 · 3 ±7% 움직인 날 매매 금지(다음 날 결정) · 4 리서치 북 90%/트레이딩 북 10%, 월 매매 10건 이하 · 5 매도는 가격이 아니라 시나리오로(+50%에서 1/3 트림) · 6 매매 없어도 매일 쓰기(5일 이상 공백 금지) · 7 손익비(상방÷하방) 3 이상일 때만 접근 · 8 시초가·NXT·장 시작 1시간 매수 금지")
     adv, _ = gh_get("sv/advice.json"); adv = adv or {}
     prevs = [x for x in (adv.get(kind) or []) if x.get("period") < period]
     if prevs:
@@ -180,6 +177,7 @@ def write(kind, path):
     assert isinstance(j.get("score"), (int, float)) and 0 <= j["score"] <= 10, "score 0~10"
     bad = [w for w in ("매수 추천", "매도 추천", "사세요", "파세요") if w in json.dumps(j, ensure_ascii=False)]
     assert not bad, f"권유 표현 금지: {bad}"
+    j.pop("rules", None)
     j["generated_at"] = datetime.datetime.now(KST).isoformat(timespec="seconds")
     adv, sha = gh_get("sv/advice.json"); adv = adv or {"weekly": [], "monthly": [], "yearly": []}
     arr = [x for x in (adv.get(kind) or []) if x.get("period") != j["period"]]

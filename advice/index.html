@@ -48,7 +48,7 @@ body{padding:12px 14px 40px}
   <h1>🧭 조언 — 투자 과정 코칭</h1>
   <span class="meta" id="meta">불러오는 중…</span>
 </div>
-<p class="intro">일기·시나리오·포트 이력·규칙 점검을 읽고 Claude 가 <b>과정</b>을 평가합니다(결과·수익률이 아니라). 주간은 매주 일요일 저녁, 월간은 매월 1일, 연간은 1월 1일에 생성되고, 생성될 때마다 🕘 이력에 쌓입니다. 매수·매도 권유 아님.</p>
+<p class="intro">일기·포트폴리오(시나리오·6격자·기록)를 읽고 Claude 가 <b>과정</b>을 평가합니다(결과·수익률이 아니라). 주간은 매주 일요일 저녁, 월간은 매월 1일, 연간은 1월 1일에 생성되고, 생성될 때마다 🕘 이력에 쌓입니다. 매수·매도 권유 아님.</p>
 <div class="bar">
   <button class="chip on" data-k="weekly">주간</button>
   <button class="chip" data-k="monthly">월간</button>
@@ -91,7 +91,6 @@ function render() {
     <div class="sec imp"><h3>🛠 개선 사항</h3><ul>${li(cur.improve)}</ul></div>
     <div class="sec adv"><h3>🧭 조언</h3><p>${esc(cur.advice)}</p></div>
     <div class="sec"><h3>📌 다음 ${{ weekly: '주', monthly: '달', yearly: '해' }[state.kind]} 과제</h3><ul>${li(cur.next)}</ul></div>
-    ${cur.rules ? `<div class="sec"><h3>📏 규칙</h3><div class="rules">${(cur.rules.kept || []).map(x => `<span class="k">✓ ${esc(x)}</span>`).join('')}${(cur.rules.broken || []).map(x => `<span class="b">✗ ${esc(x)}</span>`).join('')}</div></div>` : ''}
     <div class="ft">${esc((cur.generated_at || '').replace('T', ' ').slice(0, 16))} 생성 · Claude 작성 · 투자 권유 아님</div>
   </div>
   ${arr.length > 1 ? `<div class="tl">🕘 이력 — 점수 추이</div>${arr.map(x => `<div class="tlrow" data-p="${esc(x.period)}"><b>${esc(x.period)}</b><b>${esc(x.score)}/10</b><span>${esc(x.headline)}</span></div>`).join('')}` : ''}`;
