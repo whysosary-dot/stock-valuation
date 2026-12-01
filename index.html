@@ -4268,7 +4268,7 @@ function makeG6(item) {
     const paint = () => { st.dataset.s = Number(g.s) || 0; st.textContent = G6_SYM[Number(g.s) || 0]; };
     paint();
     st.title = '클릭: 미정 → ○ → △ → ✕';
-    st.addEventListener('click', () => { g.s = ((Number(g.s) || 0) + 1) % 4; paint(); scSave(item, 'grid6', item.grid6); refreshScore(); });
+    st.addEventListener('click', () => { g.s = ((Number(g.s) || 0) + 1) % 4; paint(); scSave(item, 'grid6', item.grid6); try { saveDiaryData(diary.data); } catch (_) {} refreshScore(); });   // 바로 저장 — 연속 클릭 중 다른 탭의 옛 값으로 되돌아가지 않게
     const lb = document.createElement('div'); lb.className = 'sc-g6-lab'; lb.innerHTML = `${i + 1}. ${lab}<small>${sub}</small>`;
     const note = document.createElement('div'); note.className = 'sc-g6-note'; note.contentEditable = 'true'; note.dataset.ph = ph;
     note.textContent = g.n || '';
@@ -7080,11 +7080,15 @@ window.addEventListener('pagehide', () => {
    다른 탭이 저장(localStorage)하면 이 탭의 메모리 상태도 즉시 따라간다.
    안 그러면 먼저 열어둔(오래된) 탭이 렌더·종료 시점에 자기 옛 상태로 localStorage 를 덮어써
    새 탭에서 입력한 값(매수가 등)이 사라진다 — 2026-10-11 실제 발생 */
+(function () { const mark = (e) => { try { if (e.target && e.target.closest && e.target.closest('#page-diary')) window._diaryLastEdit = Date.now(); } catch (_) {} };
+  ['input', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, mark, true)); })();
 window.addEventListener('storage', (e) => {
   if (e.key !== DIARY_KEY || !e.newValue) return;
   // 주가로 다시 계산되는 값(수량 연동 종목의 금액, 목표 자동 채움)만 다른 저장은 무시 — 탭마다 주가 시점이 달라 서로 저장·재렌더를 주고받으며 화면이 계속 다시 그려지는 것을 막는다
   const _sig = (d) => { try { return JSON.stringify(d, function (k, v) { if (k === 'entryAct' || k === 'coreAct' || k === 'alphaAct') return undefined; if (k === 'amt' && this && Number(this.qty) > 0 && !('pct' in this)) return undefined; return v; }); } catch (_) { return ''; } };
   try { if (diary.data && _sig(JSON.parse(e.newValue)) === _sig(diary.data)) return; } catch (_) {}
+  // 이 탭에서 방금(2초 안) 고친 내용이 있으면 다른 탭이 보낸 값(대개 한 박자 늦은 옛 값)으로 덮지 않고, 이 탭 내용을 다시 저장해 기준으로 삼는다
+  if (Date.now() - (window._diaryLastEdit || 0) < 2000) { clearTimeout(window._diaryResave); window._diaryResave = setTimeout(() => { try { saveDiaryData(diary.data); } catch (_) {} }, 700); return; }
   const apply = () => {
     try { diary.data = JSON.parse(e.newValue); } catch (_) { return; }
     Object.values(diary.saveTimers || {}).forEach(t => clearTimeout(t)); diary.saveTimers = {};
