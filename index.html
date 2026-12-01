@@ -4618,6 +4618,20 @@ function pfTreemap(slices, W, H) {
       // sub = 세 번째 줄(포트 비중 카드: 현재 수익률). 세 줄이 들어갈 높이일 때만, 아니면 두 줄
       const hasSub = !!r.sub && rh > fs + fsP * 2 + 8;
       const cy = ry + rh / 2 - (hasSub ? fsP * .4 : 0);
+      // 이름이 길어 한 줄 글자가 너무 작아지면(HD한국조선해양 등) 두 줄로 나눠 넣는다
+      const uOf = t => [...t].reduce((u, ch) => u + (/[ᄀ-ᇿ㄰-㆏가-힯　-鿿]/.test(ch) ? 1 : .62), 0);
+      let two = null;
+      if (fs < 6.5 && [...name].length >= 4) {
+        const chs = [...name]; let best = null;
+        for (let k = 2; k <= chs.length - 2; k++) { const p1 = chs.slice(0, k).join(''), p2 = chs.slice(k).join(''); const m = Math.max(uOf(p1), uOf(p2)); if (!best || m < best.m) best = { p1, p2, m }; }
+        if (best) { const f2 = Math.min(W > 200 ? 13 : 11, (rw - 3) / best.m, (rh - 10) / 2.3); if (f2 >= 3 && f2 > fs) two = { ...best, f: f2 }; }
+      }
+      if (two) {
+        const cx = (rx + rw / 2).toFixed(1), fp = Math.max(4, Math.min(fsP, two.f * .95));
+        const y1 = ry + rh / 2 - (two.f * 2.15 + fp + 1.5) / 2 + two.f * .85, y2 = y1 + two.f * 1.12, y3 = y2 + fp + 1.5;
+        const tx = (yy, f, t, op) => `<text x="${cx}" y="${yy.toFixed(1)}" text-anchor="middle" font-size="${f.toFixed(1)}" font-weight="700" fill="#fff"${op ? ' opacity=".92"' : ''} pointer-events="none">${t}</text>`;
+        label = tx(y1, two.f, pfEsc(two.p1)) + tx(y2, two.f, pfEsc(two.p2)) + tx(y3, fp, pct, true);
+      } else
       if (fs >= 5 && rh > fs + fsP + 4) label = `<text x="${(rx + rw / 2).toFixed(1)}" y="${(cy - 1).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#fff" pointer-events="none">${pfEsc(name)}</text><text x="${(rx + rw / 2).toFixed(1)}" y="${(cy + fsP + 1).toFixed(1)}" text-anchor="middle" font-size="${fsP.toFixed(1)}" font-weight="600" fill="#fff" fill-opacity=".9" pointer-events="none">${pct}</text>` + (hasSub ? `<text x="${(rx + rw / 2).toFixed(1)}" y="${(cy + fsP * 1.85 + 2).toFixed(1)}" text-anchor="middle" font-size="${(fsP * .7).toFixed(1)}" font-weight="600" fill="${r.subColor || '#fff'}" pointer-events="none">${pfEsc(r.sub)}</text>` : '');
       else label = `<text x="${(rx + rw / 2).toFixed(1)}" y="${(ry + rh / 2 + fsP * .35).toFixed(1)}" text-anchor="middle" font-size="${fsP.toFixed(1)}" font-weight="700" fill="#fff" pointer-events="none">${pct}</text>`;
     }
