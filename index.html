@@ -5808,7 +5808,7 @@ function makeMergedPortfolioCard(heldItems) {
 
   const card = document.createElement('div'); card.className = 'dcard pf-card pfm-card';
   const header = document.createElement('div'); header.className = 'dcard-header';
-  const title = document.createElement('span'); title.className = 'dcard-date'; title.style.color = '#6d28d9'; title.textContent = '💼 포트폴리오';
+  const title = document.createElement('span'); title.className = 'dcard-date'; title.style.color = '#6d28d9'; title.style.whiteSpace = 'nowrap'; title.textContent = '💼 포트폴리오';
   header.appendChild(title);
   const total = oldPf.querySelector('.pf-total') || document.createElement('span'); total.classList.add('pf-total');
   header.appendChild(total);
