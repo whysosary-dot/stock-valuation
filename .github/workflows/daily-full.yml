@@ -31,3 +31,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.SV_PAT }}
         run: python3 val_update.py 2>&1 | tail -8
+      # 월말 스냅샷(월간 수익률 그래프) — 그 달의 마지막 평일에만 기록, 다른 날은 스킵. 11월분이 예약 작업 부재로 빠져 여기로 옮김 (2026-12-02)
+      # 러너 시계는 UTC: 17시 KST 실행이 당일 종가로 기록하고, 다음 날 06시 KST 실행(UTC 로는 같은 날)이 한 번 더 덮어써 백업 역할
+      - name: pf_monthly_snapshot.py (월말 포트 합계)
+        if: success() || failure()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.SV_PAT }}
+        run: python3 pf_monthly_snapshot.py 2>&1 | tail -5
