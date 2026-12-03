@@ -1078,16 +1078,16 @@
   /* 펼친 카드 안쪽 머리줄: 종목명·수정일은 위 행에 이미 있으므로 숨기고 버튼만 오른쪽에 (이름 변경은 ✎) */
   .scn2-body > .sc-card > .dcard-header { background:none !important; border:0 !important; box-shadow:none !important; padding:4px 8px 0 !important; justify-content:flex-end; min-height:0; flex-wrap:nowrap !important; }
   .scn2-body > .sc-card > .dcard-header > .sc-grip, .scn2-body > .sc-card > .dcard-header > .sc-upd { display:none !important; }
-  .scn2-body > .sc-card > .dcard-header > .sc-name:not(:empty) { display:none !important; }
+  .scn2-body > .sc-card > .dcard-header > .sc-name:not(.naming) { display:none !important; }
   /* 보유·보관은 잔고 업데이트 때 자동 처리 → 펼친 카드에는 🕘 기록 버튼만. 보관된 카드에만 ↩ 복원·× 삭제를 남긴다 */
   .scn2-body > .sc-card > .dcard-header > .sc-held { display:none !important; }
   .scn2-body > .sc-card:not(.archived) > .dcard-header > .sc-arch-btn, .scn2-body > .sc-card:not(.archived) > .dcard-header > .dcard-del { display:none !important; }
-  .scn2-body > .sc-card:not(.archived) > .dcard-header:not(:has(> .sc-btn:not(.sc-arch-btn), > .sc-name:empty)) { display:none !important; }
+  .scn2-body > .sc-card:not(.archived) > .dcard-header:not(:has(> .sc-btn:not(.sc-arch-btn), > .sc-name.naming)) { display:none !important; }
   .scn2-body > .sc-card.archived > .dcard-header { display:flex !important; }
   /* 🕘 기록은 위 행의 버튼으로 연다 → PC 에서는 안쪽 머리줄(빈 줄) 자체를 없앤다. 모바일은 위 행에 수정일·기록이 안 보이므로 안쪽 버튼 유지 */
   .scn2-hist { border:0; background:none; padding:1px 4px; margin:0; font:inherit; color:inherit; cursor:pointer; border-radius:6px; }
   .scn2-hist:hover { background:var(--panel-2); color:#6d28d9; }
-  @media (min-width: 701px) { .scn2-body > .sc-card:not(.archived) > .dcard-header:not(:has(> .sc-name:empty)) { display:none !important; } }
+  @media (min-width: 701px) { .scn2-body > .sc-card:not(.archived) > .dcard-header:not(:has(> .sc-name.naming)) { display:none !important; } }
   @media (max-width: 1180px) { .scn2-row { grid-template-columns: 200px minmax(100px,1fr) minmax(100px,1fr) minmax(100px,1fr) 76px 150px; gap:10px; } }
   /* 태블릿 폭(701~1000px): 한 줄에 다 넣으면 가격 글자가 겹친다 → 1행 종목명·손익비·수정일 / 2행 주가 막대 | 시기 막대 (같은 폭) */
   @media (min-width: 701px) and (max-width: 1000px) {
@@ -4451,6 +4451,9 @@ function makeScenarioCard(item) {
   name.className = 'sc-name'; name.contentEditable = 'true';
   name.setAttribute('data-placeholder', '종목명');
   name.textContent = item.name || '';
+  /* 이름이 빈 새 카드는 'naming' 상태 — 입력을 마칠(포커스를 잃을) 때까지 이름 칸을 계속 보여준다. (전에는 한 글자 치자마자 칸이 숨겨져 'ㅁ' 에서 끊겼음) */
+  if (!item.name) name.classList.add('naming');
+  name.addEventListener('blur', () => { if (name.textContent.trim()) name.classList.remove('naming'); });
   name.addEventListener('input', () => scSave(item, 'name', name.textContent.trim()));
   name.addEventListener('keydown', e => {
     if (e.key === 'Enter') { e.preventDefault(); const f = card.querySelector('.sc-edit'); if (f) f.focus(); }
@@ -6415,8 +6418,11 @@ function renderFeedScenarioV2() {
   add.addEventListener('click', () => {
     const id = 'sc' + Date.now().toString(36);
     scList().unshift({ id, name: '', buy: '', hold: '', sell: '', archived: false, updated: todayDateStr(), hist: [] });
+    try { if (localStorage.getItem('sv_sc_filter') === 'held') localStorage.setItem('sv_sc_filter', 'all'); } catch (_) {}   // '보유' 필터면 새 카드가 안 보이므로 전체로
     const o = scnOpenSet(); o.add(id); scnOpenSave(o); saveDiaryData(diary.data); renderFeedScenario();
-    setTimeout(() => { const el = feed.querySelector('.sc-name'); if (el) el.focus(); }, 50);
+    // 새 카드로 화면 이동 + 이름 칸에 커서
+    setTimeout(() => { const it = document.querySelector(`#feed-scenario .scn2-item[data-id="${id}"]`); if (!it) return;
+      it.scrollIntoView({ block: 'center', behavior: 'smooth' }); const el = it.querySelector('.sc-name'); if (el) el.focus({ preventScroll: true }); }, 60);
   });
   lh.appendChild(add); feed.appendChild(lh);
 
