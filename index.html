@@ -6425,7 +6425,7 @@ function renderFeedScenarioV2() {
     let moved = false; const onUser = () => { moved = true; }; window.addEventListener('wheel', onUser, { passive: true, once: true }); window.addEventListener('touchmove', onUser, { passive: true, once: true });
     const go = () => { if (moved) return; const it = document.querySelector(`#feed-scenario .scn2-item[data-id="${id}"]`); if (!it) return;
       const el = it.querySelector('.sc-name'); if (el && el.textContent.trim()) return;
-      window.scrollTo({ top: Math.max(0, it.getBoundingClientRect().top + window.scrollY - 120) });
+      const top = it.getBoundingClientRect().top; if (top < 90 || top > innerHeight * 0.45) { it.style.scrollMarginTop = '120px'; it.scrollIntoView({ block: 'start' }); }   /* 스크롤 주체가 window 가 아닐 수 있어 scrollIntoView 사용 */
       if (el && document.activeElement !== el) el.focus({ preventScroll: true }); };
     [60, 400, 1000, 2000].forEach(t => setTimeout(go, t));
   });
