@@ -1046,10 +1046,9 @@
   .scn2-bar { min-width:0; }
   .scn2-bar .lab { display:flex; justify-content:space-between; font-size:11px; color:var(--text-dim); margin-bottom:3px; font-variant-numeric:tabular-nums; }
   .scn2-bar .lab b { color:var(--text); font-weight:700; }
-  .scn2-bar .lab { align-items:flex-end; }
-  .scn2-bar .lab .e { display:flex; flex-direction:column; align-items:flex-start; line-height:1.25; }
-  .scn2-bar .lab .e.r { align-items:flex-end; }
-  .scn2-bar .lab .cap { font-style:normal; font-size:10px; opacity:.75; }
+  .scn2-bar .tr .cap { position:absolute; top:10px; font-style:normal; font-size:9.5px; line-height:1; color:var(--text-dim); opacity:.85; white-space:nowrap; font-variant-numeric:tabular-nums; pointer-events:none; }
+  .scn2-bar .tr .cap.l { left:0; } .scn2-bar .tr .cap.r { right:0; }
+  @media (max-width: 1000px) { .scn2-bar { margin-bottom:9px; } }
   .scn2-bar .tr { position:relative; height:8px; border-radius:4px; background:linear-gradient(90deg,#8298f5,#dde1ec 50%,#f28e9a); border:1px solid #b9c1d2; }
   .scn2-bar .tr i { position:absolute; top:-4px; width:14px; height:14px; border-radius:50%; background:var(--text); border:2px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.3); transform:translateX(-50%); }
   /* 점은 위치와 상관없이 항상 검정 (양 끝에서 파랑·빨강으로 바뀌던 것 제거, 2026-12-01) */
@@ -6403,12 +6402,12 @@ function renderFeedScenarioV2() {
     let barHtml;
     if (p.px > 0 && p.safe > 0 && p.sell > 0 && p.sell > p.safe) {
       const pos = Math.max(0, Math.min(100, (p.px - p.safe) / (p.sell - p.safe) * 100));
-      /* 안전·매도 가격 위에 그 가격에 해당하는 시총을 작게 — 카드에 시총을 직접 넣었으면 그 값, 아니면 현재 시총 × 가격 ÷ 현재가 */
+      /* 안전·매도 가격에 해당하는 시총을 막대 아래 양 끝에 작게(절대 위치 — 행 높이는 그대로) — 카드에 시총을 직접 넣었으면 그 값, 아니면 현재 시총 × 가격 ÷ 현재가 */
       const mcN = p.stk ? Number(p.stk.market_cap_oku) || 0 : 0, pxN = p.stk ? Number(p.stk.price_native) || 0 : 0;
-      const capTxt = (px, stored) => { const v = Number(stored) > 0 ? Number(stored) : (mcN > 0 && pxN > 0 ? px * mcN / pxN : 0);
-        return v > 0 ? `<em class="cap">${v >= 1000000 ? Math.round(v / 10000).toLocaleString() + '조' : v >= 10000 ? (v / 10000).toFixed(1) + '조' : Math.round(v).toLocaleString() + '억'}</em>` : ''; };
-      barHtml = `<div class="lab"><span class="e">${capTxt(p.safe, item.safeCap)}<span>안전 ${fmtPx(p.safe, p.cur)}</span></span><span><b>${p.src} ${fmtPx(p.px, p.cur)}</b>${p.ret != null ? ` <span class="${p.ret >= 0 ? 'up' : 'dn'}" style="color:${p.ret >= 0 ? '#d3273e' : '#2f56e8'}">${p.ret >= 0 ? '+' : ''}${p.ret.toFixed(1)}%</span>` : ''}</span><span class="e r">${capTxt(p.sell, item.sellCap)}<span>매도 ${fmtPx(p.sell, p.cur)}</span></span></div>
-        <div class="tr"><i class="${pos <= 0 ? 'lo' : pos >= 100 ? 'hi' : ''}" style="left:${pos}%"></i></div>`;
+      const capTxt = (px, stored, side) => { const v = Number(stored) > 0 ? Number(stored) : (mcN > 0 && pxN > 0 ? px * mcN / pxN : 0);
+        return v > 0 ? `<em class="cap ${side}">${v >= 1000000 ? Math.round(v / 10000).toLocaleString() + '조' : v >= 10000 ? (v / 10000).toFixed(1) + '조' : Math.round(v).toLocaleString() + '억'}</em>` : ''; };
+      barHtml = `<div class="lab"><span>안전 ${fmtPx(p.safe, p.cur)}</span><span><b>${p.src} ${fmtPx(p.px, p.cur)}</b>${p.ret != null ? ` <span class="${p.ret >= 0 ? 'up' : 'dn'}" style="color:${p.ret >= 0 ? '#d3273e' : '#2f56e8'}">${p.ret >= 0 ? '+' : ''}${p.ret.toFixed(1)}%</span>` : ''}</span><span>매도 ${fmtPx(p.sell, p.cur)}</span></div>
+        <div class="tr"><i class="${pos <= 0 ? 'lo' : pos >= 100 ? 'hi' : ''}" style="left:${pos}%"></i>${capTxt(p.safe, item.safeCap, 'l')}${capTxt(p.sell, item.sellCap, 'r')}</div>`;
     } else if (scIsCash(item)) barHtml = '';
     else barHtml = `<div class="none">${p.px > 0 ? `${p.src} ${fmtPx(p.px, p.cur)}${p.ret != null ? ` · 수익률 ${p.ret >= 0 ? '+' : ''}${p.ret.toFixed(1)}%` : ''} · ` : ''}안전마진가·매도주가를 넣으면 위치와 손익비가 표시됩니다</div>`;
     const whenHtml = scIsCash(item) ? '' : scWhenRow(item);
