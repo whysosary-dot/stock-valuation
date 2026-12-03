@@ -6406,7 +6406,7 @@ function renderFeedScenarioV2() {
       /* 안전·매도 가격 위에 그 가격에 해당하는 시총을 작게 — 카드에 시총을 직접 넣었으면 그 값, 아니면 현재 시총 × 가격 ÷ 현재가 */
       const mcN = p.stk ? Number(p.stk.market_cap_oku) || 0 : 0, pxN = p.stk ? Number(p.stk.price_native) || 0 : 0;
       const capTxt = (px, stored) => { const v = Number(stored) > 0 ? Number(stored) : (mcN > 0 && pxN > 0 ? px * mcN / pxN : 0);
-        return v > 0 ? `<em class="cap">${v >= 10000 ? (v / 10000).toFixed(1) + '조' : Math.round(v).toLocaleString() + '억'}</em>` : ''; };
+        return v > 0 ? `<em class="cap">${v >= 1000000 ? Math.round(v / 10000).toLocaleString() + '조' : v >= 10000 ? (v / 10000).toFixed(1) + '조' : Math.round(v).toLocaleString() + '억'}</em>` : ''; };
       barHtml = `<div class="lab"><span class="e">${capTxt(p.safe, item.safeCap)}<span>안전 ${fmtPx(p.safe, p.cur)}</span></span><span><b>${p.src} ${fmtPx(p.px, p.cur)}</b>${p.ret != null ? ` <span class="${p.ret >= 0 ? 'up' : 'dn'}" style="color:${p.ret >= 0 ? '#d3273e' : '#2f56e8'}">${p.ret >= 0 ? '+' : ''}${p.ret.toFixed(1)}%</span>` : ''}</span><span class="e r">${capTxt(p.sell, item.sellCap)}<span>매도 ${fmtPx(p.sell, p.cur)}</span></span></div>
         <div class="tr"><i class="${pos <= 0 ? 'lo' : pos >= 100 ? 'hi' : ''}" style="left:${pos}%"></i></div>`;
     } else if (scIsCash(item)) barHtml = '';
