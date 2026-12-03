@@ -1066,6 +1066,9 @@
   .scn2-item.open .scn2-meta .chev { transform:rotate(180deg); }
   .scn2-body { display:none; border-top:1px dashed var(--border); padding:4px 6px 6px; }
   .scn2-item.open .scn2-body { display:block; }
+  .scn2-foot { display:flex; justify-content:flex-end; padding:2px 10px 6px; }
+  .scn2-foot button { background:none; border:1px solid var(--border); border-radius:8px; padding:5px 10px; font-size:12px; color:var(--text-dim); cursor:pointer; }
+  .scn2-foot button:hover { color:#d3273e; border-color:#d3273e; }
   .scn2-val { display:flex; flex-wrap:wrap; gap:4px 18px; padding:7px 10px 3px; font-size:12px; color:var(--text-dim); font-variant-numeric:tabular-nums; }
   .scn2-val b { color:var(--text); font-weight:600; margin-left:3px; }
   .scn2-val i.sep { font-style:normal; color:var(--text-dim); font-weight:400; margin:0 4px; opacity:.6; }
@@ -6253,7 +6256,7 @@ function renderFeedScenario() {
 /* ── 시나리오 새 UI (v2) — 기능은 전부 기존 카드(makeTargetPortfolioCard·makePortfolioCard·makePfReturnCard·makeScenarioCard)를 그대로 쓰고
    배치만 바꾼다: ① 요약 띠 ② 포트폴리오 패널(목표/비중/월간 중 하나만 표시) ③ 종목은 한 줄 요약(안전가–현재가–매도가 위치·손익비)으로 접고 클릭해 펼침.
    예전 UI 로 돌아가려면 상단 'UI' 버튼 (localStorage sv_scn_ui = v1). */
-function scnUiMode() { try { return localStorage.getItem('sv_scn_ui') || 'v2'; } catch (_) { return 'v2'; } }
+function scnUiMode() { return 'v2'; }   // 예전 UI 전환은 2026-12-03 삭제 — 항상 새 UI
 function scnOpenSet() { try { return new Set(JSON.parse(localStorage.getItem('sv_scn_open') || '[]')); } catch (_) { return new Set(); } }
 function scnOpenSave(set) { try { localStorage.setItem('sv_scn_open', JSON.stringify([...set].slice(-50))); } catch (_) {} }
 /* ── 매도 '시기' 시각화: 글로 적은 시기(2027년 4분기 · 2027년 6월 · 27.2Q · 2029년 이전 …)를 분기로 읽어
@@ -6446,7 +6449,12 @@ function renderFeedScenarioV2() {
       const d = document.createElement('div'); d.className = 'scn2-val';
       d.innerHTML = cells.map(c => `<span>${c[0]} <b>${c[1] != null ? c[1] : '—'}</b></span>`).join('') + finHtml + (v.asof ? `<span class="asof">${String(v.asof).slice(0, 10)} 기준</span>` : '');
       return d; };
-    const mount = () => { if (!bodyEl.childElementCount) { const vl = valLine(); if (vl) bodyEl.appendChild(vl); bodyEl.appendChild(makeScenarioCard(item)); } };
+    const mount = () => { if (!bodyEl.childElementCount) { const vl = valLine(); if (vl) bodyEl.appendChild(vl); const card = makeScenarioCard(item); bodyEl.appendChild(card);
+      /* 미보유 종목은 카드 맨 아래에 삭제 버튼 — 잘못 추가한 종목을 지울 수 있게 (보유 종목은 잔고 업데이트가 관리하므로 없음) */
+      if (!item.held && !item.archived) { const ft = document.createElement('div'); ft.className = 'scn2-foot';
+        const del = document.createElement('button'); del.type = 'button'; del.textContent = '🗑 이 종목 삭제';
+        del.addEventListener('click', e => { e.stopPropagation(); const x = card.querySelector(':scope > .dcard-header > .dcard-del'); if (x) x.click(); });
+        ft.appendChild(del); bodyEl.appendChild(ft); } } };
     if (el.classList.contains('open')) mount();
     // 위 행(가격 막대·손익비·수정일)은 paint() 로 그린다 — 카드 안에서 안전마진·매도 주가·시총을 고치면 바로 다시 그려 손익비가 즉시 바뀐다
     const paint = () => {
@@ -6724,7 +6732,7 @@ function initDiary() {
   // 시나리오 UI 전환 버튼 — 시나리오 탭에서만 표시
   (function () {
     const b = document.getElementById('scn-ui-btn'); if (!b) return;
-    const sync = () => { b.style.display = diary.activeTab === 'scenario' ? '' : 'none'; b.textContent = scnUiMode() === 'v2' ? '예전 UI' : '새 UI'; b.title = scnUiMode() === 'v2' ? '예전 시나리오 UI 로 돌아가기' : '새 시나리오 UI 로 전환'; };
+    const sync = () => { b.style.display = 'none'; b.textContent = scnUiMode() === 'v2' ? '예전 UI' : '새 UI'; b.title = scnUiMode() === 'v2' ? '예전 시나리오 UI 로 돌아가기' : '새 시나리오 UI 로 전환'; };
     b.addEventListener('click', () => { try { localStorage.setItem('sv_scn_ui', scnUiMode() === 'v2' ? 'v1' : 'v2'); } catch (_) {} sync(); renderFeedScenario(); });
     document.querySelectorAll('.dtab').forEach(t => t.addEventListener('click', () => setTimeout(sync, 0)));
     sync();
