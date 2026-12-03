@@ -167,6 +167,8 @@
     text-align: right;
     font-variant-numeric: tabular-nums;
   }
+  span.cell-lock { display:inline-block; width:100%; box-sizing:border-box; text-align:right; font:inherit; font-size:15px; font-variant-numeric:tabular-nums; color:var(--text); padding:4px 6px; border:1px solid transparent; white-space:nowrap; cursor:default; }
+  span.cell-lock sup.est { color:#b45309; font-weight:700; font-size:9px; margin-left:1px; }
   input.cell-num:focus {
     outline: none; border-color: var(--accent); background: white;
     box-shadow: 0 0 0 3px var(--focus);
@@ -433,7 +435,7 @@
   @media (max-width: 1024px) {
     #tbl th:nth-child(2):not([colspan]), #tbl td:nth-child(2):not([colspan]) { display: none; }
     #tbl th, #tbl td { padding: 7px 8px; font-size: 12.5px; }
-    #tbl input.cell-num, #tbl td textarea { font-size: 12.5px; }  /* 입력 칸도 같은 크기 — 계산 칸(영업이익 합·POR)과 통일 */
+    #tbl input.cell-num, #tbl span.cell-lock, #tbl td textarea { font-size: 12.5px; }  /* 입력 칸도 같은 크기 — 계산 칸(영업이익 합·POR)과 통일 */
     #tbl th[data-sticky-idx="0"], #tbl td[data-sticky-idx="0"] {
       width: 112px; min-width: 112px; max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       border-right: 2px solid var(--border-strong) !important; box-shadow: 3px 0 8px -3px rgba(15,23,42,0.10); padding-left: 10px;
@@ -1389,7 +1391,7 @@
     .topbar .btn { font-size: 13px; padding: 8px 12px; }
     th, td { padding: 11px 10px; font-size: 15px; }
     thead th { font-size: 13.5px; }
-    input.cell-num { font-size: 15px; padding: 6px 7px; }
+    input.cell-num, span.cell-lock { font-size: 15px; padding: 6px 7px; }
     span.sector-tag { font-size: 12px; padding: 3px 9px; }
   }
 
@@ -1832,6 +1834,7 @@ const LS_PAT_KEY = 'sv_github_pat';
 const USER_FIELDS = [
   'target_cap_oku','safety_cap_oku',
   'q1_op','q2_op','q3_op','q4_op',
+  'q1_rev','q2_rev','q3_rev','q4_rev',
   'idea','favorite'
 ];
 
@@ -1866,11 +1869,11 @@ const COLS = [
   { key: 'q2_op',           label: '2Q 영업이익',    type: 'num',     sortable: true, group: 'q' },
   { key: 'q3_op',           label: '3Q 영업이익',    type: 'num',     sortable: true, group: 'q' },
   { key: 'q4_op',           label: '4Q 영업이익',    type: 'num',     sortable: true, group: 'q' },
-  // 분기 매출(억) — 읽기 전용. val_update.py 가 네이버 분기 실적표에서 채운 s.fin (국내 종목만, 발표 전 분기는 컨센서스 E)
-  { key: '_rev1',           label: '1Q 매출',        type: 'val', sortable: true, group: 'q' },
-  { key: '_rev2',           label: '2Q 매출',        type: 'val', sortable: true, group: 'q' },
-  { key: '_rev3',           label: '3Q 매출',        type: 'val', sortable: true, group: 'q' },
-  { key: '_rev4',           label: '4Q 매출',        type: 'val', sortable: true, group: 'q' },
+  // 분기 매출(억). 영업이익·매출 모두: 네이버 증권 값(s.fin)이 있는 분기는 그 값으로 잠그고(발표 전 컨센서스는 E), 없는 분기만 직접 입력
+  { key: 'q1_rev',          label: '1Q 매출',        type: 'num',     sortable: true, group: 'q' },
+  { key: 'q2_rev',          label: '2Q 매출',        type: 'num',     sortable: true, group: 'q' },
+  { key: 'q3_rev',          label: '3Q 매출',        type: 'num',     sortable: true, group: 'q' },
+  { key: 'q4_rev',          label: '4Q 매출',        type: 'num',     sortable: true, group: 'q' },
   { key: '_por',            label: 'POR',           type: 'calc',    sortable: true },
   { key: '_target_por',    label: '목표 POR',       type: 'calc',    sortable: true },
   { key: 'idea',           label: '투자 아이디어',   type: 'text',    sortable: false, align: 'left' },
@@ -2134,7 +2137,11 @@ const parseNum = v => {
 const uid = () => Math.random().toString(36).slice(2,10);
 
 /* 파생값 */
-const opSum = s => [s.q1_op,s.q2_op,s.q3_op,s.q4_op].map(parseNum).filter(v=>v!==null).reduce((a,b)=>a+b,0);
+/* 분기 실적: 네이버 증권 값(s.fin.q — val_update.py)이 있으면 그 값(잠금), 없으면 직접 입력한 q{n}_{op|rev} */
+const qFin = (s, key) => { const m = /^q([1-4])_(op|rev)$/.exec(key); if (!m) return null; const q = ((s.fin || {}).q || [])[+m[1] - 1]; return q && q[m[2]] != null ? { v: q[m[2]], e: !!q.e } : null; };
+const qVal = (s, key) => { const f = qFin(s, key); return f ? f.v : parseNum(s[key]); };
+const opSum = s => ['q1_op','q2_op','q3_op','q4_op'].map(k => qVal(s, k)).filter(v=>v!==null).reduce((a,b)=>a+b,0);
+const opSumHasEst = s => ['q1_op','q2_op','q3_op','q4_op'].some(k => { const f = qFin(s, k); return f && f.e; });
 const por = s => { const mc = parseNum(s.market_cap_oku), sum = opSum(s); return (!mc || !sum) ? null : mc/sum; };
 const targetPor = s => { const t = parseNum(s.target_cap_oku), sum = opSum(s); return (!t || !sum) ? null : t/sum; };
 const upside = s => { const mc = parseNum(s.market_cap_oku), t = parseNum(s.target_cap_oku); return (!mc || !t) ? null : (t/mc-1)*100; };
@@ -2200,7 +2207,7 @@ function sortValue(s, k) {
     case '_per': { const v = s.val || {}; return v.per != null ? v.per : (v.cns_per != null ? v.cns_per : null); }
     case '_pbr': return (s.val || {}).pbr ?? null;
     case '_eps': return (s.val || {}).eps ?? null;
-    case '_rev1': case '_rev2': case '_rev3': case '_rev4': { const q = ((s.fin || {}).q || [])[+k.slice(4) - 1]; return q && q.rev != null ? q.rev : null; }
+    case 'q1_op': case 'q2_op': case 'q3_op': case 'q4_op': case 'q1_rev': case 'q2_rev': case 'q3_rev': case 'q4_rev': return qVal(s, k);
     case '_div': return (s.val || {}).div ?? null;
     case '_foreign': return (s.val || {}).foreign ?? null;
     case '_pos52': return pos52(s);
@@ -2380,11 +2387,6 @@ function renderRow(s) {
       else if (c.key === '_eps') { if (v.eps != null) { txt = fmt(v.eps, dec); cls = ''; } }
       else if (c.key === '_div') { if (v.div != null) { txt = fmt(v.div, 2) + '%'; cls = ''; } }
       else if (c.key === '_foreign') { if (v.foreign != null) { txt = fmt(v.foreign, 1) + '%'; cls = ''; } }
-      else if (/^_rev[1-4]$/.test(c.key)) {
-        const f = s.fin || {}, q = (f.q || [])[+c.key.slice(4) - 1];
-        if (q && q.rev != null) { html = Math.round(q.rev).toLocaleString('ko-KR') + (q.e ? '<sup style="color:#b45309;font-weight:700;font-size:9px;margin-left:1px">E</sup>' : ''); cls = '';
-          td.title = `${f.y}년 ${c.key.slice(4)}분기 매출(억원)${q.e ? ' · 컨센서스(발표 전)' : ''} · 네이버 증권 ${String(f.asof || '').slice(0, 10)}`; }
-      }
       else if (c.key === '_pos52') {
         const p = pos52(s);
         if (p != null) { html = `<span class="pos52"><b>${v.hi52_src ? '≈' : ''}${p}%</b><i><em style="width:${p}%"></em></i></span>`; cls = ''; }
@@ -2450,6 +2452,13 @@ function renderRow(s) {
         if (e.key === 'Escape') { inp.value = s[c.key] === null ? '' : String(s[c.key]); inp.blur(); }
       });
       td.appendChild(inp);
+    } else if (c.type === 'num' && qFin(s, c.key)) {
+      // 네이버 증권에 값이 있는 분기 — 잠금(수정 불가). 발표 전 컨센서스는 E
+      const f = qFin(s, c.key), sp = document.createElement('span');
+      sp.className = 'cell-num cell-lock';
+      sp.innerHTML = fmt(f.v, 0) + (f.e ? '<sup class="est">E</sup>' : '');
+      td.title = `${(s.fin || {}).y}년 ${c.label}(억원)${f.e ? ' · 컨센서스(발표 전)' : ''} · 네이버 증권 ${String((s.fin || {}).asof || '').slice(0, 10)} · 자동 값이라 수정할 수 없습니다`;
+      td.appendChild(sp);
     } else if (c.type === 'num') {
       const inp = document.createElement('input');
       inp.className = 'cell-num';
@@ -2571,7 +2580,7 @@ function renderRow(s) {
         const v = downside(s);
         if (v !== null) { text = fmt(v,1) + '%'; cls = v >= 0 ? 'down' : 'up'; }  // +: red, −: blue
       } else if (c.key === '_op_sum') {
-        const v = opSum(s); text = v ? fmt(v,0) : '—'; cls = '';
+        const v = opSum(s); text = v ? fmt(v,0) + (opSumHasEst(s) ? ' ᴱ' : '') : '—'; cls = '';
         td.style.cursor = 'pointer';
         td.title = '클릭하여 Q1~Q4 보기/숨기기';
         td.addEventListener('click', () => {
