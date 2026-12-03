@@ -74,6 +74,43 @@ def val_world(code):
     return None
 
 
+def fin_kr(code):
+    """국내 종목 분기 매출·영업이익(억원) — 네이버 증권 분기 실적표. 가장 최근 실적이 있는 연도의 1~4분기.
+    반환 {"y": 2026, "q": [{"rev":..,"op":..,"e":True(컨센서스)} | None × 4]}"""
+    d = gj(f"https://m.stock.naver.com/api/stock/{code}/finance/quarter")
+    fi = (d or {}).get("financeInfo") or {}
+    titles = fi.get("trTitleList") or []
+    rows = {r.get("title"): (r.get("columns") or {}) for r in (fi.get("rowList") or [])}
+    rev, op = rows.get("매출액"), rows.get("영업이익")
+    if not titles or rev is None or op is None:
+        return None
+    act = [t["key"] for t in titles if t.get("isConsensus") != "Y" and (num((rev.get(t["key"]) or {}).get("value")) is not None or num((op.get(t["key"]) or {}).get("value")) is not None)]
+    if not act:
+        return None
+    y = max(act)[:4]
+    cons = {t["key"]: t.get("isConsensus") == "Y" for t in titles}
+    q = []
+    for mm in ("03", "06", "09", "12"):
+        k = y + mm
+        r_, o_ = num((rev.get(k) or {}).get("value")), num((op.get(k) or {}).get("value"))
+        if k not in cons or (r_ is None and o_ is None):
+            q.append(None)
+        else:
+            x = {"rev": r_, "op": o_}
+            if cons[k]:
+                x["e"] = True
+            q.append(x)
+    return {"y": int(y), "q": q}
+
+
+def fetch_fin(s):
+    t = str(s.get("ticker") or "")
+    code = t.split(".")[0]
+    if re.fullmatch(r"\d{6}", code) and (t.endswith((".KS", ".KQ")) or "." not in t):
+        return fin_kr(code)
+    return None
+
+
 def fetch(s):
     t = str(s.get("ticker") or "")
     code = t.split(".")[0]
@@ -94,6 +131,14 @@ def main():
     asof = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     with ThreadPoolExecutor(6) as ex:
         vals = list(ex.map(fetch, stocks))
+        fins = list(ex.map(fetch_fin, stocks))
+    nfin = 0
+    for s, f in zip(stocks, fins):
+        if f:                      # 조회 실패 시 기존 값 유지
+            f["asof"] = asof
+            s["fin"] = f
+            nfin += 1
+    print(f"분기 매출·영업이익 {nfin}/{len(stocks)} 갱신 (국내 종목만)")
     ok = fb = 0
     for s, v in zip(stocks, vals):
         v = dict(v or {})
