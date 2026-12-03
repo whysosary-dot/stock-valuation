@@ -1063,7 +1063,10 @@
   .scn2-body { display:none; border-top:1px dashed var(--border); padding:4px 6px 6px; }
   .scn2-item.open .scn2-body { display:block; }
   .scn2-val { display:flex; flex-wrap:wrap; gap:4px 18px; padding:7px 10px 3px; font-size:12px; color:var(--text-dim); font-variant-numeric:tabular-nums; }
-  .scn2-val b { color:var(--text); font-weight:600; margin-left:3px; } .scn2-val .asof { margin-left:auto; font-size:11px; opacity:.8; }
+  .scn2-val b { color:var(--text); font-weight:600; margin-left:3px; }
+  .scn2-val i.sep { font-style:normal; color:var(--text-dim); font-weight:400; margin:0 4px; opacity:.6; }
+  .scn2-val i.e { font-style:normal; font-size:9px; font-weight:700; color:#b45309; margin-left:1px; vertical-align:top; }
+  .scn2-val .unit { font-size:11px; opacity:.8; margin-left:-10px; } .scn2-val .asof { margin-left:auto; font-size:11px; opacity:.8; }
   .scn2-body > .dcard { margin:0 !important; border:0 !important; box-shadow:none !important; }
   /* 펼친 카드 안쪽 머리줄: 종목명·수정일은 위 행에 이미 있으므로 숨기고 버튼만 오른쪽에 (이름 변경은 ✎) */
   .scn2-body > .sc-card > .dcard-header { background:none !important; border:0 !important; box-shadow:none !important; padding:4px 8px 0 !important; justify-content:flex-end; min-height:0; flex-wrap:nowrap !important; }
@@ -6401,8 +6404,16 @@ function renderFeedScenarioV2() {
         ['PBR', v.pbr != null ? n(v.pbr, 2) : null], ['EPS', v.eps != null ? n(v.eps, 0) : null],
         ['배당', v.div != null ? n(v.div, 2) + '%' : null], ['외인', v.foreign != null ? n(v.foreign, 1) + '%' : null]];
       if (!cells.some(c => c[1] != null)) return null;
+      /* 그 해 1~4분기 매출·영업이익(억원, val_update.py 가 네이버 분기 실적표에서 채움 — 국내 종목만). E = 아직 발표 전인 분기의 컨센서스 */
+      const f = stk.fin; let finHtml = '';
+      if (f && Array.isArray(f.q) && f.q.some(Boolean)) {
+        const eok = x => x == null ? '—' : Math.abs(x) >= 10000 ? (x / 10000).toFixed(1) + '조' : Math.round(x).toLocaleString('ko-KR');
+        const seq = k => f.q.map(q => q && q[k] != null ? eok(q[k]) + (q.e ? '<i class="e">E</i>' : '') : '—').join('<i class="sep">·</i>');
+        const tip = `${f.y}년 1~4분기 · 억원 · E = 컨센서스(발표 전) · 출처 네이버 증권`;
+        finHtml = `<span title="${tip}">'${String(f.y).slice(2)} 매출 <b>${seq('rev')}</b></span><span title="${tip}">영업이익 <b>${seq('op')}</b></span><span class="unit">1~4Q · 억</span>`;
+      }
       const d = document.createElement('div'); d.className = 'scn2-val';
-      d.innerHTML = cells.map(c => `<span>${c[0]} <b>${c[1] != null ? c[1] : '—'}</b></span>`).join('') + (v.asof ? `<span class="asof">${String(v.asof).slice(0, 10)} 기준</span>` : '');
+      d.innerHTML = cells.map(c => `<span>${c[0]} <b>${c[1] != null ? c[1] : '—'}</b></span>`).join('') + finHtml + (v.asof ? `<span class="asof">${String(v.asof).slice(0, 10)} 기준</span>` : '');
       return d; };
     const mount = () => { if (!bodyEl.childElementCount) { const vl = valLine(); if (vl) bodyEl.appendChild(vl); bodyEl.appendChild(makeScenarioCard(item)); } };
     if (el.classList.contains('open')) mount();
