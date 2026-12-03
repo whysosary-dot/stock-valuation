@@ -1041,6 +1041,8 @@
   .scn2-row:hover { background:var(--panel-2); }
   .scn2-nm { font-weight:800; font-size:14px; display:flex; align-items:center; gap:6px; min-width:0; }
   .scn2-nm span.n { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .scn2-nm a.n { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:inherit; text-decoration:none; }
+  .scn2-nm a.n:hover { text-decoration:underline; text-underline-offset:3px; }
   .scn2-nm .hb { font-size:10.5px; font-weight:700; border-radius:5px; padding:1px 6px; background:#eef7ee; color:#166534; border:1px solid #bfe3c6; white-space:nowrap; }
   .scn2-nm .sub { font-size:11px; color:var(--text-dim); font-weight:500; white-space:nowrap; }
   .scn2-bar { min-width:0; }
@@ -6302,6 +6304,15 @@ function scWhenViz(item) {
   else txt = `지금 <b>${w.lab(w.cur)}</b> (분기의 ${Math.round(w.frac * 100)}% 지남) → 목표 <b>${w.lab(w.tg)}</b>까지 <b>${w.left}분기</b> · 약 ${w.months}개월 남음`;
   return `<div class="swv-bar">${segs}</div><div class="swv-txt">${txt}</div>`;
 }
+// 2026-12-03 시나리오 행 기업명 링크 — Stock 탭 renderRow 의 naverUrl 규칙과 동일
+function scnNaverUrl(stk) {
+  if (!stk || !stk.ticker) return '';
+  const ticker = String(stk.ticker), code = ticker.split('.')[0];
+  if (ticker.endsWith('.KS') || ticker.endsWith('.KQ')) return `https://m.stock.naver.com/domestic/stock/${code}/total`;
+  if (ticker.endsWith('.TW'))  return `https://www.google.com/finance/quote/${code}:TPE`;
+  if (ticker.endsWith('.TWO')) return `https://www.google.com/finance/quote/${code}:TPEX`;
+  return `https://m.stock.naver.com/worldstock/stock/${stk.naver_code || code}/total`;
+}
 function scnPriceInfo(item) {
   const stk = scFindStock(item.name);
   const px = stk && Number(stk.price_native) > 0 ? Number(stk.price_native) : (Number(item.avgPx) > 0 ? Number(item.avgPx) : 0);
@@ -6450,7 +6461,8 @@ function renderFeedScenarioV2() {
     { const v = p.stk && p.stk.val, hi = v ? Number(v.hi52) : 0, lo = v ? Number(v.lo52) : 0, cp = p.stk ? Number(p.stk.price_native) : 0;
       if (hi > 0 && lo > 0 && hi > lo && cp > 0) { const pos = Math.max(0, Math.min(100, (cp - lo) / (hi - lo) * 100));
         w52Html = `<div class="lab"><span>저 ${fmtPx(lo, p.cur)}</span><span><b>52주 ${Math.round(pos)}%</b></span><span>고 ${fmtPx(hi, p.cur)}</span></div><div class="tr" title="52주 최저 ${fmtPx(lo, p.cur)} ~ 최고 ${fmtPx(hi, p.cur)} 사이에서 현재가 위치 ${Math.round(pos)}%${v.hi52_src ? ' (' + v.hi52_src + ' 기준)' : ''}"><i style="left:${pos}%"></i></div>`; } }
-    row.innerHTML = `<div class="scn2-nm"><span class="n">${esc0(item.name || '(이름 없음)')}</span>${item.held ? '<span class="hb">보유</span>' : ''}${g6Badge(item)}</div>
+    const nvUrl = scnNaverUrl(p.stk);   // 2026-12-03: 기업명 → 네이버 증권 (Stock 탭과 같은 규칙)
+    row.innerHTML = `<div class="scn2-nm">${nvUrl ? `<a class="n" href="${nvUrl}" target="_blank" rel="noopener noreferrer" title="네이버 증권에서 열기">${esc0(item.name || '(이름 없음)')}</a>` : `<span class="n">${esc0(item.name || '(이름 없음)')}</span>`}${item.held ? '<span class="hb">보유</span>' : ''}${g6Badge(item)}</div>
       <div class="scn2-w52">${w52Html}</div>
       <div class="scn2-bar">${barHtml}</div>
       <div class="scn2-when">${whenHtml}</div>
