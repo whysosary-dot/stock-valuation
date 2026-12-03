@@ -1062,6 +1062,8 @@
   .scn2-item.open .scn2-meta .chev { transform:rotate(180deg); }
   .scn2-body { display:none; border-top:1px dashed var(--border); padding:4px 6px 6px; }
   .scn2-item.open .scn2-body { display:block; }
+  .scn2-val { display:flex; flex-wrap:wrap; gap:4px 18px; padding:7px 10px 3px; font-size:12px; color:var(--text-dim); font-variant-numeric:tabular-nums; }
+  .scn2-val b { color:var(--text); font-weight:600; margin-left:3px; } .scn2-val .asof { margin-left:auto; font-size:11px; opacity:.8; }
   .scn2-body > .dcard { margin:0 !important; border:0 !important; box-shadow:none !important; }
   /* 펼친 카드 안쪽 머리줄: 종목명·수정일은 위 행에 이미 있으므로 숨기고 버튼만 오른쪽에 (이름 변경은 ✎) */
   .scn2-body > .sc-card > .dcard-header { background:none !important; border:0 !important; box-shadow:none !important; padding:4px 8px 0 !important; justify-content:flex-end; min-height:0; flex-wrap:nowrap !important; }
@@ -6392,7 +6394,17 @@ function renderFeedScenarioV2() {
     el.dataset.id = item.id;
     const row = document.createElement('div'); row.className = 'scn2-row';
     const bodyEl = document.createElement('div'); bodyEl.className = 'scn2-body';
-    const mount = () => { if (!bodyEl.childElementCount) bodyEl.appendChild(makeScenarioCard(item)); };
+    /* 펼친 카드 맨 위 한 줄: Stock 탭의 PER/추정·PBR·EPS·배당·외인 (val_update.py 값, 읽기 전용) */
+    const valLine = () => { const stk = scFindStock(item.name), v = stk && stk.val; if (!v) return null;
+      const n = (x, d) => Number(x).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+      const cells = [['PER / 추정', (v.per != null || v.cns_per != null) ? (v.per != null ? n(v.per, 1) : '—') + (v.cns_per != null ? ' / ' + n(v.cns_per, 1) : '') : null],
+        ['PBR', v.pbr != null ? n(v.pbr, 2) : null], ['EPS', v.eps != null ? n(v.eps, 0) : null],
+        ['배당', v.div != null ? n(v.div, 2) + '%' : null], ['외인', v.foreign != null ? n(v.foreign, 1) + '%' : null]];
+      if (!cells.some(c => c[1] != null)) return null;
+      const d = document.createElement('div'); d.className = 'scn2-val';
+      d.innerHTML = cells.map(c => `<span>${c[0]} <b>${c[1] != null ? c[1] : '—'}</b></span>`).join('') + (v.asof ? `<span class="asof">${String(v.asof).slice(0, 10)} 기준</span>` : '');
+      return d; };
+    const mount = () => { if (!bodyEl.childElementCount) { const vl = valLine(); if (vl) bodyEl.appendChild(vl); bodyEl.appendChild(makeScenarioCard(item)); } };
     if (el.classList.contains('open')) mount();
     // 위 행(가격 막대·손익비·수정일)은 paint() 로 그린다 — 카드 안에서 안전마진·매도 주가·시총을 고치면 바로 다시 그려 손익비가 즉시 바뀐다
     const paint = () => {
