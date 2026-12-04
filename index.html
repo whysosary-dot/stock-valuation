@@ -4706,6 +4706,10 @@ function pfEnsureDistinct(names) {
   const keyOf = n => String(n || '').toLowerCase().replace(/\s+/g, ''); const seen = new Set(), keys = [];
   names.forEach(n => { const k = keyOf(n); if (k && k !== '현금' && k !== 'cash' && !seen.has(k)) { seen.add(k); keys.push(k); pfColorFor(n); } });
   const map = diary.data.pfColors || {}; const fixed = []; let changed = false;
+  // 이름을 한 글자씩 칠 때마다 생긴 찌꺼기 키('ㅁ','마','마이'…) 정리 — 시나리오·목표·기록에 실제로 있는 이름만 남긴다
+  try { const real = new Set(); (diary.data.scenario || []).forEach(x => real.add(keyOf(x && x.name))); (diary.data.pfTarget || []).forEach(x => real.add(keyOf(x && x.name)));
+    (diary.data.pfHist || []).forEach(h => (h.items || []).forEach(x => real.add(keyOf(x && x.name))));
+    Object.keys(map).forEach(k => { if (!real.has(k)) { delete map[k]; changed = true; } }); } catch (_) {}
   keys.forEach(k => {
     if (fixed.every(c => pfColorDist(c, map[k]) >= 28) && pfColorDist(PF_CASH_GRAY, map[k]) >= 28) { fixed.push(map[k]); return; }
     let best = null; PF_DISTINCT.forEach(c => { const d = Math.min(...fixed.concat([PF_CASH_GRAY]).map(f => pfColorDist(f, c))); if (!best || d > best.d) best = { c, d }; });
