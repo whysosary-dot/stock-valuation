@@ -6255,9 +6255,9 @@ function renderFeedScenario() {
     feed.appendChild(bar);
   }
   const shown = active.filter(s => scFilt === 'held' ? s.held : scFilt === 'unheld' ? !s.held : true);
-  // 보유 종목은 보유 비중(평가금액) 큰 순으로 위에, 현금은 보유 종목 맨 뒤, 미보유는 기존 순서 그대로 (정렬은 화면에서만, 저장 순서는 안 바꿈)
+  // 보유 종목은 보유 비중(평가금액) 큰 순으로 위에, 현금은 보유 종목 맨 뒤, 미보유는 수정일 최신 순 (정렬은 화면에서만, 저장 순서는 안 바꿈)
   { const A = pfmActuals(active.filter(x => x.held)); const w = x => !x.held ? -2 : pfmKey(x.name) === '현금' ? -1 : (A.amt[pfmKey(x.name)] || 0);
-    const idx = new Map(shown.map((x, i) => [x, i])); shown.sort((x, y) => (w(y) - w(x)) || (idx.get(x) - idx.get(y))); }
+    const idx = new Map(shown.map((x, i) => [x, i])); shown.sort((x, y) => (w(y) - w(x)) || (!x.held && !y.held ? String(y.updated || '').localeCompare(String(x.updated || '')) : 0) || (idx.get(x) - idx.get(y))); }   // 2026-12-04: 미보유는 수정일 최신 순
 
   const activeWrap = document.createElement('div');
   if (active.length) feed.appendChild(mkSearch('🔍 종목 검색...', activeWrap));
@@ -6462,9 +6462,9 @@ function renderFeedScenarioV2() {
 
   const open = scnOpenSet();
   const shown = active.filter(s => scFilt === 'held' ? s.held : scFilt === 'unheld' ? !s.held : true);
-  // 보유 종목은 보유 비중(평가금액) 큰 순으로 위에, 현금은 보유 종목 맨 뒤, 미보유는 기존 순서 그대로 (정렬은 화면에서만, 저장 순서는 안 바꿈)
+  // 보유 종목은 보유 비중(평가금액) 큰 순으로 위에, 현금은 보유 종목 맨 뒤, 미보유는 수정일 최신 순 (정렬은 화면에서만, 저장 순서는 안 바꿈)
   { const A = pfmActuals(active.filter(x => x.held)); const w = x => !x.held ? -2 : pfmKey(x.name) === '현금' ? -1 : (A.amt[pfmKey(x.name)] || 0);
-    const idx = new Map(shown.map((x, i) => [x, i])); shown.sort((x, y) => (w(y) - w(x)) || (idx.get(x) - idx.get(y))); }
+    const idx = new Map(shown.map((x, i) => [x, i])); shown.sort((x, y) => (w(y) - w(x)) || (!x.held && !y.held ? String(y.updated || '').localeCompare(String(x.updated || '')) : 0) || (idx.get(x) - idx.get(y))); }   // 2026-12-04: 미보유는 수정일 최신 순
   const rrOrder = { best: 0, go: 1, no: 2, none: 3, miss: 4 };
   const mkItem = (item) => {
     const el = document.createElement('div'); el.className = 'scn2-item' + (item.held ? ' held' : '') + (open.has(item.id) || !item.name ? ' open' : '');
