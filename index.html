@@ -862,6 +862,7 @@
   .pfm-legend i.a { width: 14px; height: 7px; border-radius: 3px; background: #a78bfa; }
   .pfm-legend i.t { width: 2px; height: 11px; background: var(--text); margin-left: 8px; }
   .pfm-name { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .pfm-name b.lnk { cursor: pointer; } .pfm-name b.lnk:hover { text-decoration: underline; color: #4f46e5; }
   .pfm-name b { font-size: 13.5px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pfm-rank, .pfm-tag { font-style: normal; font-size: 10px; font-weight: 700; border-radius: 5px; padding: 0 5px; line-height: 16px; white-space: nowrap; }
   .pfm-rank { background: var(--panel-2); color: var(--text-dim); }
@@ -6038,6 +6039,9 @@ function makeMergedPortfolioCard(heldItems) {
     const nmEl = document.createElement('span'); nmEl.className = 'pfm-name';
     const dot = document.createElement('i'); dot.className = 'pf-dot'; dot.style.background = m.cash ? PF_CASH_GRAY : pfColorFor(name);
     const nmTxt = document.createElement('b'); nmTxt.textContent = m.cash ? '💵 현금' : (name || '(이름 없음)');
+    // 기업명 클릭 → 네이버 증권 종목 홈(새 탭). 행 펼침과 겹치지 않게 전파 차단. Stock 탭에 없는 종목·현금은 링크 없음
+    if (!m.cash) { const url = scnNaverUrl(scFindStock(name)); if (url) { nmTxt.classList.add('lnk'); nmTxt.title = '네이버 증권에서 열기';
+      nmTxt.addEventListener('click', e => { e.stopPropagation(); window.open(url, '_blank', 'noopener'); }); } }
     const rankEl = document.createElement('em'); rankEl.className = 'pfm-rank';
     const noHold = document.createElement('em'); noHold.className = 'pfm-tag'; noHold.textContent = '미보유';
     nmEl.append(dot, nmTxt, rankEl); if (!m.sc && !m.cash) nmEl.appendChild(noHold);
