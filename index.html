@@ -6040,8 +6040,8 @@ function makeMergedPortfolioCard(heldItems) {
     const dot = document.createElement('i'); dot.className = 'pf-dot'; dot.style.background = m.cash ? PF_CASH_GRAY : pfColorFor(name);
     const nmTxt = document.createElement('b'); nmTxt.textContent = m.cash ? '💵 현금' : (name || '(이름 없음)');
     // 기업명 클릭 → 네이버 증권 종목 홈(새 탭). 행 펼침과 겹치지 않게 전파 차단. Stock 탭에 없는 종목·현금은 링크 없음
-    if (!m.cash) { const url = scnNaverUrl(scFindStock(name)); if (url) { nmTxt.classList.add('lnk'); nmTxt.title = '네이버 증권에서 열기';
-      nmTxt.addEventListener('click', e => { e.stopPropagation(); window.open(url, '_blank', 'noopener'); }); } }
+    if (!m.cash && name) { nmTxt.classList.add('lnk'); nmTxt.title = '네이버 증권에서 열기';   // 주소는 누를 때 찾는다 — 표가 그려진 뒤에 Stock 데이터가 도착해도 동작하도록
+      nmTxt.addEventListener('click', e => { const url = scnNaverUrl(scFindStock(name)); if (!url) return; e.stopPropagation(); window.open(url, '_blank', 'noopener'); }); }
     const rankEl = document.createElement('em'); rankEl.className = 'pfm-rank';
     const noHold = document.createElement('em'); noHold.className = 'pfm-tag'; noHold.textContent = '미보유';
     nmEl.append(dot, nmTxt, rankEl); if (!m.sc && !m.cash) nmEl.appendChild(noHold);
