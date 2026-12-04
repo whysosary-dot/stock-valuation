@@ -4788,7 +4788,7 @@ function pfTreemap(slices, W, H) {
       if (fs < 5 && [...name].length >= 4) {
         const chs = [...name]; let best = null;
         for (let k = 2; k <= chs.length - 2; k++) { const p1 = chs.slice(0, k).join(''), p2 = chs.slice(k).join(''); const m = Math.max(uOf(p1), uOf(p2)); if (!best || m < best.m) best = { p1, p2, m }; }
-        if (best) { const f2 = Math.min(W > 200 ? 13 : 11, (rw - 3) / best.m, (rh - 10) / 2.3, (rw - 4) / 5.5 /* 같은 폭 타일의 5글자 한 줄 이름보다 크게 보이지 않도록 */); if (f2 >= 3 && f2 > fs) two = { ...best, f: f2 }; }
+        if (best) { const f2 = Math.min(W > 200 ? 13 : 11, (rw - 3) / best.m, (rh - 10) / 2.3, chs.length >= 6 ? (rw - 4) / 5.5 : 99 /* 5글자 이하는 두 줄로 나누면 더 크게 쓸 수 있으므로 제한 없음 · 같은 폭 타일의 5글자 한 줄 이름보다 크게 보이지 않도록 */); if (f2 >= 3 && f2 > fs) two = { ...best, f: f2 }; }
       }
       if (two) {
         const cx = (rx + rw / 2).toFixed(1), fp = Math.max(4, Math.min(fsP, two.f * .95));
