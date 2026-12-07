@@ -133,13 +133,13 @@ body{padding:12px 14px 40px}
   <button class="ibtn" id="ins-btn" type="button" title="섹션별 AI 인사이트 + 데이터 요약">💡 인사이트</button>
 </div>
 <div class="tabs">
-  <button class="tab on" data-v="board">시장 그룹판</button>
-  <button class="tab" data-v="scan">스캔 (일봉·주봉)</button>
+  <button class="tab on" data-v="scan">스캔 (일봉·주봉)</button>
+  <button class="tab" data-v="board">시장 그룹판</button>
   <button class="tab" data-v="etf">ETF</button>
   <button class="tab" data-v="index">인덱스</button>
 </div>
 
-<div id="v-board">
+<div id="v-board" style="display:none">
   <div class="sub">
     <button class="chip on" data-b="kr">🇰🇷 한국 업종</button>
     <button class="chip" data-b="us">🇺🇸 미국 지수·섹터</button>
@@ -171,7 +171,7 @@ body{padding:12px 14px 40px}
   <div class="grid" id="etf-grid"></div>
 </div>
 
-<div id="v-scan" style="display:none">
+<div id="v-scan">
   <div class="sub">
     <button class="chip on" data-m="kr">🇰🇷 한국</button>
     <button class="chip" data-m="us">🇺🇸 미국</button>
@@ -195,7 +195,7 @@ const TAGS = {
   w_ma30_break:{ l: '주봉 · 30주선 돌파', c: 'w', d: '이번 주 종가가 30주선 상향 돌파 · 주간 거래량 10주 평균 1.5배↑' },
   w_vol_surge: { l: '주봉 · 거래량 급증 상승', c: 'w', d: '주간 +8%↑ · 주간 거래량 2.5배↑ · 주간 고가권 마감 · RS 60↑' },
 };
-const state = { view: 'board', board: 'kr', mkt: 'kr', tag: null, hist: '', data: {}, tf: {}, favOnly: false };
+const state = { view: 'scan', board: 'kr', mkt: 'kr', tag: null, hist: '', data: {}, tf: {}, favOnly: false };
 const $ = s => document.querySelector(s);
 const fmtPct = (v, d = 1) => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(d) + '%';
 const cls = v => v == null ? 'flat' : v > 0.0001 ? 'up' : v < -0.0001 ? 'dn' : 'flat';
