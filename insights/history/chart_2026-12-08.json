@@ -1,0 +1,490 @@
+{
+ "tab": "chart",
+ "date": "2026-12-08",
+ "as_of": "한국 2026-12-08 · 미국 2026-12-07 종가 기준",
+ "sections": {
+  "kr": {
+   "headline": "하락추세 속 반등 — 외국인 1조 매도를 기관·기타법인이 받아냈다",
+   "insights": [
+    {
+     "title": "급락 출발 뒤 2% 반등, 수급은 국내 주체가 만들었다",
+     "body": "전날 미국 필라델피아 반도체지수 -3.96%와 번스타인의 메모리 가격 정점 전망(낸드 약 6개월·D램 약 12개월)으로 코스피는 -2.11%로 출발했다. 장중 낙폭 과대 인식에 저가 매수가 들어와 5328.41로 마감했고, 외국인은 1조50억원을 순매도한 반면 기관 3083억원·기타법인 9142억원이 순매수했다. 기타법인 매수 배경으로는 SK하이닉스 자사주 매입 주문 확대가 지목됐다. 외국인이 현·선물 모두 매도한 상태의 반등이라 지속성은 외국인 수급 전환으로 확인해야 한다.",
+     "tags": [
+      "수급",
+      "외국인",
+      "기타법인"
+     ],
+     "kind": "news"
+    },
+    {
+     "title": "일·주·월이 엇갈리는 '추세 속 반등' 구도",
+     "body": "코스피는 4일 -5.01% 급락 후 7일 추가 하락, 8일 반등으로 주간 기준 낙폭을 일부 만회하는 단계다. 1개월은 11월 말 반등분으로 플러스지만 3개월 -23%, 30주선 -21%로 와인스타인 4단계 6주째다. 21개 업종 중 30주선 위는 3개뿐이어서 반등이 추세 전환으로 인정되려면 30주선을 회복하는 업종 수가 늘어야 한다.",
+     "tags": [
+      "4단계",
+      "추세"
+     ],
+     "kind": "data"
+    },
+    {
+     "title": "지난 랠리 주도주가 조정의 중심, 하락은 멈추는 중",
+     "body": "3개월 상대수익 하위가 반도체·조선·방산으로, 2년 수익률이 가장 컸던 업종이 조정을 주도하고 있다. 종목 4단계 비중은 4주 전 80%에서 69%로 줄었지만 2단계는 7%에 머물러, 하락 종목이 바닥 다지기(1단계)로 넘어가는 중일 뿐 상승 단계 진입은 아니다. 주·월 추세 위 상대강세 업종은 운송·인터넷·소프트웨어 두 곳뿐이다.",
+     "tags": [
+      "상대강도",
+      "단계분포"
+     ],
+     "kind": "data"
+    },
+    {
+     "title": "화학·소재 일간 뱃지 전환과 비반도체 순환매",
+     "body": "화학·소재가 +6.1%로 일간 뱃지가 상승으로 바뀌었고, LG에너지솔루션은 사이버 공격으로 멈췄던 공장 15곳 중 13곳이 재가동되며 +7.95%, 에코프로비엠 +11.83% 등 2차전지 매수가 지수 상승폭을 키웠다. 국회를 통과한 이른바 주가 누르기 방지법이 지주사 매수 요인으로 꼽혔다. 다만 화학·2차전지 모두 주간 뱃지는 하락이어서 주간 추세 회복 전까지는 단기 순환매로 본다.",
+     "tags": [
+      "순환매",
+      "2차전지",
+      "뱃지변경"
+     ],
+     "kind": "mixed"
+    }
+   ],
+   "watch": [
+    "FOMC 결과(한국시간 10일)와 같은 날 선물·옵션 동시만기 — 외국인 선물 매도 지속 여부",
+    "30주선 회복 업종 수가 3개에서 늘어나는지",
+    "LG에너지솔루션 전 공장 복구(9일 예상) 여부",
+    "SK하이닉스 자사주 매입 진행률과 기타법인 매수 지속성"
+   ],
+   "sources": [
+    {
+     "title": "급락 출발한 코스피, 2% 급등 마감…외국인 1조 매도에도 5300선 탈환",
+     "url": "https://www.etoday.co.kr/news/view/2658359",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "[KDF 시황] 코스피 낙폭 딛고 2% 반등… 외국인 1조 팔 때 기관·기타법인 받쳤다",
+     "url": "https://www.kdfnews.com/news/articleView.html?idxno=191969",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "[마감시황]코스피, 2% 올라 5328.41 마감",
+     "url": "https://www.seoul.co.kr/news/economy/securities/2026/12/08/20261208500239",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "코스피, 기관 매수세에 2%대 상승… 코스닥도 3%↑",
+     "url": "https://news.mtn.co.kr/article/2026120816105760764",
+     "date": "2026-12-08"
+    }
+   ]
+  },
+  "us": {
+   "headline": "지수는 4단계, 동일가중만 2단계 — AI 신뢰 훼손에 방어 섹터 주도",
+   "insights": [
+    {
+     "title": "7일 하락은 엔비디아 지배구조 이슈와 테슬라 급락이 겹친 결과",
+     "body": "S&P 500 -1.02%, 나스닥 -1.49%로 11월 말 이후 최저로 밀렸다. 엔비디아가 분기보고서 제출을 미루고 내부통제 미비를 인정하면서 -5.7% 하락했고 반도체지수는 약 4% 떨어졌으며, 테슬라는 스페이스X와의 결합 조건 합의 실패로 -10.4% 급락했다. 커뮤니케이션은 메타가 약 4% 오르며 S&P 업종 중 유일하게 상승했다.",
+     "tags": [
+      "엔비디아",
+      "테슬라",
+      "반도체"
+     ],
+     "kind": "news"
+    },
+    {
+     "title": "동일가중 강세는 분산이지 건강한 상승이 아니다",
+     "body": "SPY·QQQ·IWM이 모두 4단계인데 RSP만 30주선 +1%로 2단계 3주째를 유지해 대형 기술주 쏠림이 풀리는 흐름이다. 그러나 S&P 1500 종목 중 2단계 비중은 4주 전 45%에서 39%로, 4단계는 31%에서 44%로 늘어 내부 체력도 약해지고 있다. 7일 하락 종목이 상승 종목의 2.6배였던 점도 같은 방향이다.",
+     "tags": [
+      "동일가중",
+      "시장폭"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "주도 섹터의 성격 — 사이버보안을 뺀 나머지는 방어주",
+     "body": "3개월 상대수익 상위가 사이버보안·필수소비재·헬스케어·유틸리티로, 사이버보안을 제외하면 경기 방어 업종이 주도한다. 사이버보안은 미 NSA·CISA·백악관 ONCD의 양자내성암호(PQC) 전환 가속 권고와 팔로알토 네트웍스 사상 최고가가 재료였고, 7일 하루 -4.2%는 월간 +27% 이후의 되돌림 성격이다.",
+     "tags": [
+      "사이버보안",
+      "방어주"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "주택건설·소매·운송·소프트웨어 2→3단계, 반등 초기 섹터는 시험대",
+     "body": "이번 주 주택건설·소매·운송·소프트웨어가 3단계(천장 형성)로 바뀌었고 커뮤니케이션은 4→1단계로 하락을 멈췄다. 50일선 위·30주선 아래 반등 초기 섹터는 주택건설·운송·방산·유럽인데, 주택건설은 주·월 뱃지가 이미 하락으로 꺾여 금리 상승 국면에서 반등이 실패하는 모습이다. 연준이 이번 주 25bp 인상을 단행할 것으로 예상되는 점이 금리민감 섹터의 부담이다.",
+     "tags": [
+      "4단계",
+      "뱃지변경",
+      "금리"
+     ],
+     "kind": "mixed"
+    }
+   ],
+   "watch": [
+    "수요일 FOMC 25bp 인상 여부와 워시 의장 발언",
+    "엔비디아 지연 분기보고서(9일)·젠슨 황 하원 정보위 청문회(10일)",
+    "목요일 CPI, 브로드컴·어도비 실적(수)",
+    "RSP가 30주선 위 2단계를 지키는지"
+   ],
+   "sources": [
+    {
+     "title": "Wall Street drops as AI growth worries mount, Tesla tumbles",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/p-dow-futures-drift-investors-110354057.html",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "Stock market today: Dow, S&P 500, Nasdaq fall as Nvidia leads chip stocks lower, Tesla stock sinks",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-nasdaq-sp-500-and-dow-slide-as-chip-stocks-fall-bitcoin-stabilizes-163018137.html",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "[급등락주 짚어보기] 美 PQC 전환 권고에 보안 급등…AI 위협에 보안주 '上'",
+     "url": "https://www.etoday.co.kr/news/view/2657860",
+     "date": "2026-12-07"
+    }
+   ]
+  },
+  "macro": {
+   "headline": "달러·금리·VIX 위, 구리·금·코인 아래 — 긴축 경계형 위험회피",
+   "insights": [
+    {
+     "title": "달러·금리 상승 + 원자재 약세 = 긴축과 성장둔화의 조합",
+     "body": "달러 인덱스는 일·주·월 모두 상승에 30주선 위, 미 10년물도 30주선 위인 반면 구리·금·WTI는 30주선 아래다. 시장은 이번 주 연준의 25bp 인상을 예상하고 있어 금리·달러 강세는 긴축 기대의 반영이고, 구리 약세는 수요 둔화 우려와 맞물린다. 안전자산인 금까지 약한 것은 위험회피가 '현금·달러 선호' 형태임을 보여준다.",
+     "tags": [
+      "달러",
+      "금리",
+      "구리"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "VIX는 일·주·월 상승 — 11월 말 이후 최고",
+     "body": "VIX는 7일 23.96으로 11월 27일 이후 최고였다. 1개월로는 하락했지만 3개월 +52%로 변동성 체제 자체가 높아진 상태이며, FOMC·CPI·엔비디아 보고서가 한 주에 몰린 이벤트 리스크가 반영됐다.",
+     "tags": [
+      "VIX",
+      "변동성"
+     ],
+     "kind": "news"
+    },
+    {
+     "title": "비트코인 반등은 하락추세 속 기술적 반등",
+     "body": "11월 미국 현물 비트코인 ETF 순유출은 62억달러로 출시 이후 월간 최대였고 12월 초에도 유출이 이어졌다. 3일에는 NSA의 양자내성암호 경고 이후 장중 최대 14% 급락해 5만800달러 아래로 밀렸고, 7일에는 4만8천달러 부근에서 안정됐다. 일간 +2.9%는 1개월 -37% 추세 안의 반등이며, ETF 자금 유입 전환 전까지 추세 판단은 유보한다.",
+     "tags": [
+      "비트코인",
+      "ETF유출"
+     ],
+     "kind": "news"
+    },
+    {
+     "title": "천연가스만 일·주·월 상승, 유가·알루미늄은 하락",
+     "body": "미 천연가스 선물은 한파 예보와 예상보다 큰 재고 인출로 6주 연속 올라 MMBtu당 약 3.65달러, 10개월 고점을 기록했다. WTI는 1개월 -11%로 하락추세가 이어지고 있으나 7일 하루 하락과 알루미늄 -5.1% 급락의 직접 원인은 확인되지 않았다(원인 미확인). 원/달러는 1개월 기준 원화 강세였지만 8일 외국인 대규모 매도와 함께 1320.2원으로 5.8원 올랐다.",
+     "tags": [
+      "천연가스",
+      "유가",
+      "원달러"
+     ],
+     "kind": "mixed"
+    }
+   ],
+   "watch": [
+    "FOMC 금리 결정과 점도표 — 달러·10년물 30주선 위 유지 여부",
+    "목요일 CPI",
+    "비트코인 현물 ETF 순유출 연속 기록 종료 여부",
+    "구리가 30주선 회복 없이 하락을 이어가는지"
+   ],
+   "sources": [
+    {
+     "title": "Commodities weekly: Mounting headwinds test resilience as year-end approaches",
+     "url": "https://www.home.saxo/en-gb/content/articles/commodities/commodities-weekly-mounting-headwinds-test-resilience-as-year-end-approaches-04122026",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "Bitcoin ETFs begin December with $314 million in outflows after record $6.2 billion investor exodus",
+     "url": "https://cryptoslate.com/bitcoin-etfs-begin-december-with-314-million-in-outflows-after-record-6-2-billion-investor-exodus/",
+     "date": "2026-12-02"
+    },
+    {
+     "title": "Wall Street drops as AI growth worries mount, Tesla tumbles",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/p-dow-futures-drift-investors-110354057.html",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "급락 출발한 코스피, 2% 급등 마감",
+     "url": "https://www.etoday.co.kr/news/view/2658359",
+     "date": "2026-12-08"
+    }
+   ]
+  },
+  "scan_kr": {
+   "headline": "보안·AI 소프트웨어 쏠림 — 미국 PQC 권고발 테마 수급",
+   "insights": [
+    {
+     "title": "인터넷·소프트웨어 11건 쏠림은 개별 재료가 아닌 정책 테마",
+     "body": "미국 NSA·CISA·백악관 ONCD가 국가안보시스템의 양자내성암호 전환 가속을 공동 권고했고, 주말 LG에너지솔루션 랜섬웨어 추정 공격과 11번가 개인정보 유출이 겹쳤다. 7일 파이오링크·이글루·한국정보인증·아톤 등 보안주 10종목이 상한가였고, 8일 이글루·인스피언은 2거래일 연속 상한가였다. 에스피소프트는 별도 공시 없이 AI 챗봇주와 동반 상한가로, 섹터 수급의 성격이 강하다.",
+     "tags": [
+      "보안",
+      "PQC",
+      "테마"
+     ],
+     "kind": "news"
+    },
+    {
+     "title": "복수조건 4종목은 RS 94~96 신고가권, 일부는 이미 되돌림",
+     "body": "이글루·에스피소프트·파이오링크·윈스테크넷이 신고가·RS 선두·주봉 거래량 급증을 동시에 충족했다. 반면 5회 연속 등장한 한컴위드는 이날 -8.9%로 밀려 같은 테마 안에서도 차익 실현이 시작됐다. 거래량이 평소의 8~19배로 터진 이벤트성 수급이므로 3거래일째 거래량 감소 속 가격 유지 여부가 테마 지속성의 기준이다.",
+     "tags": [
+      "복수조건",
+      "반복등장"
+     ],
+     "kind": "data"
+    },
+    {
+     "title": "카페24는 바닥 반등형 — 실적 확인 없는 수급 반등",
+     "body": "카페24는 52주 고점 대비 -45% 구간에서 상한가로 200일선·30주선을 돌파했지만 신규 공시는 없었고 전자결제 테마 강세와 단기 수급이 사유로 거론됐다. 3분기 영업이익은 전년 대비 41.6% 줄어 펀더멘털 근거는 확인되지 않는다. 솔트룩스·플리토 등 같은 바닥 반등형도 RS가 낮아 추세 확인이 필요하다.",
+     "tags": [
+      "바닥반등",
+      "카페24"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "비보안 포착은 지수 순환매의 연장선",
+     "body": "이수스페셜티케미컬·에스피지·DL·롯데지주·HDC 등 시총이 큰 종목은 200일선·30주선 돌파형으로, 화학·2차전지·지주사로 번진 이날 순환매와 겹친다. 철강·비철 4건도 같은 맥락이며, 이들 업종은 50일선만 회복한 반등 초기 단계라 30주선 돌파가 업종 단위로 확산되는지가 관건이다.",
+     "tags": [
+      "순환매",
+      "30주선돌파"
+     ],
+     "kind": "mixed"
+    }
+   ],
+   "watch": [
+    "보안 2연상 종목의 3거래일째 거래량·종가 유지 여부",
+    "미국 PQC 전환 관련 후속 예산·조달 발표",
+    "10일 동시만기 전후 소형 테마주 변동성",
+    "카페24 등 바닥 반등형의 200일선 안착 여부"
+   ],
+   "sources": [
+    {
+     "title": "[급등락주 짚어보기] 美 PQC 전환 권고에 보안 급등…AI 위협에 보안주 '上'",
+     "url": "https://www.etoday.co.kr/news/view/2657860",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "[특징주] 잇따른 해킹 사고에 보안주 급등…파이오링크·인스피언 상한가",
+     "url": "https://www.ajunews.com/view/20261207090821411",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "[특징주] 이글루, 보안주 매수세 유입에 이틀째 강세",
+     "url": "https://www.widedaily.com/news/articleView.html?idxno=305923",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "[급등락주 짚어보기] 보안·AI 급등…임상 3상 실패 코오롱티슈진 '下'",
+     "url": "https://supple.kr/news/cmxedd50ptdj4dgw08j89vncb",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "카페24 장중 상한가 2만2100원…거래대금 577억원 넘어",
+     "url": "https://www.job-post.co.kr/news/articleView.html?idxno=243793",
+     "date": "2026-12-08"
+    }
+   ]
+  },
+  "scan_us": {
+   "headline": "1489종목 중 6건 — 신고가 가뭄 속 정부 IT·헬스케어만",
+   "insights": [
+    {
+     "title": "포착 급감은 종목 단계 악화와 같은 방향",
+     "body": "지수가 4단계로 넘어가고 S&P 1500 중 4단계 비중이 44%로 늘면서 신고가는 2건에 그쳤다. 7일 NYSE 하락 종목이 상승 종목의 2.6배였던 날이라 돌파형 신호가 나오기 어려운 환경이며, 포착 수 자체가 시장 폭의 약세를 보여준다.",
+     "tags": [
+      "시장폭"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "CACI·부즈앨런 반복 등장 — 정부 IT 서비스의 방어적 강세",
+     "body": "CACI와 부즈앨런 해밀턴이 최근 스캔에 2회씩 등장했다. CACI는 가이던스 상향이 재료로 보도됐고, 부즈앨런의 7일 상승 사유는 확인되지 않았다(원인 미확인). 두 종목 모두 정부 IT·사이버 서비스로, 사이버보안 섹터 강세와 같은 축에 있다.",
+     "tags": [
+      "반복등장",
+      "정부IT"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "리제네론 신고가·A10 네트웍스 RS 97",
+     "body": "리제네론은 헬스케어가 3개월 상대수익 상위인 흐름 속에서 신고가를 냈고, A10 네트웍스는 RS 97로 네트워크 보안 종목이다. A10의 개별 상승 사유는 확인되지 않았으나 PQC 권고 이후 보안 섹터로 자금이 몰린 흐름과 방향이 같다. SM에너지는 에너지 업종 하락일에 200일선을 돌파해 개별 재료 성격이나 원인은 미확인이다.",
+     "tags": [
+      "헬스케어",
+      "보안"
+     ],
+     "kind": "mixed"
+    }
+   ],
+   "watch": [
+    "FOMC 이후 신고가 종목 수 회복 여부",
+    "CACI·부즈앨런의 3회째 등장 여부",
+    "보안·헬스케어 외 섹터에서 돌파 신호가 나오는지"
+   ],
+   "sources": [
+    {
+     "title": "Wall Street drops as AI growth worries mount, Tesla tumbles",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/p-dow-futures-drift-investors-110354057.html",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "Raised Guidance Might Change The Case For Investing In CACI Stock (CACI)",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/raised-guidance-might-change-case-071231561.html",
+     "date": "2026-12-04"
+    }
+   ]
+  },
+  "index": {
+   "headline": "D램 현물 꺾임·조선 수주 견조 — 지표와 업종 주가의 괴리 확대",
+   "insights": [
+    {
+     "title": "DDR5 현물 2주째 하락, 반도체 업종은 이미 선반영 중",
+     "body": "DDR5 16Gb 현물은 11월 말 60달러대에서 12월 7일 57.1달러로 하락 폭을 키웠다. 번스타인은 낸드 약 6개월, D램 약 12개월 안에 가격 정점을 예상하며 목표주가를 낮췄고, 반도체 업종은 3개월 -29%로 이 우려를 먼저 반영했다. 낸드 현물은 여전히 오르고 있어 메모리 전체의 하락 전환으로 보기는 이르며, 현물이 계약가에 선행하는지 월말 계약가로 확인해야 한다.",
+     "tags": [
+      "DRAM",
+      "반도체"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "조선 수주는 견조한데 업종은 4단계",
+     "body": "HD현대 조선 계열의 10월 누계 수주와 신조선가 지수(187대 횡보)는 견조하지만 조선·해운 업종은 3개월 -30%, 4단계다. 다만 누계 수주의 전년비에는 HD현대미포 합병에 따른 시계열 단절이 섞여 과대 계상되고, 글로벌 발주량 최초치는 이후 크게 상향 수정되는 경향이 있어 최초치 간 비교는 아래로 치우친다.",
+     "tags": [
+      "조선",
+      "시계열단절"
+     ],
+     "kind": "data"
+    },
+    {
+     "title": "기판 판가·공작기계 수주도 주가와 반대 방향",
+     "body": "심텍 ㎡당 판가와 HS 8534 수출단가는 전년비 각각 +42.5%, +24.6%로 판가 상승이 이어지고, 일본 공작기계 10월 수주도 전년비 +42.5%다. 같은 기간 IT하드웨어·기계 업종은 3개월 -24~-26%여서, 선행지표가 꺾이지 않은 상태의 주가 조정이라는 점이 확인된다. kg당 단가는 제품 구성 변화가 섞인다는 한계가 있다.",
+     "tags": [
+      "PCB",
+      "공작기계"
+     ],
+     "kind": "data"
+    },
+    {
+     "title": "카지노·아마존 지표의 함정",
+     "body": "롯데관광개발 11월 카지노 매출은 379억원으로 전년비 -26.1%였고 테이블 드롭도 -29.8% 줄었다. 홀드율은 22.9%로 높았기 때문에 감소의 본질은 드롭(방문·베팅 규모) 감소이며, 공시에는 원인이 나오지 않는다(원인 미확인). 센텔리안24 아마존 순위는 일주일 새 54위에서 141위로 밀렸고, '지난달 구매'는 구간 하한값이라 수치가 멈춰 보여도 실제 판매 정체를 뜻하지 않는다.",
+     "tags": [
+      "카지노",
+      "동국제약",
+      "지표한계"
+     ],
+     "kind": "mixed"
+    }
+   ],
+   "watch": [
+    "TrendForce 12월 D램 계약가 — 현물 하락의 전이 여부",
+    "클락슨 11월 글로벌 발주량 보도와 9월 최초치 수정 폭",
+    "HD현대 조선 계열 11월 수주 공시(12월 중순)",
+    "센텔리안24 아마존 순위의 100위권 복귀 여부"
+   ],
+   "sources": [
+    {
+     "title": "급락 출발한 코스피, 2% 급등 마감…외국인 1조 매도에도 5300선 탈환",
+     "url": "https://www.etoday.co.kr/news/view/2658359",
+     "date": "2026-12-08"
+    },
+    {
+     "title": "롯데관광개발, 11월 카지노 매출 379억3000만원으로 전년 대비 26.1% 감소",
+     "url": "https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=719781",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  "etf": {
+   "headline": "3개월 하락장 속 한 달 반등 — 한국 ETF 강세, 반도체·코인 이탈",
+   "insights": [
+    {
+     "title": "상승 비중이 말하는 국면: 하락추세 안의 반등",
+     "body": "상승 ETF 비중이 3개월 16%에서 1개월 50%로 회복됐지만 주간 54%·일간 50%로 방향성이 없다. 3개월 하락장 속 한 달 반등이 진행 중이나 주간 단위로 확산되지 못하고 있어, 추세 전환보다는 업종 간 순환에 가깝다.",
+     "tags": [
+      "국면",
+      "시장폭"
+     ],
+     "kind": "data"
+    },
+    {
+     "title": "한국 ETF만 월간 강세, 내부는 비반도체로 이동",
+     "body": "한국 ETF 평균은 1개월 +7.2%로 섹터·국가 ETF(각각 약 -5%)를 크게 앞섰지만 3개월은 -14.5%로 가장 부진해 낙폭 만회 성격이 강하다. 주간으로는 KODEX 철강(+13.1%)·건설(+9.5%)이 강하고 반도체 ETF는 모두 마이너스여서, 지수 반등을 비반도체 순환매가 이끈 흐름과 일치한다.",
+     "tags": [
+      "한국ETF",
+      "순환매"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "구조적 강세·반등·꺾임 섹터의 이유",
+     "body": "바이오/제약·운송·유틸리티는 주·월·3개월 모두 상승한 방어적 구조적 강세다. 양자컴퓨팅은 NSA의 양자내성암호 전환 권고와 아이온큐의 인도 C-DAC 협력 소식에 주간 1위로 반등했다. AI/로봇은 월간 강세에서 주간 약세로 꺾였는데, 엔비디아 내부통제 문제와 블룸버그 인텔리전스의 네오클라우드 설비투자 전망 약 40% 하향이 AI 투자 회수 우려를 키운 시점과 겹친다.",
+     "tags": [
+      "양자",
+      "AI",
+      "방어주"
+     ],
+     "kind": "news"
+    },
+    {
+     "title": "크로스에셋은 위험회피 — 채권·크레딧·코인 동반 약세",
+     "body": "IBIT는 주간 -18.1%로 11월 사상 최대 현물 ETF 유출 흐름이 이어졌고, HYG·TLT가 월간 동반 하락해 금리인상 경계가 채권과 크레딧을 함께 누르고 있다. GLD 주간 +4.3%는 코인발 안전자산 수요로 3700달러를 넘었다가 금요일 반락한 결과라 월간 하락 추세를 바꾸지 못했고, 달러(UUP) 월간 강세와 합쳐 보면 현금·달러 선호가 우세하다.",
+     "tags": [
+      "크로스에셋",
+      "비트코인",
+      "채권"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "주간 하위 ETF의 배경: 대만·반도체·지역은행",
+     "body": "EWT 주간 -6.6%는 엔비디아가 대만 내 통제 품목 출하를 재검토한다고 밝힌 뒤 대만 가권지수가 7일 -5.07% 급락한 영향이 컸고, SMH -5.8%도 같은 엔비디아 이슈와 메모리 정점 우려가 겹쳤다. KRE -5.3%의 직접 원인은 확인되지 않았다(원인 미확인).",
+     "tags": [
+      "대만",
+      "반도체",
+      "지역은행"
+     ],
+     "kind": "news"
+    }
+   ],
+   "watch": [
+    "FOMC 이후 HYG·TLT 동반 약세가 멈추는지",
+    "IBIT 주간 자금 흐름 — 순유출 연속 기록 종료 여부",
+    "한국 반도체 ETF의 주간 플러스 전환 여부",
+    "AI/로봇 꺾임이 월간 추세 이탈로 번지는지"
+   ],
+   "sources": [
+    {
+     "title": "Taiwan stocks fall 5% after Nvidia flags a review of its shipments there",
+     "url": "https://startupfortune.com/taiwan-stocks-fall-5-after-nvidia-flags-a-review-of-its-shipments-there/",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "Why IonQ Stock Surged This Week",
+     "url": "https://www.fool.com/coverage/market-movers/2026/12/06/why-ionq-stock-surged-this-week/",
+     "date": "2026-12-06"
+    },
+    {
+     "title": "Stock Market Today, Dec. 3: IonQ Jumps on U.S. Agency Push for Faster Post-Quantum Encryption Upgrades",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-3-222937651.html",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Commodities weekly: Mounting headwinds test resilience as year-end approaches",
+     "url": "https://www.home.saxo/en-gb/content/articles/commodities/commodities-weekly-mounting-headwinds-test-resilience-as-year-end-approaches-04122026",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "Bitcoin ETFs begin December with $314 million in outflows after record $6.2 billion investor exodus",
+     "url": "https://cryptoslate.com/bitcoin-etfs-begin-december-with-314-million-in-outflows-after-record-6-2-billion-investor-exodus/",
+     "date": "2026-12-02"
+    },
+    {
+     "title": "Stock market today: Dow, S&P 500, Nasdaq fall as Nvidia leads chip stocks lower",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-nasdaq-sp-500-and-dow-slide-as-chip-stocks-fall-bitcoin-stabilizes-163018137.html",
+     "date": "2026-12-07"
+    }
+   ]
+  }
+ },
+ "generated_at": "2026-12-08T18:14:28+09:00"
+}
