@@ -34,6 +34,7 @@
   .u{color:var(--up)} .d{color:var(--down)} .dim{color:var(--dim)}
   .tag{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:5px;background:var(--accent-soft);color:var(--accent);margin-left:5px}
   .tag.turn{background:#fde8ea;color:var(--up)}
+  .tag.new{background:#d3273e;color:#fff;margin:0 6px 0 0}
   a.lk{font-size:11px;color:var(--dim);margin-left:6px;text-decoration:none} a.lk:hover{color:var(--accent)}
   .empty{padding:36px;text-align:center;color:var(--dim)}
   .rd{width:15px;height:15px;vertical-align:-2px;margin-right:6px;cursor:pointer}
@@ -49,6 +50,7 @@
     <label>시총 ≥ <input type="number" id="f-mc"><span id="mc-unit">억원</span></label>
     <label>영업익 YoY ≥ <input type="number" id="f-og">%</label>
     <input type="search" id="f-q" placeholder="종목명·코드">
+    <label><input type="checkbox" id="f-new"> NEW만</label>
     <label><input type="checkbox" id="f-why"> 요약 있는 것만</label>
     <label><input type="checkbox" id="f-hide"> ✓ 읽은 것 숨기기</label>
   </div>
@@ -74,6 +76,9 @@ const COLS = {
   kr: [['name', '종목', 'l'], ['d', '첫 공시', 'l'], ['rev', '매출(억)'], ['rg', 'YoY'], ['op', '영업이익(억)'], ['og', 'YoY'], ['oq', 'QoQ'], ['opm', '이익률'], ['sur', '컨센 대비'], ['rx', '발표 후 주가'], ['mc', '시총'], ['per', 'PER'], ['pbr', 'PBR']],
   us: [['name', '종목', 'l'], ['filed', '10-Q 제출', 'l'], ['rev', '매출'], ['rg', 'YoY'], ['op', '영업이익'], ['og', 'YoY'], ['oq', 'QoQ'], ['opm', '이익률'], ['ni', '순이익'], ['mc', '시총(억 달러)'], ['per', 'PER']],
 };
+// NEW = 목록에 처음 들어온 날(seen)이 마지막 갱신일 기준 3일 이내
+function isNew(key) { const d = (DATA.seen || {})[key], g = (DATA.generated || '').slice(0, 10); if (!d || !g) return false; return (new Date(g) - new Date(d)) / 864e5 <= 2; }
+function newTag(key) { return isNew(key) ? `<span class="tag new" title="목록에 처음 들어온 날">NEW ${DATA.seen[key].slice(5)}</span>` : ''; }
 function rows() {
   const m = ST.m, q = (ST.q || '').trim().toLowerCase(), why = DATA.why || {};
   let rs = (DATA[m] || []).map(r => Object.assign({ key: (m === 'kr' ? 'KR:' + r.code : 'US:' + r.tk) }, r));
@@ -82,6 +87,7 @@ function rows() {
     if (!(r.og === '흑전' || (r.og != null && r.og >= +ST.og))) return false;
     if (q && !((r.name || '') + ' ' + (r.kname || '') + ' ' + (r.code || '') + ' ' + (r.tk || '')).toLowerCase().includes(q)) return false;
     if (ST.why && !why[r.key]) return false;
+    if (ST.nw && !isNew(r.key)) return false;
     if (ST.hide && READ[DATA.season + '|' + r.key]) return false;
     return true; });
   const k = ST.sort[m], as = ST.asc ? 1 : -1;
@@ -93,8 +99,8 @@ function cell(m, k, r) {
   const v = r[k];
   if (k === 'name') {
     const rd = `<input type="checkbox" class="rd" data-rd="${esc(r.key)}" title="읽음 표시"${READ[DATA.season + '|' + r.key] ? ' checked' : ''}>`;
-    if (m === 'kr') return `<td class="l">${rd}<a class="nm" href="https://m.stock.naver.com/domestic/stock/${r.code}/total" target="_blank" rel="noopener">${esc(r.name)}</a><span class="sub">${r.code} ${r.mkt === 'KOSDAQ' ? 'Q' : r.mkt === 'KOSPI' ? 'P' : ''}</span>${r.og === '흑전' ? '<span class="tag turn">흑전</span>' : ''}${r.rcp ? `<a class="lk" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${r.rcp}" target="_blank" rel="noopener">DART↗</a>` : ''}</td>`;
-    return `<td class="l">${rd}<a class="nm" href="https://m.stock.naver.com/worldstock/stock/${esc(r.nv || r.tk)}/total" target="_blank" rel="noopener">${esc(r.kname || r.name)}</a><span class="sub">${esc(r.tk)} · ${esc(r.ind || '')}</span>${r.og === '흑전' ? '<span class="tag turn">흑전</span>' : ''}<a class="lk" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${r.cik}&type=10-Q" target="_blank" rel="noopener">SEC↗</a></td>`;
+    if (m === 'kr') return `<td class="l">${rd}${newTag(r.key)}<a class="nm" href="https://m.stock.naver.com/domestic/stock/${r.code}/total" target="_blank" rel="noopener">${esc(r.name)}</a><span class="sub">${r.code} ${r.mkt === 'KOSDAQ' ? 'Q' : r.mkt === 'KOSPI' ? 'P' : ''}</span>${r.og === '흑전' ? '<span class="tag turn">흑전</span>' : ''}${r.rcp ? `<a class="lk" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${r.rcp}" target="_blank" rel="noopener">DART↗</a>` : ''}</td>`;
+    return `<td class="l">${rd}${newTag(r.key)}<a class="nm" href="https://m.stock.naver.com/worldstock/stock/${esc(r.nv || r.tk)}/total" target="_blank" rel="noopener">${esc(r.kname || r.name)}</a><span class="sub">${esc(r.tk)} · ${esc(r.ind || '')}</span>${r.og === '흑전' ? '<span class="tag turn">흑전</span>' : ''}<a class="lk" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${r.cik}&type=10-Q" target="_blank" rel="noopener">SEC↗</a></td>`;
   }
   if (k === 'd') return `<td class="l">${esc((v || '').slice(5, 16).replace('T', ' '))} <span class="sub">${r.src === 'P' ? '잠정' : r.src === 'R' ? '정기' : ''}</span></td>`;
   if (k === 'filed') return `<td class="l">${esc((v || '').slice(5))} <span class="sub">분기말 ${esc((r.end || '').slice(5))}</span></td>`;
@@ -109,7 +115,7 @@ function render() {
   if (!DATA) return;
   const m = ST.m, cols = COLS[m], why = DATA.why || {}, cr = DATA.criteria || {}, mt = (DATA.meta || {})[m] || {};
   document.querySelectorAll('#mk button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
-  $('#f-mc').value = ST.mc[m]; $('#mc-unit').textContent = m === 'kr' ? '억원' : '억 달러'; $('#f-og').value = ST.og; $('#f-why').checked = !!ST.why; $('#f-hide').checked = !!ST.hide;
+  $('#f-mc').value = ST.mc[m]; $('#mc-unit').textContent = m === 'kr' ? '억원' : '억 달러'; $('#f-og').value = ST.og; $('#f-why').checked = !!ST.why; $('#f-new').checked = !!ST.nw; $('#f-hide').checked = !!ST.hide;
   const all = DATA[m] || [], nwhy = all.filter(r => why[(m === 'kr' ? 'KR:' + r.code : 'US:' + r.tk)]).length;
   $('#note').innerHTML = m === 'kr'
     ? `<b>기준</b> — 흑자 · 영업이익 YoY ≥ +${cr.og_min}%(흑자전환 포함) · 영업이익 QoQ 증가 · 매출 YoY 증가 · 시총 ≥ ${eok(cr.kr_mc)}. 컨센서스 하회 여부로는 거르지 않고 「컨센 대비」 열로만 보여줍니다. ${DATA.season} 시즌 발표 <b>${n0(mt.n_season)}</b>개사 중 <b>${all.length}</b>개 통과.<br><b>출처</b> — 실적: 공시(AWAKE 실시간 공시 채널의 잠정실적·정기보고서) · 컨센서스: 공시 메시지의 예상치 · 시총·주가·PER·PBR: 네이버(${esc(mt.asof_px || '')}). <b>성장률·이익률·컨센 대비·발표 후 주가는 계산값</b>입니다. 발표 후 주가 = 첫 공시 시점의 종가(장중 공시는 전일, 장 마감 후 공시는 당일) 대비 ${esc(mt.asof_px || '')} 종가.`
@@ -117,7 +123,7 @@ function render() {
   $('#note').innerHTML += `<br><b>요약</b> — 종목 아래 「왜 좋았나」는 Claude가 자료를 읽고 쓴 해석입니다(공시 아님). 현재 ${all.length}개 중 ${nwhy}개에 있습니다. 생성 ${esc((DATA.generated || '').slice(0, 16).replace('T', ' '))}`;
   $('#th').innerHTML = '<tr>' + cols.map(c => `<th class="${c[2] || ''}${ST.sort[m] === c[0] ? ' on' : ''}" data-s="${c[0]}">${c[1]}${ST.sort[m] === c[0] ? (ST.asc ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr>';
   const rs = rows();
-  $('#cnt').innerHTML = `<b>${rs.length}</b>개 종목 · 요약 ${rs.filter(r => why[r.key]).length}개 · 읽음 ${rs.filter(r => READ[DATA.season + '|' + r.key]).length}개`;
+  $('#cnt').innerHTML = `<b>${rs.length}</b>개 종목 · 요약 ${rs.filter(r => why[r.key]).length}개 · NEW ${rs.filter(r => isNew(r.key)).length}개 · 읽음 ${rs.filter(r => READ[DATA.season + '|' + r.key]).length}개`;
   $('#tb').innerHTML = rs.map(r => { const w = why[r.key], rd = READ[DATA.season + '|' + r.key];
     return `<tr class="r${w ? ' haswhy' : ''}${rd ? ' read' : ''}">${cols.map(c => cell(m, c[0], r)).join('')}</tr>` + (w ? `<tr class="w${rd ? ' read' : ''}"><td colspan="${cols.length}"><ul>${w.map(x => `<li>${esc(x)}</li>`).join('')}</ul></td></tr>` : ''); }).join('')
     || `<tr><td class="empty" colspan="${cols.length}">조건에 맞는 종목이 없습니다.</td></tr>`;
@@ -138,6 +144,7 @@ async function load(season) {
   $('#f-mc').onchange = e => { ST.mc[ST.m] = +e.target.value || 0; save(); render(); };
   $('#f-og').onchange = e => { ST.og = +e.target.value || 0; save(); render(); };
   $('#f-why').onchange = e => { ST.why = e.target.checked; save(); render(); };
+  $('#f-new').onchange = e => { ST.nw = e.target.checked; save(); render(); };
   $('#f-hide').onchange = e => { ST.hide = e.target.checked; save(); render(); };
   let qt; $('#f-q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { ST.q = e.target.value; render(); }, 200); };
   $('#th').onclick = e => { const th = e.target.closest('th'); if (!th) return; const k = th.dataset.s; if (ST.sort[ST.m] === k) ST.asc = !ST.asc; else { ST.sort[ST.m] = k; ST.asc = k === 'name'; } save(); render(); };

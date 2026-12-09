@@ -149,8 +149,20 @@ def build_us(S):
     rows.sort(key=lambda r: -r["mc"])
     return rows, {"n_frames": len(O0), "n_cand": len(cand), "per": us_per(S)}
 
+def today_kst(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+def auto_seasons():
+    # 방금 끝난 분기 시즌 + 직전 시즌(분기말 뒤 100일까지: 회계연도가 어긋난 미국 회사의 늦은 공시)
+    t = today_kst(); i = t.year * 4 + (t.month - 1) // 3 - 1; out = [ql(i)]
+    y, q = (i - 1) // 4, (i - 1) % 4 + 1; end = datetime.date(y, q * 3, 1) + datetime.timedelta(days=31); end = end.replace(day=1) - datetime.timedelta(days=1)
+    if (t - end).days <= 100: out.append(ql(i - 1))
+    return out
 def main():
-    cmd, S = sys.argv[1], sys.argv[2]
+    cmd = sys.argv[1]
+    if cmd == "auto":
+        for S in auto_seasons():
+            print(f"── {S}"); sys.argv[1:3] = ["build", S]; main()
+        return
+    S = sys.argv[2]
     path = f"earnboard/data/{S}.json"
     if cmd == "build":
         kr, mk = build_kr(S); print(f"한국 {S}: 시즌 발표 {mk['n_season']}개사 → 통과 {len(kr)}")
@@ -158,6 +170,13 @@ def main():
         old, _ = gh_get(path)
         out = {"season": S, "generated": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(timespec="minutes"),
                "criteria": {"kr_mc": KR_MC, "us_mc": US_MC, "og_min": OG_MIN}, "meta": {"kr": mk, "us": mu}, "kr": kr, "us": us, "why": (old or {}).get("why", {})}
+        # seen: 종목이 목록에 처음 들어온 날(KST). 화면의 NEW 표시와 `sources --since` 가 이 값을 쓴다
+        keys = ["KR:" + r["code"] for r in kr] + ["US:" + r["tk"] for r in us]; td = str(today_kst())
+        seen = (old or {}).get("seen"); first_run = seen is None; seen = seen or {}
+        new = [k for k in keys if k not in seen]
+        for k in new: seen[k] = "" if (first_run and old) else td
+        out["seen"] = {k: seen[k] for k in keys}; fresh = [k for k in new if out["seen"][k] == td]
+        print(f"새로 들어온 종목 {len(fresh)}개" + (": " + ", ".join(fresh[:40]) if fresh else ""))
         if "--dry" in sys.argv: json.dump(out, open(f"/tmp/earnboard_{S}.json", "w"), ensure_ascii=False); print("dry →", f"/tmp/earnboard_{S}.json"); return
         print("✓", path, gh_put(path, out, f"earnboard: {S} 목록 (한국 {len(kr)} · 미국 {len(us)})"))
         idx, _ = gh_get("earnboard/data/index.json"); idx = idx or {"seasons": []}
@@ -165,6 +184,9 @@ def main():
     elif cmd == "sources":
         d, _ = gh_get(path); which = sys.argv[3]; N = int(sys.argv[4]) if len(sys.argv) > 4 else 40; off = int(sys.argv[5]) if len(sys.argv) > 5 else 0
         rows = d[which][off:off + N]; TXT = 430
+        if "--since" in sys.argv:
+            since = sys.argv[sys.argv.index("--since") + 1]; sn = d.get("seen", {})
+            rows = [r for r in d[which] if (sn.get(("KR:" + r["code"]) if which == "kr" else ("US:" + r["tk"])) or "") >= since][off:off + N]
         if which == "kr":
             for r in rows:
                 key = "KR:" + r["code"]
