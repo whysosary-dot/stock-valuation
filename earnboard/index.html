@@ -65,6 +65,43 @@ const ST = Object.assign({ m: 'kr', season: '', mc: { kr: 2000, us: 100 }, og: 3
   (() => { try { return JSON.parse(localStorage.getItem('eb_state_v1') || '{}'); } catch (_) { return {}; } })());
 const save = () => { try { localStorage.setItem('eb_state_v1', JSON.stringify(ST)); } catch (_) {} };
 const READ = (() => { try { return JSON.parse(localStorage.getItem('eb_read_v1') || '{}'); } catch (_) { return {}; } })();
+/* 읽음 표시 기기 간 동기화 — 비공개 리포 invest-private sv/earnboard_read.json (대시보드에 저장된 GitHub 토큰 사용, 체크 후 2초 뒤 자동 저장) */
+const RSYNC = { url: 'https://api.github.com/repos/whysosary-dot/invest-private/contents/sv/earnboard_read.json', sha: null, t: null, busy: false };
+function rsPat() { try { return (localStorage.getItem('sv_github_pat') || '').trim(); } catch (_) { return ''; } }
+function rsDirty(v) { try { if (v === undefined) return localStorage.getItem('eb_read_dirty') === '1'; v ? localStorage.setItem('eb_read_dirty', '1') : localStorage.removeItem('eb_read_dirty'); } catch (_) {} return false; }
+function rsState(t) { const el = document.getElementById('rsync'); if (el) el.textContent = t; }
+function rsStore() { try { localStorage.setItem('eb_read_v1', JSON.stringify(READ)); } catch (_) {} }
+async function rsPull() {
+  const pat = rsPat(); if (!pat) { rsState('· 읽음 동기화 꺼짐(이 브라우저에 GitHub 토큰 없음)'); return; }
+  try {
+    const r = await fetch(RSYNC.url + '?ref=main&t=' + Date.now(), { cache: 'no-store', headers: { Authorization: 'token ' + pat, Accept: 'application/vnd.github+json' } });
+    if (r.status === 404) { RSYNC.sha = null; if (Object.keys(READ).length) rsPush(); else rsState('· 읽음 동기화 켜짐'); return; }
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json(); RSYNC.sha = j.sha;
+    const remote = (JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g, ''))))) || {}).read || {};
+    if (rsDirty()) { Object.assign(READ, remote); rsStore(); rsPush(); }            // 저장 안 된 로컬 변경이 있으면 합쳐서 올림
+    else { Object.keys(READ).forEach(k => delete READ[k]); Object.assign(READ, remote); rsStore(); rsState('· 읽음 동기화됨'); }
+    if (DATA) render();
+  } catch (e) { rsState('· 읽음 동기화 실패(' + e.message + ')'); }
+}
+function rsQueue() { rsDirty(true); rsState('· 저장 대기…'); clearTimeout(RSYNC.t); RSYNC.t = setTimeout(rsPush, 2000); }
+async function rsPush(retry) {
+  const pat = rsPat(); if (!pat) return; if (RSYNC.busy) { clearTimeout(RSYNC.t); RSYNC.t = setTimeout(rsPush, 1500); return; }
+  RSYNC.busy = true; const snap = JSON.stringify(READ);
+  try {
+    const body = { message: 'earnboard: 읽음 표시', branch: 'main', content: btoa(unescape(encodeURIComponent(JSON.stringify({ updatedAt: Date.now(), read: READ })))) };
+    if (RSYNC.sha) body.sha = RSYNC.sha;
+    const r = await fetch(RSYNC.url, { method: 'PUT', headers: { Authorization: 'token ' + pat, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if ((r.status === 409 || r.status === 422) && !retry) {            // 다른 기기가 먼저 저장 → sha 새로 받아 한 번 더
+      const g = await fetch(RSYNC.url + '?ref=main&t=' + Date.now(), { cache: 'no-store', headers: { Authorization: 'token ' + pat, Accept: 'application/vnd.github+json' } });
+      RSYNC.sha = g.ok ? (await g.json()).sha : null; RSYNC.busy = false; return rsPush(true);
+    }
+    if (!r.ok) throw new Error(r.status);
+    RSYNC.sha = (await r.json()).content.sha;
+    if (JSON.stringify(READ) === snap) { rsDirty(false); rsState('· 읽음 저장됨'); } else { clearTimeout(RSYNC.t); RSYNC.t = setTimeout(rsPush, 500); }
+  } catch (e) { rsState('· 읽음 저장 실패(' + e.message + ') — 이 브라우저에는 남아 있음'); }
+  RSYNC.busy = false;
+}
 let DATA = null;
 const gnum = v => v === '흑전' ? 1e9 : v;
 const pct = v => v == null ? '<span class="dim">-</span>' : v === '흑전' ? '<span class="u">흑전</span>' : `<span class="${v > 0 ? 'u' : v < 0 ? 'd' : ''}">${v > 0 ? '+' : ''}${Number(v).toFixed(1)}%</span>`;
@@ -123,7 +160,7 @@ function render() {
   $('#note').innerHTML += `<br><b>요약</b> — 종목 아래 「왜 좋았나」는 Claude가 자료를 읽고 쓴 해석입니다(공시 아님). 현재 ${all.length}개 중 ${nwhy}개에 있습니다. 생성 ${esc((DATA.generated || '').slice(0, 16).replace('T', ' '))}`;
   $('#th').innerHTML = '<tr>' + cols.map(c => `<th class="${c[2] || ''}${ST.sort[m] === c[0] ? ' on' : ''}" data-s="${c[0]}">${c[1]}${ST.sort[m] === c[0] ? (ST.asc ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr>';
   const rs = rows();
-  $('#cnt').innerHTML = `<b>${rs.length}</b>개 종목 · 요약 ${rs.filter(r => why[r.key]).length}개 · NEW ${rs.filter(r => isNew(r.key)).length}개 · 읽음 ${rs.filter(r => READ[DATA.season + '|' + r.key]).length}개`;
+  $('#cnt').innerHTML = `<b>${rs.length}</b>개 종목 · 요약 ${rs.filter(r => why[r.key]).length}개 · NEW ${rs.filter(r => isNew(r.key)).length}개 · 읽음 ${rs.filter(r => READ[DATA.season + '|' + r.key]).length}개 <span id="rsync" class="dim">${(document.getElementById('rsync') || {}).textContent || ''}</span>`;
   $('#tb').innerHTML = rs.map(r => { const w = why[r.key], rd = READ[DATA.season + '|' + r.key];
     return `<tr class="r${w ? ' haswhy' : ''}${rd ? ' read' : ''}">${cols.map(c => cell(m, c[0], r)).join('')}</tr>` + (w ? `<tr class="w${rd ? ' read' : ''}"><td colspan="${cols.length}"><ul>${w.map(x => `<li>${esc(x)}</li>`).join('')}</ul></td></tr>` : ''); }).join('')
     || `<tr><td class="empty" colspan="${cols.length}">조건에 맞는 종목이 없습니다.</td></tr>`;
@@ -134,6 +171,7 @@ async function load(season) {
   catch (e) { $('#tb').innerHTML = `<tr><td class="empty">데이터를 불러오지 못했습니다 (${esc(e.message)})</td></tr>`; }
 }
 (async function init() {
+  rsPull();
   let idx = { seasons: [] };
   try { idx = await fetch('data/index.json?t=' + Math.floor(Date.now() / 60000)).then(r => r.json()); } catch (_) {}
   if (!idx.seasons.length) { $('#tb').innerHTML = '<tr><td class="empty">아직 만들어진 시즌이 없습니다.</td></tr>'; return; }
@@ -148,7 +186,7 @@ async function load(season) {
   $('#f-hide').onchange = e => { ST.hide = e.target.checked; save(); render(); };
   let qt; $('#f-q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { ST.q = e.target.value; render(); }, 200); };
   $('#th').onclick = e => { const th = e.target.closest('th'); if (!th) return; const k = th.dataset.s; if (ST.sort[ST.m] === k) ST.asc = !ST.asc; else { ST.sort[ST.m] = k; ST.asc = k === 'name'; } save(); render(); };
-  $('#tb').onchange = e => { const c = e.target.closest('.rd'); if (!c) return; const k = DATA.season + '|' + c.dataset.rd; if (c.checked) READ[k] = 1; else delete READ[k]; try { localStorage.setItem('eb_read_v1', JSON.stringify(READ)); } catch (_) {} render(); };
+  $('#tb').onchange = e => { const c = e.target.closest('.rd'); if (!c) return; const k = DATA.season + '|' + c.dataset.rd; if (c.checked) READ[k] = 1; else delete READ[k]; rsStore(); rsQueue(); render(); };
 })();
 </script>
 </body>
