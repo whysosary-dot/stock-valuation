@@ -164,19 +164,21 @@ def main():
         if S not in idx["seasons"]: idx["seasons"] = sorted(set(idx["seasons"] + [S]), reverse=True); print("✓ index", gh_put("earnboard/data/index.json", idx, f"earnboard: index {S}"))
     elif cmd == "sources":
         d, _ = gh_get(path); which = sys.argv[3]; N = int(sys.argv[4]) if len(sys.argv) > 4 else 40; off = int(sys.argv[5]) if len(sys.argv) > 5 else 0
-        rows = d[which][off:off + N]
+        rows = d[which][off:off + N]; TXT = 430
         if which == "kr":
             for r in rows:
                 key = "KR:" + r["code"]
                 if key in d["why"] and "--all" not in sys.argv: continue
-                lst = getj(f"https://m.stock.naver.com/api/research/company?itemCode={r['code']}&page=1&pageSize=6") or []
-                day = r["d"][:10]; lst = [x for x in lst if (x.get("writeDate") or "") >= day][-2:] or lst[:1]
+                integ = getj(f"https://m.stock.naver.com/api/stock/{r['code']}/integration") or {}
+                allr = sorted(integ.get("researches") or [], key=lambda x: x.get("wdt") or "")
+                day = r["d"][:10].replace("-", ""); aft = [x for x in allr if (x.get("wdt") or "") >= day]
+                lst = aft[:2] or allr[-1:]          # 첫 공시 이후 가장 이른 리포트 2건(실적 리뷰), 없으면 최신 1건
                 print(f"\n=== {key} {r['name']} | {r['p']} 첫 공시 {r['d']} | 매출 {r['rev']:,.0f}억(YoY {r['rg']}) 영업익 {r['op']:,.0f}억(YoY {r['og']}, QoQ {r['oq']}) 이익률 {r['opm']}% 컨센대비 {r['sur']} | 발표 후 {r['rx']}%")
                 if not lst: print("(증권사 리포트 없음)")
                 for x in lst:
-                    det = getj(f"https://m.stock.naver.com/api/research/company/{x.get('researchId') or x.get('id')}") or {}
-                    txt = re.sub(r"<[^>]+>|&nbsp;", " ", str(det.get("content") or "")); txt = re.sub(r"\s+", " ", txt)[:700]
-                    print(f"- [{x.get('brokerName')} {x.get('writeDate')}] {x.get('title')} :: {txt}")
+                    det = getj(f"https://m.stock.naver.com/api/research/company/{x.get('id')}") or {}
+                    txt = re.sub(r"<[^>]+>|&nbsp;", " ", str((det.get("researchContent") or det).get("content") or "")); txt = re.sub(r"\s+", " ", txt)[:TXT]
+                    print(f"- [{x.get('bnm')} {x.get('wdt')}] {x.get('tit')} :: {txt}")
         else:
             for r in rows:
                 key = "US:" + r["tk"]
