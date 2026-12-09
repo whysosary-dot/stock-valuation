@@ -65,7 +65,7 @@ const ST = Object.assign({ m: 'kr', season: '', mc: { kr: 2000, us: 100 }, og: 3
   (() => { try { return JSON.parse(localStorage.getItem('eb_state_v1') || '{}'); } catch (_) { return {}; } })());
 const save = () => { try { localStorage.setItem('eb_state_v1', JSON.stringify(ST)); } catch (_) {} };
 const READ = (() => { try { return JSON.parse(localStorage.getItem('eb_read_v1') || '{}'); } catch (_) { return {}; } })();
-/* 읽음 표시 기기 간 동기화 — 비공개 리포 invest-private sv/earnboard_read.json (대시보드에 저장된 GitHub 토큰 사용, 체크 후 2초 뒤 자동 저장) */
+/* 읽음 표시 기기 간 동기화 — 비공개 리포 invest-private sv/earnboard_read.json (대시보드에 저장된 GitHub 토큰 사용, 저장은 대시보드의 ☁️ 커밋 & 푸시) */
 const RSYNC = { url: 'https://api.github.com/repos/whysosary-dot/invest-private/contents/sv/earnboard_read.json', sha: null, t: null, busy: false };
 function rsPat() { try { return (localStorage.getItem('sv_github_pat') || '').trim(); } catch (_) { return ''; } }
 function rsDirty(v) { try { if (v === undefined) return localStorage.getItem('eb_read_dirty') === '1'; v ? localStorage.setItem('eb_read_dirty', '1') : localStorage.removeItem('eb_read_dirty'); } catch (_) {} return false; }
@@ -75,33 +75,17 @@ async function rsPull() {
   const pat = rsPat(); if (!pat) { rsState('· 읽음 동기화 꺼짐(이 브라우저에 GitHub 토큰 없음)'); return; }
   try {
     const r = await fetch(RSYNC.url + '?ref=main&t=' + Date.now(), { cache: 'no-store', headers: { Authorization: 'token ' + pat, Accept: 'application/vnd.github+json' } });
-    if (r.status === 404) { RSYNC.sha = null; if (Object.keys(READ).length) rsPush(); else rsState('· 읽음 동기화 켜짐'); return; }
+    if (r.status === 404) { rsState(rsDirty() ? '· 읽음 변경 있음 — ☁️ 커밋 & 푸시로 저장' : ''); return; }
     if (!r.ok) throw new Error(r.status);
     const j = await r.json(); RSYNC.sha = j.sha;
     const remote = (JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g, ''))))) || {}).read || {};
-    if (rsDirty()) { Object.assign(READ, remote); rsStore(); rsPush(); }            // 저장 안 된 로컬 변경이 있으면 합쳐서 올림
+    if (rsDirty()) rsState('· 읽음 변경 있음 — ☁️ 커밋 & 푸시로 저장');            // 저장 안 된 로컬 변경이 있으면 로컬 유지(커밋 & 푸시 때 올라감)
     else { Object.keys(READ).forEach(k => delete READ[k]); Object.assign(READ, remote); rsStore(); rsState('· 읽음 동기화됨'); }
     if (DATA) render();
   } catch (e) { rsState('· 읽음 동기화 실패(' + e.message + ')'); }
 }
-function rsQueue() { rsDirty(true); rsState('· 저장 대기…'); clearTimeout(RSYNC.t); RSYNC.t = setTimeout(rsPush, 2000); }
-async function rsPush(retry) {
-  const pat = rsPat(); if (!pat) return; if (RSYNC.busy) { clearTimeout(RSYNC.t); RSYNC.t = setTimeout(rsPush, 1500); return; }
-  RSYNC.busy = true; const snap = JSON.stringify(READ);
-  try {
-    const body = { message: 'earnboard: 읽음 표시', branch: 'main', content: btoa(unescape(encodeURIComponent(JSON.stringify({ updatedAt: Date.now(), read: READ })))) };
-    if (RSYNC.sha) body.sha = RSYNC.sha;
-    const r = await fetch(RSYNC.url, { method: 'PUT', headers: { Authorization: 'token ' + pat, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    if ((r.status === 409 || r.status === 422) && !retry) {            // 다른 기기가 먼저 저장 → sha 새로 받아 한 번 더
-      const g = await fetch(RSYNC.url + '?ref=main&t=' + Date.now(), { cache: 'no-store', headers: { Authorization: 'token ' + pat, Accept: 'application/vnd.github+json' } });
-      RSYNC.sha = g.ok ? (await g.json()).sha : null; RSYNC.busy = false; return rsPush(true);
-    }
-    if (!r.ok) throw new Error(r.status);
-    RSYNC.sha = (await r.json()).content.sha;
-    if (JSON.stringify(READ) === snap) { rsDirty(false); rsState('· 읽음 저장됨'); } else { clearTimeout(RSYNC.t); RSYNC.t = setTimeout(rsPush, 500); }
-  } catch (e) { rsState('· 읽음 저장 실패(' + e.message + ') — 이 브라우저에는 남아 있음'); }
-  RSYNC.busy = false;
-}
+function rsQueue() { rsDirty(true); rsState('· 읽음 변경 있음 — ☁️ 커밋 & 푸시로 저장'); }
+window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.type === 'sv-earnboard-synced') rsState('· 읽음 저장됨'); });
 let DATA = null;
 const gnum = v => v === '흑전' ? 1e9 : v;
 const pct = v => v == null ? '<span class="dim">-</span>' : v === '흑전' ? '<span class="u">흑전</span>' : `<span class="${v > 0 ? 'u' : v < 0 ? 'd' : ''}">${v > 0 ? '+' : ''}${Number(v).toFixed(1)}%</span>`;

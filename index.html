@@ -7309,8 +7309,20 @@ async function ghCommitAllRun(pat) {
       }
     } catch (e) { errs.push('일정: ' + e.message); }
 
+    // ── 6. 🎯 Earnings 읽음 표시 (earnboard/index.html, same-origin localStorage eb_read_v1) — 변경(eb_read_dirty)이 있을 때만 ──
+    let ebSynced = false;
+    try {
+      if (localStorage.getItem('eb_read_dirty') === '1') {
+        const body = JSON.stringify({ updatedAt: Date.now(), read: JSON.parse(localStorage.getItem('eb_read_v1') || '{}') });
+        const put = async () => { const f = await ghApiGet(pat, 'sv/earnboard_read.json'); return ghApiPut(pat, 'sv/earnboard_read.json', body, f ? f.sha : null, `🎯 Earnings 읽음 표시 ${today}`); };
+        try { await put(); } catch (e) { if (!/\b(409|422)\b|does not match/.test(e.message)) throw e; await new Promise(r => setTimeout(r, 800)); await put(); }
+        localStorage.removeItem('eb_read_dirty'); ebSynced = true;
+        try { const f = document.getElementById('earnboard-frame'); if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'sv-earnboard-synced' }, location.origin); } catch (_) {}
+      }
+    } catch (e) { errs.push('Earnings 읽음: ' + e.message); }
+
     if (!errs.length) {
-      toast('✅ GitHub 커밋 완료! (밸류·일기·폴더' + (scrSynced ? '·스크리너 즐겨찾기' : '') + (schSynced ? '·일정' : '') + ')', 'ok', 3500);
+      toast('✅ GitHub 커밋 완료! (밸류·일기·폴더' + (scrSynced ? '·스크리너 즐겨찾기' : '') + (schSynced ? '·일정' : '') + (ebSynced ? '·Earnings 읽음' : '') + ')', 'ok', 3500);
     } else if (errs.some(m => m.includes('401') || m.includes('403'))) {
       toast('❌ 토큰 오류 — ⚙️ 버튼에서 토큰을 확인하세요', 'err', 5000);
     } else {
