@@ -69,7 +69,7 @@ const READ = (() => { try { return JSON.parse(localStorage.getItem('eb_read_v1')
 const RSYNC = { url: 'https://api.github.com/repos/whysosary-dot/invest-private/contents/sv/earnboard_read.json', sha: null, t: null, busy: false };
 function rsPat() { try { return (localStorage.getItem('sv_github_pat') || '').trim(); } catch (_) { return ''; } }
 function rsDirty(v) { try { if (v === undefined) return localStorage.getItem('eb_read_dirty') === '1'; v ? localStorage.setItem('eb_read_dirty', '1') : localStorage.removeItem('eb_read_dirty'); } catch (_) {} return false; }
-function rsState(t) { const el = document.getElementById('rsync'); if (el) el.textContent = t; }
+function rsState(t) { RSYNC.msg = t; const el = document.getElementById('rsync'); if (el) el.textContent = t; }
 function rsStore() { try { localStorage.setItem('eb_read_v1', JSON.stringify(READ)); } catch (_) {} }
 async function rsPull() {
   const pat = rsPat(); if (!pat) { rsState('· 읽음 동기화 꺼짐(이 브라우저에 GitHub 토큰 없음)'); return; }
@@ -160,7 +160,7 @@ function render() {
   $('#note').innerHTML += `<br><b>요약</b> — 종목 아래 「왜 좋았나」는 Claude가 자료를 읽고 쓴 해석입니다(공시 아님). 현재 ${all.length}개 중 ${nwhy}개에 있습니다. 생성 ${esc((DATA.generated || '').slice(0, 16).replace('T', ' '))}`;
   $('#th').innerHTML = '<tr>' + cols.map(c => `<th class="${c[2] || ''}${ST.sort[m] === c[0] ? ' on' : ''}" data-s="${c[0]}">${c[1]}${ST.sort[m] === c[0] ? (ST.asc ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr>';
   const rs = rows();
-  $('#cnt').innerHTML = `<b>${rs.length}</b>개 종목 · 요약 ${rs.filter(r => why[r.key]).length}개 · NEW ${rs.filter(r => isNew(r.key)).length}개 · 읽음 ${rs.filter(r => READ[DATA.season + '|' + r.key]).length}개 <span id="rsync" class="dim">${(document.getElementById('rsync') || {}).textContent || ''}</span>`;
+  $('#cnt').innerHTML = `<b>${rs.length}</b>개 종목 · 요약 ${rs.filter(r => why[r.key]).length}개 · NEW ${rs.filter(r => isNew(r.key)).length}개 · 읽음 ${rs.filter(r => READ[DATA.season + '|' + r.key]).length}개 <span id="rsync" class="dim">${RSYNC.msg || ''}</span>`;
   $('#tb').innerHTML = rs.map(r => { const w = why[r.key], rd = READ[DATA.season + '|' + r.key];
     return `<tr class="r${w ? ' haswhy' : ''}${rd ? ' read' : ''}">${cols.map(c => cell(m, c[0], r)).join('')}</tr>` + (w ? `<tr class="w${rd ? ' read' : ''}"><td colspan="${cols.length}"><ul>${w.map(x => `<li>${esc(x)}</li>`).join('')}</ul></td></tr>` : ''); }).join('')
     || `<tr><td class="empty" colspan="${cols.length}">조건에 맞는 종목이 없습니다.</td></tr>`;
