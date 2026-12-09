@@ -1564,6 +1564,7 @@ td input, td textarea{border-radius:8px}
   <button class="page-tab-btn" data-page="market">🌐 Market</button>
   <button class="page-tab-btn" data-page="awake">🔔 Awake</button>
   <button class="page-tab-btn" data-page="screener">🔍 KR Screener</button>
+  <button class="page-tab-btn" data-page="earnboard">🎯 Earnings</button>
   <button class="page-tab-btn" data-page="report">📑 Report</button>
   <button class="page-tab-btn" data-page="telegram">📨 Telegram</button>
   <button class="page-tab-btn" data-page="x">𝕏 X</button>
@@ -1691,6 +1692,16 @@ td input, td textarea{border-radius:8px}
   <!-- X 팔로우 계정 데일리 — same-origin ./x/ , 데이터는 x/data/*.json (매일 05:30 자동 수집) -->
   <iframe id="x-frame" style="width:100%;height:calc(100vh - 48px);border:none;display:block;" loading="lazy" title="X"></iframe>
 </div><!-- /page-x -->
+
+<div id="page-earnboard" class="page">
+  <!-- 실적 서프라이즈 보드 — same-origin ./earnboard/ , 데이터는 earnboard/data/<시즌>.json (실적 시즌 종료 후 earnboard.py 로 생성) -->
+  <iframe
+    id="earnboard-frame"
+    style="width:100%;height:calc(100vh - 48px);border:none;display:block;"
+    loading="lazy"
+    title="Earnings"
+  ></iframe>
+</div><!-- /page-earnboard -->
 
 <div id="page-report" class="page">
   <!-- 증권사 리포트 정리 — same-origin ./report/ , 데이터는 report/data/*.json (평일 07:20 자동 수집) -->
@@ -3089,6 +3100,7 @@ const IFRAME_TAB_SRC = {
   dart:      'https://whysosary-dot.github.io/dart-monitoring/',
   awake:     './view/index.html?src=awake&v=' + Math.floor(Date.now()/600000),
   interest:  './view/index.html?src=interest&v=' + Math.floor(Date.now()/600000),
+  earnboard: './earnboard/index.html?v=' + Math.floor(Date.now()/60000),  // 🎯 실적 서프라이즈 보드 (same-origin)
   report:    './report/index.html?v=' + Date.now(),  // 증권사 리포트 정리 (same-origin)
   telegram:  './telegram/index.html?v=' + Date.now(),
   x:         './x/index.html?v=' + Date.now(),  // X 팔로우 계정 데일리 (same-origin)  // 텔레그램 채널 언급 종목 (same-origin)

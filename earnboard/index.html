@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earnings — 실적 서프라이즈 보드</title>
+<link rel="stylesheet" href="https://whysosary-dot.github.io/stock-valuation/theme.css">
+<style>
+  *{box-sizing:border-box}
+  .wrap{max-width:1500px;margin:0 auto;padding:14px 16px 60px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .seg button{border:0;background:none;padding:7px 16px;font-size:13.5px;font-weight:700;color:var(--dim);cursor:pointer}
+  .seg button.on{background:var(--accent);color:#fff}
+  select,input[type=number],input[type=search]{font-size:13px;padding:6px 9px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text)}
+  input[type=number]{width:74px} input[type=search]{width:150px}
+  label{font-size:12.5px;color:var(--dim);display:inline-flex;align-items:center;gap:5px}
+  .note{font-size:12px;color:var(--dim);line-height:1.6;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 13px;margin:8px 0 10px}
+  .note b{color:var(--text)}
+  .cnt{font-size:12.5px;color:var(--dim);margin:6px 2px}
+  .cnt b{color:var(--text)}
+  .tw{overflow-x:auto;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+  th,td{padding:8px 10px;text-align:right;white-space:nowrap}
+  th{position:sticky;top:0;background:var(--panel-2);color:var(--dim);font-weight:700;font-size:12px;cursor:pointer;user-select:none;border-bottom:1px solid var(--border)}
+  th.l,td.l{text-align:left} th.on{color:var(--accent)}
+  tr.r td{border-top:1px solid var(--border)}
+  tr.r.haswhy td{padding-bottom:3px}
+  tr.w td{padding:0 10px 10px 10px;text-align:left;white-space:normal}
+  tr.w ul{margin:0;padding:6px 12px 6px 28px;background:var(--panel-2);border-radius:9px;font-size:12.5px;line-height:1.6;color:#374151;max-width:1100px}
+  tr.w li{margin:1px 0}
+  .nm{font-weight:800;font-size:14px;color:var(--text);text-decoration:none} .nm:hover{color:var(--accent);text-decoration:underline}
+  .sub{font-size:11px;color:var(--dim);margin-left:5px}
+  .u{color:var(--up)} .d{color:var(--down)} .dim{color:var(--dim)}
+  .tag{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:5px;background:var(--accent-soft);color:var(--accent);margin-left:5px}
+  .tag.turn{background:#fde8ea;color:var(--up)}
+  a.lk{font-size:11px;color:var(--dim);margin-left:6px;text-decoration:none} a.lk:hover{color:var(--accent)}
+  .empty{padding:36px;text-align:center;color:var(--dim)}
+  .rd{width:15px;height:15px;vertical-align:-2px;margin-right:6px;cursor:pointer}
+  tr.read .nm, tr.read td{opacity:.45}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sv-head"><h1>Earnings — 실적 서프라이즈 보드</h1><span class="s">실적 시즌이 끝난 뒤, 실적이 잘 나온 한국·미국 회사만 추려 한 번에 훑어보는 화면</span></div>
+  <div class="bar">
+    <span class="seg" id="mk"><button data-m="kr" class="on">🇰🇷 한국</button><button data-m="us">🇺🇸 미국</button></span>
+    <select id="season"></select>
+    <label>시총 ≥ <input type="number" id="f-mc"><span id="mc-unit">억원</span></label>
+    <label>영업익 YoY ≥ <input type="number" id="f-og">%</label>
+    <input type="search" id="f-q" placeholder="종목명·코드">
+    <label><input type="checkbox" id="f-why"> 요약 있는 것만</label>
+    <label><input type="checkbox" id="f-hide"> ✓ 읽은 것 숨기기</label>
+  </div>
+  <div class="note" id="note"></div>
+  <div class="cnt" id="cnt"></div>
+  <div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ST = Object.assign({ m: 'kr', season: '', mc: { kr: 2000, us: 100 }, og: 30, q: '', why: false, hide: false, sort: { kr: 'mc', us: 'mc' }, asc: false },
+  (() => { try { return JSON.parse(localStorage.getItem('eb_state_v1') || '{}'); } catch (_) { return {}; } })());
+const save = () => { try { localStorage.setItem('eb_state_v1', JSON.stringify(ST)); } catch (_) {} };
+const READ = (() => { try { return JSON.parse(localStorage.getItem('eb_read_v1') || '{}'); } catch (_) { return {}; } })();
+let DATA = null;
+const gnum = v => v === '흑전' ? 1e9 : v;
+const pct = v => v == null ? '<span class="dim">-</span>' : v === '흑전' ? '<span class="u">흑전</span>' : `<span class="${v > 0 ? 'u' : v < 0 ? 'd' : ''}">${v > 0 ? '+' : ''}${Number(v).toFixed(1)}%</span>`;
+const n0 = v => v == null ? '-' : Math.round(v).toLocaleString('ko-KR');
+const eok = v => v == null ? '-' : v >= 10000 ? (v / 10000).toFixed(1) + '조' : Math.round(v).toLocaleString('ko-KR') + '억';
+const usd = v => v == null ? '-' : Math.abs(v) >= 1000 ? '$' + (v / 1000).toFixed(1) + 'B' : '$' + Math.round(v) + 'M';
+
+const COLS = {
+  kr: [['name', '종목', 'l'], ['d', '첫 공시', 'l'], ['rev', '매출(억)'], ['rg', 'YoY'], ['op', '영업이익(억)'], ['og', 'YoY'], ['oq', 'QoQ'], ['opm', '이익률'], ['sur', '컨센 대비'], ['rx', '발표 후 주가'], ['mc', '시총'], ['per', 'PER'], ['pbr', 'PBR']],
+  us: [['name', '종목', 'l'], ['filed', '10-Q 제출', 'l'], ['rev', '매출'], ['rg', 'YoY'], ['op', '영업이익'], ['og', 'YoY'], ['oq', 'QoQ'], ['opm', '이익률'], ['ni', '순이익'], ['mc', '시총(억 달러)'], ['per', 'PER']],
+};
+function rows() {
+  const m = ST.m, q = (ST.q || '').trim().toLowerCase(), why = DATA.why || {};
+  let rs = (DATA[m] || []).map(r => Object.assign({ key: (m === 'kr' ? 'KR:' + r.code : 'US:' + r.tk) }, r));
+  rs = rs.filter(r => {
+    if (!((r.mc || 0) >= +ST.mc[m])) return false;
+    if (!(r.og === '흑전' || (r.og != null && r.og >= +ST.og))) return false;
+    if (q && !((r.name || '') + ' ' + (r.kname || '') + ' ' + (r.code || '') + ' ' + (r.tk || '')).toLowerCase().includes(q)) return false;
+    if (ST.why && !why[r.key]) return false;
+    if (ST.hide && READ[DATA.season + '|' + r.key]) return false;
+    return true; });
+  const k = ST.sort[m], as = ST.asc ? 1 : -1;
+  rs.sort((a, b) => { let x = gnum(a[k]), y = gnum(b[k]); if (k === 'name') { x = a.kname || a.name; y = b.kname || b.name; }
+    if (x == null || x === '') return 1; if (y == null || y === '') return -1; return typeof x === 'string' ? as * x.localeCompare(y) : as * (x - y); });
+  return rs;
+}
+function cell(m, k, r) {
+  const v = r[k];
+  if (k === 'name') {
+    const rd = `<input type="checkbox" class="rd" data-rd="${esc(r.key)}" title="읽음 표시"${READ[DATA.season + '|' + r.key] ? ' checked' : ''}>`;
+    if (m === 'kr') return `<td class="l">${rd}<a class="nm" href="https://m.stock.naver.com/domestic/stock/${r.code}/total" target="_blank" rel="noopener">${esc(r.name)}</a><span class="sub">${r.code} ${r.mkt === 'KOSDAQ' ? 'Q' : r.mkt === 'KOSPI' ? 'P' : ''}</span>${r.og === '흑전' ? '<span class="tag turn">흑전</span>' : ''}${r.rcp ? `<a class="lk" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${r.rcp}" target="_blank" rel="noopener">DART↗</a>` : ''}</td>`;
+    return `<td class="l">${rd}<a class="nm" href="https://m.stock.naver.com/worldstock/stock/${esc(r.nv || r.tk)}/total" target="_blank" rel="noopener">${esc(r.kname || r.name)}</a><span class="sub">${esc(r.tk)} · ${esc(r.ind || '')}</span>${r.og === '흑전' ? '<span class="tag turn">흑전</span>' : ''}<a class="lk" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${r.cik}&type=10-Q" target="_blank" rel="noopener">SEC↗</a></td>`;
+  }
+  if (k === 'd') return `<td class="l">${esc((v || '').slice(5, 16).replace('T', ' '))} <span class="sub">${r.src === 'P' ? '잠정' : r.src === 'R' ? '정기' : ''}</span></td>`;
+  if (k === 'filed') return `<td class="l">${esc((v || '').slice(5))} <span class="sub">분기말 ${esc((r.end || '').slice(5))}</span></td>`;
+  if (['rg', 'og', 'oq', 'sur', 'rx'].includes(k)) return `<td>${pct(v)}</td>`;
+  if (k === 'opm') return `<td>${v == null ? '-' : v.toFixed(1) + '%'}</td>`;
+  if (k === 'mc') return `<td>${m === 'kr' ? eok(v) : n0(v)}</td>`;
+  if (k === 'per' || k === 'pbr') return `<td>${v == null || !(v > 0) ? '<span class="dim">-</span>' : v.toFixed(k === 'pbr' ? 2 : 1)}</td>`;
+  if (m === 'us') return `<td>${usd(v)}</td>`;
+  return `<td>${n0(v)}</td>`;
+}
+function render() {
+  if (!DATA) return;
+  const m = ST.m, cols = COLS[m], why = DATA.why || {}, cr = DATA.criteria || {}, mt = (DATA.meta || {})[m] || {};
+  document.querySelectorAll('#mk button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  $('#f-mc').value = ST.mc[m]; $('#mc-unit').textContent = m === 'kr' ? '억원' : '억 달러'; $('#f-og').value = ST.og; $('#f-why').checked = !!ST.why; $('#f-hide').checked = !!ST.hide;
+  const all = DATA[m] || [], nwhy = all.filter(r => why[(m === 'kr' ? 'KR:' + r.code : 'US:' + r.tk)]).length;
+  $('#note').innerHTML = m === 'kr'
+    ? `<b>기준</b> — 흑자 · 영업이익 YoY ≥ +${cr.og_min}%(흑자전환 포함) · 영업이익 QoQ 증가 · 매출 YoY 증가 · 시총 ≥ ${eok(cr.kr_mc)}. 컨센서스 하회 여부로는 거르지 않고 「컨센 대비」 열로만 보여줍니다. ${DATA.season} 시즌 발표 <b>${n0(mt.n_season)}</b>개사 중 <b>${all.length}</b>개 통과.<br><b>출처</b> — 실적: 공시(AWAKE 실시간 공시 채널의 잠정실적·정기보고서) · 컨센서스: 공시 메시지의 예상치 · 시총·주가·PER·PBR: 네이버(${esc(mt.asof_px || '')}). <b>성장률·이익률·컨센 대비·발표 후 주가는 계산값</b>입니다. 발표 후 주가 = 첫 공시 시점의 종가(장중 공시는 전일, 장 마감 후 공시는 당일) 대비 ${esc(mt.asof_px || '')} 종가.`
+    : `<b>기준</b> — 흑자 · 영업이익 YoY ≥ +${cr.og_min}%(흑자전환 포함) · 영업이익 QoQ 증가 · 매출 YoY 증가 · NYSE·나스닥 상장 · 시총 ≥ ${cr.us_mc}억 달러(화면 기본 100억 달러). ${esc(mt.per || '')} 분기 영업이익을 공시한 <b>${n0(mt.n_frames)}</b>개사 중 <b>${all.length}</b>개 통과.<br><b>출처</b> — 실적: SEC 공시(10-Q/10-K XBRL 수치, 달력 분기 기준이라 회계 분기가 다른 회사는 가장 가까운 분기) · 시총·주가·PER: 네이버 해외주식(생성 시점). <b>성장률·이익률은 계산값</b>입니다. 미국은 컨센서스 대비와 발표 후 주가가 없습니다. 영업이익을 따로 공시하지 않는 회사(은행·보험 등 다수)는 빠집니다.`;
+  $('#note').innerHTML += `<br><b>요약</b> — 종목 아래 「왜 좋았나」는 Claude가 자료를 읽고 쓴 해석입니다(공시 아님). 현재 ${all.length}개 중 ${nwhy}개에 있습니다. 생성 ${esc((DATA.generated || '').slice(0, 16).replace('T', ' '))}`;
+  $('#th').innerHTML = '<tr>' + cols.map(c => `<th class="${c[2] || ''}${ST.sort[m] === c[0] ? ' on' : ''}" data-s="${c[0]}">${c[1]}${ST.sort[m] === c[0] ? (ST.asc ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr>';
+  const rs = rows();
+  $('#cnt').innerHTML = `<b>${rs.length}</b>개 종목 · 요약 ${rs.filter(r => why[r.key]).length}개 · 읽음 ${rs.filter(r => READ[DATA.season + '|' + r.key]).length}개`;
+  $('#tb').innerHTML = rs.map(r => { const w = why[r.key], rd = READ[DATA.season + '|' + r.key];
+    return `<tr class="r${w ? ' haswhy' : ''}${rd ? ' read' : ''}">${cols.map(c => cell(m, c[0], r)).join('')}</tr>` + (w ? `<tr class="w${rd ? ' read' : ''}"><td colspan="${cols.length}"><ul>${w.map(x => `<li>${esc(x)}</li>`).join('')}</ul></td></tr>` : ''); }).join('')
+    || `<tr><td class="empty" colspan="${cols.length}">조건에 맞는 종목이 없습니다.</td></tr>`;
+}
+async function load(season) {
+  $('#tb').innerHTML = '<tr><td class="empty">불러오는 중…</td></tr>';
+  try { DATA = await fetch('data/' + season + '.json?t=' + Math.floor(Date.now() / 60000)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); ST.season = season; save(); render(); }
+  catch (e) { $('#tb').innerHTML = `<tr><td class="empty">데이터를 불러오지 못했습니다 (${esc(e.message)})</td></tr>`; }
+}
+(async function init() {
+  let idx = { seasons: [] };
+  try { idx = await fetch('data/index.json?t=' + Math.floor(Date.now() / 60000)).then(r => r.json()); } catch (_) {}
+  if (!idx.seasons.length) { $('#tb').innerHTML = '<tr><td class="empty">아직 만들어진 시즌이 없습니다.</td></tr>'; return; }
+  $('#season').innerHTML = idx.seasons.map(s => `<option value="${s}">${s} 실적 시즌</option>`).join('');
+  const s = idx.seasons[0]; $('#season').value = s; load(s);
+  $('#season').onchange = e => load(e.target.value);
+  $('#mk').onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.m = b.dataset.m; ST.asc = false; save(); render(); };
+  $('#f-mc').onchange = e => { ST.mc[ST.m] = +e.target.value || 0; save(); render(); };
+  $('#f-og').onchange = e => { ST.og = +e.target.value || 0; save(); render(); };
+  $('#f-why').onchange = e => { ST.why = e.target.checked; save(); render(); };
+  $('#f-hide').onchange = e => { ST.hide = e.target.checked; save(); render(); };
+  let qt; $('#f-q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { ST.q = e.target.value; render(); }, 200); };
+  $('#th').onclick = e => { const th = e.target.closest('th'); if (!th) return; const k = th.dataset.s; if (ST.sort[ST.m] === k) ST.asc = !ST.asc; else { ST.sort[ST.m] = k; ST.asc = k === 'name'; } save(); render(); };
+  $('#tb').onchange = e => { const c = e.target.closest('.rd'); if (!c) return; const k = DATA.season + '|' + c.dataset.rd; if (c.checked) READ[k] = 1; else delete READ[k]; try { localStorage.setItem('eb_read_v1', JSON.stringify(READ)); } catch (_) {} render(); };
+})();
+</script>
+</body>
+</html>
