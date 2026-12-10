@@ -8,7 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   *{box-sizing:border-box}
-  .wrap{max-width:1500px;margin:0 auto;padding:14px 16px 60px}
+  .wrap{max-width:1500px;margin:0 auto;padding:10px 16px 60px}
   .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
   .seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:999px;overflow:hidden;background:var(--panel)}
   .seg button{border:0;background:none;padding:7px 16px;font-size:13.5px;font-weight:700;color:var(--dim);cursor:pointer}
@@ -18,6 +18,9 @@
   label{font-size:12.5px;color:var(--dim);display:inline-flex;align-items:center;gap:5px}
   .note{font-size:12px;color:var(--dim);line-height:1.6;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 13px;margin:8px 0 10px}
   .note b{color:var(--text)}
+  details.note{padding:7px 13px;margin:6px 0 6px}details.note summary{cursor:pointer;font-weight:700;color:var(--text);font-size:12px}details.note[open] summary{margin-bottom:6px}
+  .sv-head{margin-bottom:8px}
+  @media (max-width:900px){.sv-head .s{display:none}}
   .cnt{font-size:12.5px;color:var(--dim);margin:6px 2px}
   .cnt b{color:var(--text)}
   .tw{overflow-x:auto;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
@@ -73,7 +76,7 @@
     <label><input type="checkbox" id="f-why"> 요약 있는 것만</label>
     <label><input type="checkbox" id="f-hide"> ✓ 읽은 것 숨기기</label>
   </div>
-  <div class="note" id="note"></div>
+  <details class="note" id="note-d"><summary>기준 · 출처 · 요약 안내</summary><div id="note"></div></details>
   <div class="cnt" id="cnt"></div>
   <div class="tw" id="lt"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
   <div id="flow" style="display:none"></div>
@@ -161,7 +164,7 @@ function render() {
   document.querySelectorAll('#uv button').forEach(b => b.classList.toggle('on', b.dataset.v === (fv ? 'flow' : 'list')));
   $('#lt').style.display = fv ? 'none' : ''; $('#cnt').style.display = fv ? 'none' : ''; $('#flow').style.display = fv ? '' : 'none';
   document.querySelectorAll('.bar label, #f-q').forEach(el => el.style.display = fv ? 'none' : '');
-  if (fv) { $('#note').style.display = 'none'; renderFlow(); return; } else $('#note').style.display = '';
+  if (fv) { $('#note-d').style.display = 'none'; renderFlow(); return; } else $('#note-d').style.display = '';
   $('#f-mc').value = ST.mc[m]; $('#mc-unit').textContent = m === 'kr' ? '억원' : '억 달러'; $('#f-og').value = ST.og; $('#f-why').checked = !!ST.why; $('#f-new').checked = !!ST.nw; $('#f-hide').checked = !!ST.hide;
   const all = DATA[m] || [], nwhy = all.filter(r => why[(m === 'kr' ? 'KR:' + r.code : 'US:' + r.tk)]).length;
   $('#note').innerHTML = m === 'kr'

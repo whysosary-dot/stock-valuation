@@ -83,8 +83,12 @@ html[data-skin="calendar"] .sidebar{background:var(--panel) !important;border-ri
 html[data-skin="calendar"] [class*="card"],html[data-skin="calendar"] [class*="event"]{border-radius:12px !important}
 
 /* ── KR Screener ── */
-html[data-skin="screener"] .topbar{background:var(--bg) !important;background-image:none !important;border-bottom:none !important;padding:12px 16px 2px !important;backdrop-filter:none !important}
-html[data-skin="screener"] .header{background:var(--bg) !important;border-bottom:none !important;padding:4px 16px 8px !important}
+html[data-skin="screener"] .topbar{background:var(--bg) !important;background-image:none !important;border-bottom:none !important;padding:8px 16px 0 !important;backdrop-filter:none !important}
+html[data-skin="screener"] .header{background:var(--bg) !important;border-bottom:none !important;padding:4px 16px 0 !important}
+html[data-skin="screener"] .header h1{margin-bottom:2px !important}
+html[data-skin="screener"] .stats-row{margin-bottom:4px !important;gap:4px 14px !important}
+html[data-skin="screener"] .tab-bar{margin-bottom:10px !important}
+@media (max-width:640px){html[data-skin="screener"] .header h1 span{display:none}}
 html[data-skin="screener"] .stats-row{font-size:12px !important}
 html[data-skin="screener"] .stock-card,html[data-skin="screener"] .sw-card,html[data-skin="screener"] .highlights,html[data-skin="screener"] .sw-note,html[data-skin="screener"] .filters-wrap{border-radius:14px !important;border-color:var(--border) !important;box-shadow:var(--shadow) !important}
 html[data-skin="screener"] .tab-bar{border-bottom:1px solid var(--border)}
@@ -101,7 +105,7 @@ html[data-skin="awake"] .index-table td{font-size:13px !important}
 html[data-skin="awake"] .index-table td[style*="font-size:12px"]{font-size:13px !important}
 
 /* 본문 폭·안쪽 여백 통일: Telegram·Report = max-width 1180px, 좌우 16px */
-html[data-skin="screener"] .main{max-width:1180px !important;padding:14px 16px !important}
+html[data-skin="screener"] .main{max-width:1180px !important;padding:4px 16px 14px !important}
 html[data-skin="screener"] .topbar,html[data-skin="screener"] .header{padding-left:16px !important;padding-right:16px !important}
 html[data-skin="research"] .wrap{max-width:1180px !important;padding:0 16px !important}
 html[data-skin="research"] .topbar{padding:14px 0 10px !important;border-bottom:none !important;background:var(--bg) !important;background-image:none !important}

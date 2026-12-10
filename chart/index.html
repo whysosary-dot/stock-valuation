@@ -11,6 +11,7 @@ body{padding:12px 14px 40px}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .top h1{font-size:16px;font-weight:800;margin:0}
 .top .meta{font-size:12px;color:var(--text-dim)}
+@media(max-width:900px){.top{gap:4px 10px;margin-bottom:8px}.top h1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .meta{order:3;flex-basis:100%;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .ibtn{padding:5px 10px}}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
 .tab{border:1px solid var(--border-strong);background:var(--panel);color:var(--text);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer}
 .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
