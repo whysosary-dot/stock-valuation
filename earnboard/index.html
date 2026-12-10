@@ -26,7 +26,13 @@
   .tw{overflow-x:auto;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
   table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
   th,td{padding:8px 10px;text-align:right;white-space:nowrap}
-  th{position:sticky;top:0;background:var(--panel-2);color:var(--dim);font-weight:700;font-size:12px;cursor:pointer;user-select:none;border-bottom:1px solid var(--border)}
+  /* 표 머리글 고정: 표 영역만 세로로 스크롤 */
+  html,body{height:100%}
+  .wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-bottom:10px}
+  .wrap>*{flex:none}
+  #lt{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:640px){ .wrap{height:auto;display:block;padding-bottom:40px} #lt{max-height:calc(100dvh - 12px)} }
+  th{z-index:3;position:sticky;top:0;background:var(--panel-2);color:var(--dim);font-weight:700;font-size:12px;cursor:pointer;user-select:none;border-bottom:1px solid var(--border)}
   th.l,td.l{text-align:left} th.on{color:var(--accent)}
   tr.r td{border-top:1px solid var(--border)}
   tr.r.haswhy td{padding-bottom:3px}
