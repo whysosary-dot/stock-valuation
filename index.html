@@ -1487,6 +1487,10 @@ select.sector-filter,.sector-filter-btn{border-radius:12px !important;border-col
   border-bottom-color:transparent;
 }
 .page-tabs.collapsed{padding:8px 14px 4px}
+.mkt-sub{display:flex;gap:2px;margin-left:8px;padding:3px;border:1px solid var(--border);border-radius:999px;background:var(--panel);flex-shrink:0}
+.mkt-sub[hidden]{display:none}
+.mkt-sub button{border:none;background:none;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:var(--text-dim);padding:5px 12px;border-radius:999px}
+.mkt-sub button.active{background:var(--accent-soft);color:var(--accent)}
 .page-tabs.collapsed .page-tab-btn.active{opacity:1;font-size:13px}
 .tabs-collapse-btn{border:1px solid var(--border);border-radius:999px;background:var(--panel);padding:7px 12px;font-weight:600}
 .gh-commit-btn{
@@ -1571,6 +1575,7 @@ td input, td textarea{border-radius:8px}
   <button class="page-tab-btn" data-page="sheet">📁 Folder</button>
   <button class="page-tab-btn" data-page="schedule">🗓 Schedule</button>
   <button class="page-tab-btn" data-page="diary">📔 Diary</button>
+  <div id="mkt-sub" class="mkt-sub" hidden><button data-mkt="kr">🇰🇷 한국</button><button data-mkt="us">🇺🇸 미국</button></div>
   <div class="tabs-spacer"></div>
   <button id="gh-settings-btn" class="gh-settings-btn" title="GitHub 토큰 설정">⚙️</button>
   <button id="gh-commit-btn" class="gh-commit-btn" title="밸류에이션 + 다이어리 GitHub에 커밋">☁️ 커밋 &amp; 푸시</button>
@@ -1640,25 +1645,19 @@ td input, td textarea{border-radius:8px}
 </div><!-- /page-dart -->
 
 <div id="page-market" class="page">
-  <div class="diary-topbar" style="padding:6px 12px">
-    <div class="diary-tabs">
-      <button class="dtab active" data-mkt="kr">🇰🇷 한국</button>
-      <button class="dtab" data-mkt="us">🇺🇸 미국</button>
-    </div>
-  </div>
-  <iframe id="krmarket-frame" data-src="./view/index.html?src=kr" style="width:100%;height:calc(100vh - 92px);border:none;display:block;" loading="lazy" title="KR Market Briefing"></iframe>
-  <iframe id="usmarket-frame" data-src="./view/index.html?src=us" style="width:100%;height:calc(100vh - 92px);border:none;display:none;" loading="lazy" title="US Market Briefing"></iframe>
+  <iframe id="krmarket-frame" data-src="./view/index.html?src=kr" style="width:100%;height:calc(100vh - 56px);border:none;display:block;" loading="lazy" title="KR Market Briefing"></iframe>
+  <iframe id="usmarket-frame" data-src="./view/index.html?src=us" style="width:100%;height:calc(100vh - 56px);border:none;display:none;" loading="lazy" title="US Market Briefing"></iframe>
 </div><!-- /page-market -->
 <script>
 // Market 탭 하위(한국/미국) 전환 — iframe 은 처음 볼 때만 로드
 (function () {
   const KEY = 'sv_market_sub';
   function show(m, save) {
-    document.querySelectorAll('#page-market .dtab').forEach(b => b.classList.toggle('active', b.dataset.mkt === m));
+    document.querySelectorAll('#mkt-sub button').forEach(b => b.classList.toggle('active', b.dataset.mkt === m));
     ['kr', 'us'].forEach(k => { const f = document.getElementById(k + 'market-frame'); f.style.display = k === m ? 'block' : 'none'; if (k === m && !f.getAttribute('src')) f.src = f.dataset.src + '&v=' + Math.floor(Date.now() / 600000); });
     if (save) { try { localStorage.setItem(KEY, m); } catch (_) {} }
   }
-  document.querySelectorAll('#page-market .dtab').forEach(b => b.addEventListener('click', () => show(b.dataset.mkt, true)));
+  document.querySelectorAll('#mkt-sub button').forEach(b => b.addEventListener('click', () => show(b.dataset.mkt, true)));
   window.svMarketShow = () => show((localStorage.getItem(KEY) || 'kr'), false);
 })();
 </script>
@@ -3124,6 +3123,7 @@ function activatePage(page, opts = {}) {
   try { const _f = document.getElementById(page + '-frame'); if (_f && typeof svSkinWatch === 'function') svSkinWatch(_f); } catch (_) {}
   try { markTabVisited(page); } catch (e) { console.warn('[tab] markTabVisited 실패:', e); }
   if (page === 'diary' && typeof renderAllDiaryFeeds === 'function') renderAllDiaryFeeds();
+  try { document.getElementById('mkt-sub').hidden = page !== 'market'; } catch (_) {}
   if (page === 'market' && typeof svMarketShow === 'function') svMarketShow();
   const src = IFRAME_TAB_SRC[page];
   if (src) {

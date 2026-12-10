@@ -9,10 +9,10 @@
   html,body{height:100%;margin:0;overflow:hidden}
   body{zoom:1 !important}  /* 뷰어 자체는 배율 1 — 안쪽 문서가 자기 배율을 가짐 */
   body{display:flex;flex-direction:column}
-  .bar{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px 10px;background:var(--bg)}
+  .bar{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px;background:var(--bg)}
   .bar h1{font-size:16px;font-weight:800;margin:0;letter-spacing:-.01em}
   .bar .sub{font-size:12px;color:var(--text-dim);font-weight:500}
-  .nav{display:flex;align-items:center;gap:6px;flex-basis:100%}
+  .nav{display:flex;align-items:center;gap:6px;flex:1;min-width:0;margin-left:8px}
   .nav button,.nav select{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text)}
   .nav button{cursor:pointer;padding:6px 9px}
   .nav button:disabled{opacity:.35;cursor:default}
@@ -23,7 +23,7 @@
   iframe{flex:1;width:100%;border:none;display:block;background:var(--bg);min-height:0;opacity:0;transition:opacity .15s}
   iframe.ready{opacity:1}
   .msg{padding:30px;color:var(--text-dim);text-align:center}
-  @media (max-width:640px){ .bar{padding:10px 10px 8px} .nav select{max-width:170px} }
+  @media (max-width:640px){ .bar{padding:6px 10px} .bar .sub{display:none} .nav{flex-basis:100%;margin-left:0} .nav select{max-width:170px} }
 </style>
 </head>
 <body>
