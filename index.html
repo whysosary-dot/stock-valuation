@@ -1579,7 +1579,7 @@ td input, td textarea{border-radius:8px}
 body{background:var(--bg);font-variant-numeric:tabular-nums}
 /* ── 상단 내비: 네이비 한 줄, 가로 스크롤 ── */
 .page-tabs,.page-tabs.collapsed{
-  position:relative;background:#17604a;border-bottom:none;
+  position:relative;background:#0b4a38;border-bottom:none;
   padding:0 0 0 6px;gap:0;flex-wrap:nowrap;align-items:stretch;
   overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   padding-top:env(safe-area-inset-top);
@@ -1599,18 +1599,39 @@ body{background:var(--bg);font-variant-numeric:tabular-nums}
 .page-tabs .tabs-spacer{flex:1;min-width:10px}
 .gh-settings-btn,.gh-commit-btn,.page-tabs.collapsed .gh-settings-btn,.page-tabs.collapsed .gh-commit-btn{
   position:sticky;z-index:2;flex:none;align-self:center;display:inline-flex;border-radius:4px;box-shadow:none;white-space:nowrap}
-.gh-commit-btn,.page-tabs.collapsed .gh-commit-btn{right:8px;margin:0 8px 0 0;padding:7px 12px;font-size:13px;font-weight:700;background:#fff;color:#17604a;border:none;box-shadow:-14px 0 10px 2px #17604a}
+.gh-commit-btn,.page-tabs.collapsed .gh-commit-btn{right:8px;margin:0 8px 0 0;padding:7px 12px;font-size:13px;font-weight:700;background:#fff;color:#0b4a38;border:none;box-shadow:-14px 0 10px 2px #0b4a38}
 .gh-commit-btn:hover{background:#e7f3ee}
 .gh-settings-btn,.page-tabs.collapsed .gh-settings-btn{right:auto;position:static;background:none;border:none;filter:grayscale(1) brightness(2.4);padding:6px 8px;margin:0}
 .mkt-sub{align-self:center;border-radius:4px;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.16);padding:2px;margin:0 6px 0 2px}
 .mkt-sub button{border-radius:3px;color:#fff;padding:4px 10px;font-size:13.5px}
-.mkt-sub button.active{background:#fff;color:#17604a}
+.mkt-sub button.active{background:#fff;color:#0b4a38}
 @media (max-width:700px){
   .page-tabs,.page-tabs.collapsed{padding-left:2px}
   .page-tab-btn,.page-tabs.collapsed .page-tab-btn:not(.active),.page-tabs.collapsed .page-tab-btn.active{padding:12px 10px 10px;font-size:14.5px}
   .gh-settings-btn,.page-tabs.collapsed .gh-settings-btn{display:none}
   .gh-commit-btn,.page-tabs.collapsed .gh-commit-btn{right:6px;margin-right:6px;padding:7px 9px;font-size:12px}
 }
+/* ── 브랜드 머리줄 (로고 + 지수) — 아래로 스크롤하면 접히고 탭 줄만 남음 ── */
+#lsb-top{flex:none;background:#fff;display:flex;align-items:center;gap:12px;padding:9px 16px;padding-top:calc(9px + env(safe-area-inset-top));overflow:hidden;max-height:90px;transition:max-height .22s ease,padding .22s ease,opacity .18s}
+#lsb-top img{height:36px;width:36px;display:block;flex:none}
+#lsb-top .brand b{display:block;font-size:15px;font-weight:800;letter-spacing:.05em;color:#10151f;line-height:1.2}
+#lsb-top .brand span{font-size:11px;color:#667085;letter-spacing:.09em;text-transform:uppercase}
+#lsb-top .quotes{margin-left:auto;display:flex;align-items:baseline;gap:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#lsb-top .q small{font-size:11px;font-weight:700;color:#667085;letter-spacing:.03em;margin-right:6px}
+#lsb-top .q b{font-size:15px;font-weight:800;color:#10151f}
+#lsb-top .q i{font-style:normal;font-size:13px;font-weight:600;margin-left:6px}
+#lsb-top .q i.u{color:#cf1f2e}#lsb-top .q i.d{color:#1543c7}
+#lsb-top .qd{font-size:11.5px;color:#98a2b3}
+#lsb-top .gh-settings-btn{position:static;display:inline-flex;filter:none;font-size:16px;padding:6px 6px;margin:0 0 0 4px;background:none;border:none}
+#lsb-top .gh-commit-btn{position:static;display:inline-flex;margin:0;padding:8px 14px;font-size:13px;font-weight:700;border-radius:4px;background:#0b4a38;color:#fff;box-shadow:none;white-space:nowrap}
+#lsb-top .gh-commit-btn:hover{background:#0f5f49}
+#lsb-rule{flex:none;height:3px;background:linear-gradient(90deg,#0b4a38 0 38%,#4fb891 38% 66%,#dcebe5 66% 100%);transition:height .22s}
+body.lsb-hide #lsb-top{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
+body.lsb-hide #lsb-rule{height:0}
+body.lsb-on .page-tabs,body.lsb-on .page-tabs.collapsed{padding-top:0}
+@media (max-width:1100px){ #lsb-top .qd{display:none} }
+@media (max-width:860px){ #lsb-top .q.fx{display:none} }
+@media (max-width:640px){ #lsb-top{padding:7px 12px;padding-top:calc(7px + env(safe-area-inset-top));gap:9px} #lsb-top img{height:28px;width:28px} #lsb-top .brand b{font-size:13.5px} #lsb-top .brand span{display:none} #lsb-top .quotes{display:none} #lsb-top .gh-commit-btn{margin-left:auto;padding:7px 11px;font-size:12.5px} #lsb-top .gh-settings-btn{display:none} }
 /* 본문 iframe 은 남은 높이를 정확히 채움 */
 .page > iframe{flex:1 1 auto;height:auto !important;min-height:0}
 /* ── Stock 탭 ── */
@@ -1664,6 +1685,37 @@ td input,td textarea{border-radius:3px}
 .diary-fmt-btn{border-color:var(--border-strong) !important}
 </style>
 <script id="desk-skin-js">
+/* 브랜드 머리줄 만들기 + 스크롤하면 접기 (이 블록을 지우면 버튼은 원래 탭 줄에 그대로 남음) */
+(function(){ try{
+  const nav=document.getElementById('page-tabs-nav'); if(!nav) return;
+  const top=document.createElement('div'); top.id='lsb-top';
+  top.innerHTML='<img src="logo-leesongberg.png?v=1" alt="Leesongberg"><div class="brand"><b>LEESONGBERG</b><span>Invest Desk</span></div><div class="quotes" id="lsb-quotes"></div>';
+  const rule=document.createElement('div'); rule.id='lsb-rule';
+  nav.parentNode.insertBefore(top,nav); nav.parentNode.insertBefore(rule,nav);
+  const g=document.getElementById('gh-settings-btn'), c=document.getElementById('gh-commit-btn'); if(g) top.appendChild(g); if(c) top.appendChild(c);
+  document.body.classList.add('lsb-on');
+  // 지수(종가): Chart 탭 데이터에서 — 좁은 화면(폰)에서는 표시하지 않으므로 받지 않음
+  if(innerWidth>640) setTimeout(async()=>{ try{
+    const B='https://raw.githubusercontent.com/whysosary-dot/stock-valuation/data/', t='?t='+Math.floor(Date.now()/600000);
+    const [kr,mc]=await Promise.all([fetch(B+'groups_kr.json'+t).then(r=>r.json()), fetch(B+'groups_macro.json'+t).then(r=>r.json()).catch(()=>null)]);
+    const f=(n,d)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+    const q=(lab,c,cls)=>c&&c.last!=null?`<span class="q ${cls||''}"><small>${lab}</small><b>${f(c.last,2)}</b><i class="${c.chg>0?'u':c.chg<0?'d':''}">${c.chg>0?'+':''}${f(c.chg,1)}%</i></span>`:'';
+    const by=(d,n)=>d&&(d.cards||[]).find(x=>x.name===n);
+    document.getElementById('lsb-quotes').innerHTML=q('KOSPI',by(kr,'코스피'))+q('KOSDAQ',by(kr,'코스닥'))+q('USD/KRW',by(mc,'원/달러'),'fx')+`<span class="qd">${kr.date||''} 종가 기준</span>`;
+  }catch(_){} },800);
+  // 아래로 스크롤하면 머리줄을 접고, 맨 위로 오면 다시 편다. 탭 안쪽(iframe 포함) 스크롤을 모두 듣는다.
+  const seen=new WeakSet(); let lock=0;
+  const set=h=>{ if(Date.now()<lock) return; if(document.body.classList.contains('lsb-hide')!==h){ document.body.classList.toggle('lsb-hide',h); lock=Date.now()+350; } };
+  const onScroll=e=>{ try{ const t=e.target, y=(t&&t.nodeType===9)?(t.defaultView.scrollY||t.documentElement.scrollTop||0):(t&&t.scrollTop||0);
+    if(t&&t.nodeType!==9&&t.scrollHeight-t.clientHeight<160) return;   // 짧은 안쪽 상자는 무시
+    if(y>70) set(true); else if(y<=2) set(false); }catch(_){} };
+  const hook=w=>{ try{ const d=w.document; if(!d||seen.has(d)) return; seen.add(d); d.addEventListener('scroll',onScroll,{capture:true,passive:true});
+      d.querySelectorAll('iframe').forEach(f=>{ f.addEventListener('load',()=>{ try{hook(f.contentWindow)}catch(_){} }); try{ if(f.contentWindow) hook(f.contentWindow) }catch(_){} }); }catch(_){} };
+  const scan=w=>{ try{ hook(w); w.document.querySelectorAll('iframe').forEach(f=>{ try{ if(f.contentWindow&&f.contentDocument) scan(f.contentWindow) }catch(_){} }); }catch(_){} };
+  scan(window); setInterval(()=>scan(window),2500);
+  window.addEventListener('load',()=>{ try{ const o=window.activatePage; if(typeof o==='function'&&!o._lsb){ const fn=function(){ lock=0; set(false); return o.apply(this,arguments); }; fn._lsb=1; fn._desk=o._desk; window.activatePage=fn; } }catch(_){} });
+}catch(e){ console.warn('lsb-top',e); } })();
+
 /* 선택한 탭이 가로 스크롤 내비 안에서 보이도록 */
 (function(){ function vis(){ try{ const b=document.querySelector('.page-tab-btn.active'), n=document.getElementById('page-tabs-nav'); if(!b||!n) return;
   const l=b.offsetLeft, r=l+b.offsetWidth; if(l < n.scrollLeft+8) n.scrollLeft=Math.max(0,l-40); else if(r > n.scrollLeft+n.clientWidth-130) n.scrollLeft=r-n.clientWidth+150; }catch(_){} }
