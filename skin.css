@@ -225,12 +225,24 @@ html[data-skin="screener"][data-skin] .highlights h2{font-size:15px !important}
 html[data-skin="screener"][data-skin] #gh-settings-btn{display:none !important}
 html[data-skin="screener"][data-skin] .topbar{position:static !important}
 @media (min-width:641px){
-  html[data-skin="screener"][data-skin] .topbar{padding-left:330px !important}
+  html[data-skin="screener"][data-skin] .topbar{padding-left:126px !important}
   html[data-skin="screener"][data-skin] .header{position:static !important}
-  html[data-skin="screener"][data-skin] .header h1{position:absolute !important;top:14px;left:16px;margin:0 !important;white-space:nowrap}
+  html[data-skin="screener"][data-skin] .header h1{position:absolute !important;top:17px;left:16px;margin:0 !important;white-space:nowrap}
+  html[data-skin="screener"][data-skin] .header h1 span{display:none !important}
+  html[data-skin="screener"][data-skin] .date-nav::after{content:"KOSPI·KOSDAQ 전 종목 일별 스크리닝";font-size:12px;color:var(--text-dim);font-weight:500;align-self:center;margin-left:6px;white-space:nowrap}
   html[data-skin="screener"][data-skin] .header h1 span{font-size:12px !important}
 }
-@media (max-width:640px){ html[data-skin="screener"][data-skin] .header h1{display:none !important} }
+@media (max-width:640px){ html[data-skin="screener"][data-skin] .header h1{display:none !important} html[data-skin="screener"][data-skin] .topbar{padding-left:10px !important;padding-right:10px !important} }
+@media (max-width:900px){ html[data-skin="screener"][data-skin] .date-nav::after{display:none} }
+html[data-skin="screener"][data-skin] .topbar{padding-top:10px !important}
+html[data-skin="screener"][data-skin] .date-nav{gap:6px !important;flex-wrap:nowrap !important}
+/* Calendar 머리줄 좌표도 같은 자리·크기 */
+html[data-skin="calendar"][data-skin] .header{gap:6px !important;padding:10px 16px !important;align-items:center !important}
+html[data-skin="calendar"][data-skin] .header::before{min-width:96px;margin-right:4px !important;display:inline-block}
+html[data-skin="calendar"][data-skin] .cal-nav{margin:0 !important;padding:0 !important}
+html[data-skin="calendar"][data-skin] .cal-nav .ml{width:163px !important;min-width:0 !important;padding:0 !important;box-sizing:border-box}
+html[data-skin="calendar"][data-skin] .vtabs{margin-left:auto !important}
+@media (max-width:640px){ html[data-skin="calendar"][data-skin] .header{padding:10px 10px !important} }
 /* 본문은 가운데가 아니라 왼쪽 정렬 (모든 탭 공통) */
 html[data-skin="kr"][data-skin] .page,html[data-skin="us"][data-skin] .page,html[data-skin="awake"][data-skin] .page{margin-left:0 !important;margin-right:0 !important}
 html[data-skin="interest"][data-skin] .wrap{max-width:1180px !important;margin-left:0 !important;margin-right:0 !important}

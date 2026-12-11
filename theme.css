@@ -132,7 +132,13 @@ body{font-variant-numeric:tabular-nums}
 .sv-head .sub,.sv-head .s,.bar .sub,.top .meta{font-size:12px !important;color:var(--text-dim) !important;font-weight:500 !important}
 /* 2-1) 모든 탭 같은 왼쪽 정렬(화면 왼쪽 16px에서 시작) · 머리줄 순서 = 제목 → 설명 → 날짜 */
 .wrap,.sv-wrap{max-width:none !important;margin-left:0 !important;margin-right:0 !important}
-.sv-head .dates,.sv-head .sv-dates{order:3}
+/* 2-3) 머리줄 좌표 통일: [제목 고정폭] [◀ 날짜 ▶] [설명] … — 날짜칸이 모든 탭에서 같은 자리·같은 크기 */
+.sv-head{gap:6px !important;align-items:center !important}
+.sv-head h1{min-width:96px;margin-right:4px !important}
+.sv-head .sub,.sv-head .s{margin-left:6px}
+.dates>select,.sv-dates select,select.date-nav-btn{width:163px !important;min-width:0 !important;max-width:none !important}
+.wrap,.sv-wrap{padding-top:10px !important}
+@media (max-width:640px){ .wrap,.sv-wrap{padding-left:10px !important;padding-right:10px !important} }
 /* 2-2) 날짜 이동 = [◀][날짜 ▾][▶] 한 가지 모양 */
 .dates,.sv-dates,.nav,.date-nav{gap:6px !important}
 .dates>button,.sv-dates button,button.date-nav-btn{width:36px !important;min-width:36px !important;padding:0 !important}

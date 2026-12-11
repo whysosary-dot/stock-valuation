@@ -23,8 +23,15 @@
   iframe{flex:1;width:100%;border:none;display:block;background:var(--bg);min-height:0;opacity:0;transition:opacity .15s}
   iframe.ready{opacity:1}
   .msg{padding:30px;color:var(--text-dim);text-align:center}
+  /* 머리줄 좌표 통일 (다른 탭과 같은 자리·크기) */
+  .bar{padding:11px 17px 8px;gap:6px}
+  .bar h1{min-width:104px;margin-right:4px}
+  .nav{display:contents}
+  .bar .sub{order:2;margin-left:6px}
+  .nav .right{order:3;margin-left:auto}
+  .nav>select{width:176px !important;max-width:none !important;min-width:0 !important}
   @media (max-width:900px){ .bar .sub{display:none} }
-  @media (max-width:640px){ .bar{padding:6px 10px} .bar h1{display:none} .nav{margin-left:0} .nav select{max-width:170px} }
+  @media (max-width:640px){ .bar{padding:11px 11px 6px} .bar h1{display:none} }
 </style>
 </head>
 <body>

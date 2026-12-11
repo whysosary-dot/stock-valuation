@@ -33,11 +33,14 @@ h2{font-size:15px;font-weight:800}
 button.t.dn{width:36px;min-width:36px;height:36px;padding:0;font-size:11px;color:var(--ink)}button.t.dn:disabled{color:#c9d0db}
 select#d{height:36px;min-width:150px;font-weight:500;-webkit-appearance:none;appearance:none;padding:0 38px 0 14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a8f98' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px}
 button.t:not(.dn){height:36px;margin-left:4px}
-@media (max-width:640px){body{padding:8px 10px 40px}h1 small{display:none}}
+.top h1{min-width:96px;margin-right:4px}.hsub{font-size:12px;color:var(--mut);font-weight:500;margin:0 6px}
+select#d{width:163px;min-width:0}
+@media (max-width:900px){.hsub{display:none}}
+@media (max-width:640px){body{padding:10px 10px 40px}.top h1{display:none}}
 </style>
 <!-- ═══ DESK-SKIN END ═══ -->
 </head><body><div class="wrap">
-<div class="top"><h1>X<small>팔로우 계정 데일리</small></h1><button class="t dn" id="dp" title="이전 날">◀</button><select id="d"></select><button class="t dn" id="dn" title="다음 날">▶</button><button class="t on" id="b1">오늘의 글</button><button class="t" id="b2">팔로우 분류</button><span class="meta" id="m"></span></div>
+<div class="top"><h1>X</h1><button class="t dn" id="dp" title="이전 날">◀</button><select id="d"></select><button class="t dn" id="dn" title="다음 날">▶</button><span class="hsub">팔로우 계정 데일리</span><button class="t on" id="b1">오늘의 글</button><button class="t" id="b2">팔로우 분류</button><span class="meta" id="m"></span></div>
 <div id="v"></div></div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

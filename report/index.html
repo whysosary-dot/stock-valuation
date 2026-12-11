@@ -137,7 +137,7 @@ function renderDates() {
   const ds = (INDEX.dates || []);
   const sel = $('#dsel');
   const cur = CUR ? CUR.date : '';
-  sel.innerHTML = ds.map(e => `<option value="${e.date}">${e.date} (리포트 ${e.company || 0}건)</option>`).join('');
+  sel.innerHTML = ds.map(e => `<option value="${e.date}">${e.date}</option>`).join('');
   sel.value = cur;
   sel.onchange = () => loadDate(sel.value);
   const k = ds.findIndex(e => e.date === cur);
