@@ -1579,7 +1579,7 @@ td input, td textarea{border-radius:8px}
 body{background:var(--bg);font-variant-numeric:tabular-nums}
 /* ── 상단 내비: 네이비 한 줄, 가로 스크롤 ── */
 .page-tabs,.page-tabs.collapsed{
-  position:relative;background:#1d2129;border-bottom:none;
+  position:relative;background:#d5dbe6;border-bottom:1px solid #bcc5d3;
   padding:0 0 0 6px;gap:0;flex-wrap:nowrap;align-items:stretch;
   overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   padding-top:env(safe-area-inset-top);
@@ -1589,22 +1589,22 @@ body{background:var(--bg);font-variant-numeric:tabular-nums}
 .page-tab-btn,.page-tabs.collapsed .page-tab-btn:not(.active),.page-tabs.collapsed .page-tab-btn.active{
   display:inline-flex;align-items:center;gap:5px;flex:none;white-space:nowrap;pointer-events:auto;opacity:1;
   border:none;border-radius:0;background:none;box-shadow:none;margin:0;
-  padding:13px 10px 11px;font-size:14.5px;font-weight:600;color:#d5dae3;letter-spacing:0;
+  padding:13px 10px 11px;font-size:14.5px;font-weight:600;color:#10151f;letter-spacing:0;
   border-bottom:2px solid transparent;transition:color .12s;
 }
-.page-tab-btn:hover:not(.active){background:rgba(255,255,255,.08);color:#fff;border-color:transparent}
-.page-tab-btn.active,.page-tabs.collapsed .page-tab-btn.active{background:none;color:#fff;font-weight:800;border-bottom:3px solid #6d9bff;box-shadow:none}
+.page-tab-btn:hover:not(.active){background:rgba(255,255,255,.55);color:#000;border-color:transparent}
+.page-tab-btn.active,.page-tabs.collapsed .page-tab-btn.active{background:#fff;color:#000;font-weight:800;border-bottom:3px solid #1543c7;box-shadow:none}
 .page-tab-btn .ic,.gh-commit-btn .ic,.btn .ic{display:none}
-.page-tab-btn .update-dot{margin-right:0;width:6px;height:6px;background:#34d399;box-shadow:none}
+.page-tab-btn .update-dot{margin-right:0;width:6px;height:6px;background:#059669;box-shadow:none}
 .page-tabs .tabs-spacer{flex:1;min-width:10px}
 .gh-settings-btn,.gh-commit-btn,.page-tabs.collapsed .gh-settings-btn,.page-tabs.collapsed .gh-commit-btn{
   position:sticky;z-index:2;flex:none;align-self:center;display:inline-flex;border-radius:4px;box-shadow:none;white-space:nowrap}
-.gh-commit-btn,.page-tabs.collapsed .gh-commit-btn{right:8px;margin:0 8px 0 0;padding:7px 12px;font-size:13px;font-weight:700;background:#fff;color:#1d2129;border:none;box-shadow:-14px 0 10px 2px #1d2129}
-.gh-commit-btn:hover{background:#e8edfb}
-.gh-settings-btn,.page-tabs.collapsed .gh-settings-btn{right:auto;position:static;background:none;border:none;filter:grayscale(1) brightness(2.2);padding:6px 8px;margin:0}
-.mkt-sub{align-self:center;border-radius:4px;border-color:#59606e;background:#3a404c;padding:2px;margin:0 6px 0 2px}
-.mkt-sub button{border-radius:3px;color:#e3e7ee;padding:4px 10px;font-size:13.5px}
-.mkt-sub button.active{background:#fff;color:#1d2129}
+.gh-commit-btn,.page-tabs.collapsed .gh-commit-btn{right:8px;margin:0 8px 0 0;padding:7px 12px;font-size:13px;font-weight:700;background:#10151f;color:#fff;border:none;box-shadow:-14px 0 10px 2px #d5dbe6}
+.gh-commit-btn:hover{background:#2b3340}
+.gh-settings-btn,.page-tabs.collapsed .gh-settings-btn{right:auto;position:static;background:none;border:none;padding:6px 8px;margin:0}
+.mkt-sub{align-self:center;border-radius:4px;border-color:#aab4c4;background:#eef0f4;padding:2px;margin:0 6px 0 2px}
+.mkt-sub button{border-radius:3px;color:#10151f;padding:4px 10px;font-size:13.5px}
+.mkt-sub button.active{background:#10151f;color:#fff}
 @media (max-width:700px){
   .page-tabs,.page-tabs.collapsed{padding-left:2px}
   .page-tab-btn,.page-tabs.collapsed .page-tab-btn:not(.active),.page-tabs.collapsed .page-tab-btn.active{padding:12px 10px 10px;font-size:14.5px}
