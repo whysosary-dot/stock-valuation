@@ -1594,7 +1594,7 @@ body{background:var(--bg);font-variant-numeric:tabular-nums}
 }
 .page-tab-btn:hover:not(.active){background:rgba(255,255,255,.06);color:#fff;border-color:transparent}
 .page-tab-btn.active,.page-tabs.collapsed .page-tab-btn.active{background:none;color:#fff;font-weight:700;border-bottom-color:#7aa2ff;box-shadow:none}
-.page-tab-btn .ic{display:none}
+.page-tab-btn .ic,.gh-commit-btn .ic,.btn .ic,.dtab .ic{display:none}
 .page-tab-btn .update-dot{margin-right:0;width:5px;height:5px;background:#34d399;box-shadow:none}
 .page-tabs .tabs-spacer{flex:1;min-width:10px}
 .gh-settings-btn,.gh-commit-btn,.page-tabs.collapsed .gh-settings-btn,.page-tabs.collapsed .gh-commit-btn{
@@ -1693,7 +1693,7 @@ td input,td textarea{border-radius:3px}
   <button class="page-tab-btn" data-page="diary"><span class="ic">📔</span> Diary</button>
   <div class="tabs-spacer"></div>
   <button id="gh-settings-btn" class="gh-settings-btn" title="GitHub 토큰 설정">⚙️</button>
-  <button id="gh-commit-btn" class="gh-commit-btn" title="밸류에이션 + 다이어리 GitHub에 커밋">☁️ 커밋 &amp; 푸시</button>
+  <button id="gh-commit-btn" class="gh-commit-btn" title="밸류에이션 + 다이어리 GitHub에 커밋"><span class="ic">☁️ </span>커밋 &amp; 푸시</button>
 </nav>
 
 <div id="page-valuation" class="page active">
@@ -1713,8 +1713,8 @@ td input,td textarea{border-radius:3px}
   </div>
   <button id="group-toggle" class="btn" type="button" title="섹터별로 묶어서 보기">섹터별 그룹</button>
   <button id="collapse-all-btn" class="btn" type="button" style="display:none">접기</button>
-  <button id="fav-filter-btn" class="btn" type="button" title="매수 리스트 종목만 보기">📋 매수 리스트</button>
-  <button id="insight-btn" class="btn" type="button" title="오늘의 인사이트">💡 인사이트</button>
+  <button id="fav-filter-btn" class="btn" type="button" title="매수 리스트 종목만 보기"><span class="ic">📋 </span>매수 리스트</button>
+  <button id="insight-btn" class="btn" type="button" title="오늘의 인사이트"><span class="ic">💡 </span>인사이트</button>
   <span class="spacer"></span>
   <span class="status-pill" id="save-status" title="입력 값은 이 브라우저에만 저장됩니다">로컬 저장</span>
   <span class="meta" id="meta"></span>
@@ -1862,10 +1862,10 @@ td input,td textarea{border-radius:3px}
 <div id="page-diary" class="page">
   <div class="diary-topbar">
     <div class="diary-tabs">
-      <button class="dtab active" data-tab="daily">📔 일기<span class="dtab-cnt" id="cnt-daily">0</span></button>
-      <button class="dtab" data-tab="scenario">💼 포트폴리오<span class="dtab-cnt" id="cnt-scenario">0</span></button>
-      <button class="dtab" data-tab="highlights">🔴 강조<span class="dtab-cnt" id="cnt-highlights">0</span></button>
-      <button class="dtab" data-tab="advice">🧭 조언</button>
+      <button class="dtab active" data-tab="daily"><span class="ic">📔 </span>일기<span class="dtab-cnt" id="cnt-daily">0</span></button>
+      <button class="dtab" data-tab="scenario"><span class="ic">💼 </span>포트폴리오<span class="dtab-cnt" id="cnt-scenario">0</span></button>
+      <button class="dtab" data-tab="highlights"><span class="ic">🔴 </span>강조<span class="dtab-cnt" id="cnt-highlights">0</span></button>
+      <button class="dtab" data-tab="advice"><span class="ic">🧭 </span>조언</button>
     </div>
     <span class="spacer"></span>
     <button id="scn-ui-btn" class="diary-fmt-btn" type="button" title="시나리오 UI 전환 (새 UI ↔ 예전 UI)" style="display:none;font-size:12px;font-weight:600">UI</button>
@@ -7465,7 +7465,7 @@ async function ghCommitAllRun(pat) {
     }
   } finally {
     btn.disabled = false;
-    btn.textContent = '☁️ 커밋 & 푸시';
+    btn.innerHTML = '<span class="ic">☁️ </span>커밋 &amp; 푸시';
   }
 }
 

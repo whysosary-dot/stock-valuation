@@ -170,6 +170,18 @@ html[data-skin="calendar"][data-skin] .global-upd{position:static !important;ord
 html[data-skin="calendar"][data-skin] .header{padding-top:10px !important}
 html[data-skin="calendar"][data-skin] .search:focus,html[data-skin="calendar"][data-skin] .fr input:focus,html[data-skin="calendar"][data-skin] .fr select:focus,html[data-skin="calendar"][data-skin] .fr textarea:focus{border-color:var(--accent) !important;box-shadow:0 0 0 3px var(--focus) !important}
 html[data-skin="calendar"][data-skin] .cal-title,html[data-skin="calendar"][data-skin] .month-title,html[data-skin="calendar"][data-skin] .header h2{font-size:18px !important;font-weight:800 !important}
+/* 버튼 글자 앞 이모지 제거 (다른 탭과 같은 글자만 있는 버튼) */
+html[data-skin="calendar"][data-skin] .vtab{font-size:0 !important}
+html[data-skin="calendar"][data-skin] .vtab::after{font-size:13px;font-weight:600}
+html[data-skin="calendar"][data-skin] .vtab:nth-child(1)::after{content:"달력"}html[data-skin="calendar"][data-skin] .vtab:nth-child(2)::after{content:"타임라인"}html[data-skin="calendar"][data-skin] .vtab:nth-child(3)::after{content:"다가오는"}
+html[data-skin="calendar"][data-skin] .app .sidebar.collapsed .collapse-tab{font-size:0 !important}
+html[data-skin="calendar"][data-skin] .app .sidebar.collapsed .collapse-tab *{display:none !important}
+html[data-skin="calendar"][data-skin] .app .sidebar.collapsed .collapse-tab::after{content:"필터";font-size:13px;font-weight:600}
+html[data-skin="screener"][data-skin] .tab-btn.tab-earn,html[data-skin="screener"][data-skin] .tab-btn.tab-value{font-size:0 !important}
+html[data-skin="screener"][data-skin] .tab-btn.tab-earn::before{content:"실적";font-size:13px;display:inline !important}
+html[data-skin="screener"][data-skin] .tab-btn.tab-value::before{content:"저PBR 실적주";font-size:13px;display:inline !important}
+html[data-skin="screener"][data-skin] .back-link{font-size:0 !important}
+html[data-skin="screener"][data-skin] .back-link::after{content:"즐겨찾기 전체";font-size:13px;font-weight:600}
 /* 월 이동 화살표도 다른 탭의 날짜 이동과 같은 모양 */
 html[data-skin="calendar"][data-skin] .cal-nav{gap:6px !important;display:flex;align-items:center}
 html[data-skin="calendar"][data-skin] .cal-nav button:not(.btn-today){font-size:0 !important;width:36px !important;height:36px !important;padding:0 !important;border:1px solid var(--border-strong) !important;background:var(--panel) !important;color:var(--text) !important}
