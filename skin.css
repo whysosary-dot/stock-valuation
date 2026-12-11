@@ -225,7 +225,7 @@ html[data-skin="screener"][data-skin] .highlights h2{font-size:15px !important}
 html[data-skin="screener"][data-skin] #gh-settings-btn{display:none !important}
 html[data-skin="screener"][data-skin] .topbar{position:static !important}
 @media (min-width:641px){
-  html[data-skin="screener"][data-skin] .topbar{padding-left:126px !important}
+  html[data-skin="screener"][data-skin] .topbar{padding-left:122.2px !important}
   html[data-skin="screener"][data-skin] .header{position:static !important}
   html[data-skin="screener"][data-skin] .header h1{position:absolute !important;top:17px;left:16px;margin:0 !important;white-space:nowrap}
   html[data-skin="screener"][data-skin] .header h1 span{display:none !important}
@@ -242,7 +242,7 @@ html[data-skin="calendar"][data-skin] .header::before{min-width:96px;margin-righ
 html[data-skin="calendar"][data-skin] .cal-nav{margin:0 !important;padding:0 !important}
 html[data-skin="calendar"][data-skin] .cal-nav .ml{width:163px !important;min-width:0 !important;padding:0 !important;box-sizing:border-box}
 html[data-skin="calendar"][data-skin] .vtabs{margin-left:auto !important}
-@media (max-width:640px){ html[data-skin="calendar"][data-skin] .header{padding:10px 10px !important} }
+@media (max-width:640px){ html[data-skin="calendar"][data-skin] .header{padding:10px 10px !important} html[data-skin="calendar"][data-skin] .header::before{display:none !important} }
 /* 본문은 가운데가 아니라 왼쪽 정렬 (모든 탭 공통) */
 html[data-skin="kr"][data-skin] .page,html[data-skin="us"][data-skin] .page,html[data-skin="awake"][data-skin] .page{margin-left:0 !important;margin-right:0 !important}
 html[data-skin="interest"][data-skin] .wrap{max-width:1180px !important;margin-left:0 !important;margin-right:0 !important}
