@@ -1,110 +1,112 @@
 {
  "tab": "sv",
- "date": "2026-12-10",
- "as_of": "데이터 기준 2026-12-10 15:40 KST (한국 당일 종가·미국 12/9 종가)",
- "headline": "마이크론 자사주 족쇄 해제·브로드컴 실적에 반도체 밸류체인 동반 반등",
+ "date": "2026-12-11",
+ "as_of": "데이터 기준 2026-12-11 15:40 KST",
+ "headline": "美 긴축·AI 자금조달 우려에 반도체 공급망 전면 하락, 기판주 낙폭 최대",
  "insights": [
   {
-   "title": "반도체 반등의 출발점은 마이크론 자사주 매입 제한 해제",
-   "body": "마이크론은 CHIPS Act 보조금 조건으로 걸려 있던 2년간의 대규모 자사주 매입 제한이 12월 9일 만료되면서 351.6억달러 한도의 매입이 가능해졌고, 주가는 11.1% 올라 3거래일 연속 하락을 끊었다. 같은 날 연준이 금리를 올렸음에도 브로드컴이 1분기 매출을 시장 예상 이상으로 제시하면서 반도체가 장 후반 반등을 이끌었다. 커버리지 반도체 섹터 6종목이 모두 올랐고(평균 +4.6%), 샌디스크·AMD도 4%대 상승했다. 다만 이번 상승은 수급(자사주) 기대가 중심이어서, 메모리 가격 정점 논란 자체를 해소한 것은 아니다.",
+   "title": "반도체 급락의 출발점은 미국 — 긴축 우려와 AI 데이터센터 자금조달 불안",
+   "body": "간밤 다우 -3.13%, 나스닥 -3.03%, 필라델피아반도체지수 -4.69%로 급락했고 11월 CPI(전년비 3.7%)가 예상에 부합했음에도 연준 추가 긴축 우려를 잠재우지 못했다. 여기에 엔비디아가 네오클라우드 파트너 인프라에 최대 35억달러 보증을 공시하며 AI 데이터센터 자금조달 리스크가 부각됐다. 그 결과 커버리지 반도체 6개 섹터(전공정·팹리스·기판·후공정·테스트·메모리) 46종목이 한 종목도 오르지 못했고, 대만 자취안지수도 -5.31%로 이번 주 두 번째 5%대 급락을 기록했다.",
    "tags": [
     "반도체",
-    "마이크론",
+    "매크로",
     "빅테크"
    ],
    "kind": "news"
   },
   {
-   "title": "한국 장비·테스트·기판으로 온기 확산, 다만 1개월 낙폭이 크다",
-   "body": "미국 AI 반도체 호재에 10일 국내 반도체 장비주가 동반 강세를 보였고, 티에스이는 장중 12%대 상승이 보도됐다. 기판주도 브로드컴 실적을 계기로 LG이노텍·코리아써키트 등이 함께 올랐다. 그러나 티에스이는 1개월 수익률이 -36.3%로 하위권이어서, 오늘 상승은 추세 전환이라기보다 급락 후 되돌림 성격이 강하다. 반도체 전공정은 상승 9·하락 7로 엇갈렸고 넥스틴은 52주 범위 하단(위치 1%)에서 추가 하락, 파크시스템스는 신저가권에 머물렀다.",
-   "tags": [
-    "반도체 테스트",
-    "반도체 기판",
-    "반도체 전공정",
-    "티에스이"
-   ],
-   "kind": "mixed"
-  },
-  {
-   "title": "한국 기판 상승 vs 대만 기판 약세 — 같은 섹터 안 차별화",
-   "body": "반도체 기판 섹터는 평균 +1.3%였지만 대만 난야PCB는 -5.4%로 섹터 최저였다. 1주 수익률 하위에도 킨서스 -16.3%, 유니마이크론 -15.0%, 난야PCB -13.5% 등 대만 기판주가 몰려 있고, 난야PCB는 1개월 -33.6%다. 대만 기판주 약세의 구체 원인은 이번 검색에서 확인되지 않았다(관련 공시·보도 미확인). 한국 기판주의 반등이 대만 쪽으로 번지는지가 섹터 전반 판단의 기준이 된다.",
+   "title": "기판주가 가장 크게 빠졌다 — 실적보다 밸류에이션 재평가",
+   "body": "반도체 기판 섹터 평균 -7.8%로 대만 유니마이크론·킨서스·난야PCB가 일제히 가격제한폭(-10%)까지 밀렸고, 1주 수익률도 -23~-26%로 커버리지 최하위다. 유니마이크론은 한 달간 약 19% 하락했지만 같은 시기 TSMC는 역대 11월 최대 매출을 냈고 트라이포드 11월 매출은 월간 최고치를 경신해, 실적 지표와 주가가 반대로 움직이고 있다. 국내 이수페타시스·심텍·대덕전자도 6~8%대 동반 하락해 대만 기판주와 같은 흐름을 탔다.",
    "tags": [
     "반도체 기판",
-    "난야PCB",
     "대만"
    ],
-   "kind": "data"
+   "kind": "mixed"
   },
   {
-   "title": "매수 리스트: 펄어비스는 신작 재료, 와이지-원은 원인 불분명",
-   "body": "펄어비스는 차기작 '도깨비'의 예고 영상을 약 5년 만에 공개하고 16일 게임플레이 영상 공개를 예고하면서 올랐다(당일 +5.4%, 1개월 +21.7%); 회사가 제시한 출시 목표는 2028년 하반기다. 와이지-원(+11.4%)은 개장 전 증여에 따른 최대주주 변경 공시(특수관계인 포함 지분 31.03% 유지)가 있었으나, 이것이 상승 원인이라는 보도는 없다 — 원인 미확인. 파두(+5.4%, 52주 위치 11%)와 에이피알(+4.7%)은 반도체·미용 섹터 동반 강세 속에 올랐고 개별 재료는 확인되지 않았다.",
+   "title": "메모리 안에서도 차별화 — NAND가 DRAM보다 약했다",
+   "body": "샌디스크 -8.6%, 키옥시아 -8.1%로 NAND 비중이 큰 종목의 낙폭이 마이크론(-4.0%)보다 컸다. UBS가 메모리 탑픽으로 마이크론·삼성전자·SK하이닉스를 꼽으며 샌디스크를 제외했고, NAND 가격이 DRAM보다 먼저 꺾일 수 있다는 판단이 배경이다. 마이크론은 350억달러 자사주 매입 승인에도 3.97% 하락해 개별 호재가 업종 매도세를 이기지 못했다.",
    "tags": [
-    "매수리스트",
-    "펄어비스",
-    "와이지-원",
-    "파두",
-    "에이피알"
+    "반도체",
+    "메모리",
+    "샌디스크"
+   ],
+   "kind": "news"
+  },
+  {
+   "title": "매수 리스트 다수가 직접 노출 — 엔비디아는 52주 신저가권",
+   "body": "매수 리스트 중 SK하이닉스(-8.1%)·삼성전자(-5.6%)·엔비디아(-5.5%)·제주반도체(-5.6%)·파두(-10.5%)가 반도체 매도의 직접 영향을 받았고, 엔비디아는 52주 신저가권에 들어섰다. 파두는 업종 동반 약세 외 개별 원인은 미확인(공시·보도 없음)이다. 반면 같은 매수 리스트의 스퀘어에닉스는 캡콤과 함께 52주 신고가권을 유지해, 게임 섹터 전 종목 하락 속에서도 일본 게임주는 추세가 꺾이지 않았다.",
+   "tags": [
+    "매수 리스트",
+    "반도체",
+    "게임"
    ],
    "kind": "mixed"
   },
   {
-   "title": "에이직랜드 급등은 매출 30% 규모 ASIC 설계 수주",
-   "body": "에이직랜드(+12.0%)는 AI 반도체 기업 디노티시아와 217.8억원 규모 주문형 반도체 설계 개발 계약을 공시했다. 이는 지난해 연결 매출의 29.9%에 해당한다. 시총이 작고 52주 위치가 19%로 낮은 상태에서 나온 단일 수주여서, 후속 양산 매출로 이어지는지가 관건이다.",
+   "title": "52주 신저가 누적과 비반도체 개별 급등락",
+   "body": "신저가권에 하나마이크론·유진테크·파크시스템스·넥스틴 등 국내 장비·후공정주가 몰려 하루 급락이 아닌 추세 하락임을 보여준다. 조선(-1.5%)·엔터(0.0%)는 상대적으로 버텼다. 애니플러스 +11.5%, 대우건설 -7.8%는 원인 미확인(당일 공시·보도 없음)이다.",
    "tags": [
-    "반도체 팹리스/디자인하우스",
-    "에이직랜드",
-    "공시"
+    "반도체 전공정",
+    "조선",
+    "콘텐츠",
+    "건설"
    ],
-   "kind": "news"
+   "kind": "data"
   }
  ],
  "watch": [
-  "펄어비스 '도깨비' 게임플레이 영상 공개 — 12/16 23시",
-  "마이크론 FY27 1분기 실적 발표(12월 중 예정) — 메모리 가격·가이던스와 실제 자사주 매입 집행 규모",
-  "연준 인상 이후 금리 경로 — 반도체 반등이 금리 부담을 계속 이겨내는지",
-  "대만 기판주(킨서스·유니마이크론·난야PCB) 약세 지속 여부와 원인 보도"
+  "12/17(미 현지) 장 마감 후 마이크론 FQ1 실적 — 가이던스 매출총이익률 약 86.25% 유지 여부가 메모리 가격 판단 기준",
+  "외국인의 반도체 대형주 현물·코스피200 선물 순매도 지속 여부",
+  "AI 데이터센터 프로젝트 공사 중단이 실제 발주 취소·투자 축소로 번지는지(엔비디아 파트너 보증 관련 후속 보도)",
+  "대만 자취안·ABF 기판 3사의 하한가 연속 여부"
  ],
  "sources": [
   {
-   "title": "Stock Market Today, Dec. 9: Micron Jumps as CHIPS Act Buyback Restriction Expires",
-   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-micron-jumps-as-chips-act-buyback-restriction-expires/",
-   "date": "2026-12-09"
+   "title": "美 긴축·AI 자금 우려…삼전 5%·SK하닉 7% 급락[핫종목]",
+   "url": "https://www.news1.kr/finance/market-exr/6383539",
+   "date": "2026-12-11"
   },
   {
-   "title": "Micron shares jump 10% as CHIPS Act ban on share buybacks expires",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/micron-shares-jump-10-chips-164000159.html",
-   "date": "2026-12-09"
+   "title": "엔비디아 이어 삼전·SK하이닉스·TSMC까지 급락…반도체 수급 변곡점 오나",
+   "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=513445",
+   "date": "2026-12-11"
   },
   {
-   "title": "Micron (MU) Surges 11% as Fed Hikes Rates; Chip Stocks Lead Rebound",
-   "url": "https://www.gurufocus.com/news/9248710/micron-mu-surges-11-as-fed-hikes-rates-chip-stocks-lead-rebound",
-   "date": "2026-12-09"
+   "title": "세계 1위 파운드리 TSMC 휘청… 한미반도체·원익IPS 단기 조정과 반등 조건은?",
+   "url": "https://pinpointnews.co.kr/news/articleView.html?idxno=513438",
+   "date": "2026-12-11"
   },
   {
-   "title": "[특징주] 美 AI 반도체 훈풍에 장비株 급등…멜콘 16%↑",
-   "url": "https://www.newspim.com/news/view/20261210000316",
+   "title": "주가는 식었는데 TSMC 역대 11월 최대 매출…대만 AI 공급망의 '엇갈린 신호'",
+   "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612110083",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Chip Stocks Micron, Marvell, Intel, and SanDisk Are Falling in Pre-Market Despite Strong TSMC and Broadcom Results",
+   "url": "https://www.tipranks.com/news/why-micron-marvell-intel-and-sandisk-stocks-are-falling-despite-strong-tsmc-and-broadcom-results?amp=",
    "date": "2026-12-10"
   },
   {
-   "title": "[특징주] 브로드컴 호실적에 반도체 기판株 '강세'…LG이노텍 7%↑",
-   "url": "https://www.newsworks.co.kr/news/articleView.html?idxno=906242",
+   "title": "Why Sandisk Stock Just Dropped",
+   "url": "https://www.fool.com/investing/2026/12/10/why-sandisk-stock-just-dropped/",
    "date": "2026-12-10"
   },
   {
-   "title": "[특징주] 에이직랜드, 218억원 규모 ASIC 설계 수주 공시에 12%대 급등",
-   "url": "https://www.widedaily.com/news/articleView.html?idxno=306094",
+   "title": "Stock Market Today, Dec. 10: Why Micron Stock Fell 4% Today Despite a Massive $35 Billion Buyback",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-why-micron-stock-fell-4-today-despite-a-massive-usd35-billion-buyback/",
    "date": "2026-12-10"
   },
   {
-   "title": "펄어비스 신작 '도깨비' 베일 벗나…장중 8%대 급등",
-   "url": "https://m.news.nate.com/view/20261210n13002",
-   "date": "2026-12-10"
+   "title": "美 반도체주 급락 여파…삼성전자·SK하이닉스 프리마켓서 동반 하락",
+   "url": "https://www.ziksir.com/news/articleView.html?idxno=156609",
+   "date": "2026-12-11"
   },
   {
-   "title": "[개장 전 주요 공시] 와이지-원·피노·OCI·SK케미칼 등",
-   "url": "https://www.g-enews.com/article/Economy/2026/12/202612100839425762153ddfb15a_1",
-   "date": "2026-12-10"
+   "title": "Micron Reports Dec. 17: The Memory-Cycle Number to Watch",
+   "url": "https://fool.com/investing/2026/12/04/micron-reports-dec-17-the-memory-cycle-number-to-watch",
+   "date": "2026-12-04"
   }
  ],
- "generated_at": "2026-12-10T16:08:42+09:00"
+ "generated_at": "2026-12-11T16:08:38+09:00"
 }
