@@ -191,6 +191,19 @@ html[data-skin="screener"][data-skin] #gh-settings-btn{background:var(--panel) !
 html[data-skin="screener"][data-skin] .stock-card{padding:14px 16px !important}
 html[data-skin="screener"][data-skin] .stock-name{font-size:16px !important;font-weight:800 !important}
 html[data-skin="screener"][data-skin] .highlights h2{font-size:15px !important}
+/* 톱니바퀴는 위쪽 ⚙️ 와 같은 토큰을 쓰므로 숨김 · 제목을 날짜 줄 왼쪽으로 올려 다른 탭과 같은 머리줄 */
+html[data-skin="screener"][data-skin] #gh-settings-btn{display:none !important}
+html[data-skin="screener"][data-skin] .topbar{position:static !important}
+@media (min-width:641px){
+  html[data-skin="screener"][data-skin] .topbar{padding-left:330px !important}
+  html[data-skin="screener"][data-skin] .header{position:static !important}
+  html[data-skin="screener"][data-skin] .header h1{position:absolute !important;top:14px;left:16px;margin:0 !important;white-space:nowrap}
+  html[data-skin="screener"][data-skin] .header h1 span{font-size:12px !important}
+}
+@media (max-width:640px){ html[data-skin="screener"][data-skin] .header h1{display:none !important} }
+/* 본문은 가운데가 아니라 왼쪽 정렬 (모든 탭 공통) */
+html[data-skin="kr"][data-skin] .page,html[data-skin="us"][data-skin] .page,html[data-skin="awake"][data-skin] .page{margin-left:0 !important;margin-right:0 !important}
+html[data-skin="interest"][data-skin] .wrap{max-width:1180px !important;margin-left:0 !important;margin-right:0 !important}
 /* ── 브리핑 본문 (Market 한국·미국) ── */
 html[data-skin="kr"][data-skin] .page,html[data-skin="us"][data-skin] .page{max-width:1180px !important;border:1px solid var(--border) !important;padding:16px 18px !important}
 html[data-skin="kr"][data-skin] .hdr .dt,html[data-skin="us"][data-skin] .hdr .dt{border-radius:4px !important}

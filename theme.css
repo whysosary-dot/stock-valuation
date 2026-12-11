@@ -130,6 +130,9 @@ body{font-variant-numeric:tabular-nums}
 /* 2) 제목 줄: 16px 굵게 + 12px 설명 */
 .sv-head h1,.bar h1,.top h1{font-size:16px !important;font-weight:800 !important;letter-spacing:0 !important;margin:0 !important}
 .sv-head .sub,.sv-head .s,.bar .sub,.top .meta{font-size:12px !important;color:var(--text-dim) !important;font-weight:500 !important}
+/* 2-1) 모든 탭 같은 왼쪽 정렬(화면 왼쪽 16px에서 시작) · 머리줄 순서 = 제목 → 설명 → 날짜 */
+.wrap,.sv-wrap{max-width:none !important;margin-left:0 !important;margin-right:0 !important}
+.sv-head .dates,.sv-head .sv-dates{order:3}
 /* 3) 보기 전환 = 묶음 버튼, 선택은 네이비 */
 .seg{display:inline-flex;gap:2px;padding:2px !important;border:1px solid var(--border-strong) !important;background:var(--panel) !important}
 .seg button{border:none !important;background:none;color:var(--text-dim);font-size:13px !important;font-weight:600 !important;padding:5px 14px !important}
