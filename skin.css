@@ -134,3 +134,10 @@ html[data-skin="etf"] .topbar select.cat-filter,html[data-skin="etf"] .topbar se
 html[data-skin="etf"] .topbar select:hover{border-color:var(--accent) !important;color:var(--accent) !important}
 html[data-skin="etf"] .gh-settings-btn{font-size:12.5px !important;padding:8px 10px !important;border-radius:12px !important}
 
+/* ═══ DESK-SKIN START (2026-12-11) — 원복: 이 블록만 지우면 예전 모습 ═══ */
+html[data-skin] body{background:#eef0f4 !important}
+html[data-skin] [class*="card"],html[data-skin] .highlights,html[data-skin] .sw-note,html[data-skin] .filters-wrap,html[data-skin] .main-filters,
+html[data-skin] .sort-btn,html[data-skin] .date-nav-btn,html[data-skin] .tab-btn,html[data-skin] button,html[data-skin] select,html[data-skin] input
+{border-radius:4px !important;box-shadow:none !important}
+html[data-skin] input[type=range],html[data-skin] input[type=checkbox],html[data-skin] input[type=radio]{border-radius:revert !important}
+/* ═══ DESK-SKIN END ═══ */
