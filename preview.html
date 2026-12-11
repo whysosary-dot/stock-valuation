@@ -1583,18 +1583,19 @@ body{background:var(--bg);font-variant-numeric:tabular-nums}
   padding:0 0 0 6px;gap:0;flex-wrap:nowrap;align-items:stretch;
   overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   padding-top:env(safe-area-inset-top);
-  border-top:3px solid;border-image:linear-gradient(90deg,#cc0000 0 38%,#0000a0 38% 66%,#05070c 66% 100%) 1;
 }
 .page-tabs::-webkit-scrollbar{display:none}
 .tabs-collapse-btn{display:none !important}
 .page-tab-btn,.page-tabs.collapsed .page-tab-btn:not(.active),.page-tabs.collapsed .page-tab-btn.active{
   display:inline-flex;align-items:center;gap:5px;flex:none;white-space:nowrap;pointer-events:auto;opacity:1;
   border:none;border-radius:0;background:none;box-shadow:none;margin:0;
-  padding:12px 12px 10px;font-size:13px;font-weight:600;color:#b9c3d6;
+  padding:13px 11px 11px;font-size:13px;font-weight:600;color:#aab6cc;letter-spacing:.01em;
   border-bottom:2px solid transparent;transition:color .12s;
 }
 .page-tab-btn:hover:not(.active){background:rgba(255,255,255,.06);color:#fff;border-color:transparent}
-.page-tab-btn.active,.page-tabs.collapsed .page-tab-btn.active{background:none;color:#fff;font-weight:700;border-bottom-color:#e5343f;box-shadow:none}
+.page-tab-btn.active,.page-tabs.collapsed .page-tab-btn.active{background:none;color:#fff;font-weight:700;border-bottom-color:#7aa2ff;box-shadow:none}
+.page-tab-btn .ic{display:none}
+.page-tab-btn .update-dot{margin-right:0}
 .page-tabs .tabs-spacer{flex:1;min-width:10px}
 .gh-settings-btn,.gh-commit-btn,.page-tabs.collapsed .gh-settings-btn,.page-tabs.collapsed .gh-commit-btn{
   position:sticky;z-index:2;flex:none;align-self:center;display:inline-flex;border-radius:4px;box-shadow:none;white-space:nowrap}
@@ -1649,6 +1650,7 @@ td input,td textarea{border-radius:3px}
 (function(){ function vis(){ try{ const b=document.querySelector('.page-tab-btn.active'), n=document.getElementById('page-tabs-nav'); if(!b||!n) return;
   const l=b.offsetLeft, r=l+b.offsetWidth; if(l < n.scrollLeft+8) n.scrollLeft=Math.max(0,l-40); else if(r > n.scrollLeft+n.clientWidth-130) n.scrollLeft=r-n.clientWidth+150; }catch(_){} }
   document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('.page-tab-btn')) setTimeout(vis,30); });
+  window.addEventListener('load',()=>{ try{ const o=window.activatePage; if(typeof o==='function'&&!o._desk){ const f=function(){ const r=o.apply(this,arguments); setTimeout(vis,30); return r; }; f._desk=1; window.activatePage=f; } }catch(_){} });
   window.addEventListener('load',()=>setTimeout(vis,400)); window.addEventListener('hashchange',()=>setTimeout(vis,50)); setTimeout(vis,1500); })();
 </script>
 <!-- ═══ DESK-SKIN END ═══ -->
@@ -1658,23 +1660,23 @@ td input,td textarea{border-radius:3px}
 
 <nav class="page-tabs" id="page-tabs-nav">
   <button id="tabs-collapse-btn" class="tabs-collapse-btn" title="탭 접기/펼치기">▲ 접기</button>
-  <button class="page-tab-btn active" data-page="valuation">📊 Stock</button>
-  <button class="page-tab-btn" data-page="market">🌐 Market</button>
+  <button class="page-tab-btn active" data-page="valuation"><span class="ic">📊</span> Stock</button>
+  <button class="page-tab-btn" data-page="market"><span class="ic">🌐</span> Market</button>
   <div id="mkt-sub" class="mkt-sub" hidden><button data-mkt="kr"><span class="fl">🇰🇷 </span>한국</button><button data-mkt="us"><span class="fl">🇺🇸 </span>미국</button></div>
-  <button class="page-tab-btn" data-page="calendar">📅 Calendar</button>
-  <button class="page-tab-btn" data-page="interest">👀 Interest</button>
-  <button class="page-tab-btn" data-page="report">📑 Report</button>
-  <button class="page-tab-btn" data-page="telegram">📨 Telegram</button>
-  <button class="page-tab-btn" data-page="x">𝕏 X</button>
-  <button class="page-tab-btn" data-page="chart">📉 Chart</button>
-  <button class="page-tab-btn" data-page="index">📈 Index</button>
-  <button class="page-tab-btn" data-page="awake">🔔 Awake</button>
-  <button class="page-tab-btn" data-page="dart">📋 Dart</button>
-  <button class="page-tab-btn" data-page="screener">🔍 KR Screener</button>
-  <button class="page-tab-btn" data-page="earnboard">🎯 Earnings</button>
-  <button class="page-tab-btn" data-page="sheet">📁 Folder</button>
-  <button class="page-tab-btn" data-page="schedule">🗓 Schedule</button>
-  <button class="page-tab-btn" data-page="diary">📔 Diary</button>
+  <button class="page-tab-btn" data-page="calendar"><span class="ic">📅</span> Calendar</button>
+  <button class="page-tab-btn" data-page="interest"><span class="ic">👀</span> Interest</button>
+  <button class="page-tab-btn" data-page="report"><span class="ic">📑</span> Report</button>
+  <button class="page-tab-btn" data-page="telegram"><span class="ic">📨</span> Telegram</button>
+  <button class="page-tab-btn" data-page="x"><span class="ic">𝕏</span> X</button>
+  <button class="page-tab-btn" data-page="chart"><span class="ic">📉</span> Chart</button>
+  <button class="page-tab-btn" data-page="index"><span class="ic">📈</span> Index</button>
+  <button class="page-tab-btn" data-page="awake"><span class="ic">🔔</span> Awake</button>
+  <button class="page-tab-btn" data-page="dart"><span class="ic">📋</span> Dart</button>
+  <button class="page-tab-btn" data-page="screener"><span class="ic">🔍</span> KR Screener</button>
+  <button class="page-tab-btn" data-page="earnboard"><span class="ic">🎯</span> Earnings</button>
+  <button class="page-tab-btn" data-page="sheet"><span class="ic">📁</span> Folder</button>
+  <button class="page-tab-btn" data-page="schedule"><span class="ic">🗓</span> Schedule</button>
+  <button class="page-tab-btn" data-page="diary"><span class="ic">📔</span> Diary</button>
   <div class="tabs-spacer"></div>
   <button id="gh-settings-btn" class="gh-settings-btn" title="GitHub 토큰 설정">⚙️</button>
   <button id="gh-commit-btn" class="gh-commit-btn" title="밸류에이션 + 다이어리 GitHub에 커밋">☁️ 커밋 &amp; 푸시</button>
