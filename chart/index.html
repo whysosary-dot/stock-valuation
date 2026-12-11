@@ -11,6 +11,7 @@ body{padding:12px 14px 40px}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .top h1{font-size:16px;font-weight:800;margin:0}
 .top .meta{font-size:12px;color:var(--text-dim)}
+.top h1 .h1s{font-size:12px;font-weight:500;color:var(--text-dim);margin-left:6px}
 @media(max-width:900px){.top{gap:4px 10px;margin-bottom:8px}.top h1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .meta{order:3;flex-basis:100%;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .ibtn{padding:5px 10px}}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
 .tab{border:1px solid var(--border-strong);background:var(--panel);color:var(--text);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer}
@@ -129,7 +130,7 @@ body{padding:12px 14px 40px}
 </head>
 <body>
 <div class="top">
-  <h1>📉 Chart — 시장 그룹판 · 아이디어 포착기</h1>
+  <h1>Chart <span class="h1s">시장 그룹판 · 아이디어 포착기</span></h1>
   <span class="meta" id="meta">불러오는 중…</span>
   <button class="ibtn" id="ins-btn" type="button" title="섹션별 AI 인사이트 + 데이터 요약">💡 인사이트</button>
 </div>
@@ -652,7 +653,7 @@ async function init() {
   /* ?only=index → 대시보드 📈 Index 탭 전용 모드: 하위 탭 숨기고 인덱스만 / 일반 Chart 탭에서는 인덱스 하위 탭 숨김(별도 탭으로 분리) */
   if (new URLSearchParams(location.search).get('only') === 'index') {
     document.documentElement.classList.add('only-index');
-    const h = document.querySelector('.top h1'); if (h) h.textContent = '📈 Index — 유동성 · 심리 · 선행지표';
+    const h = document.querySelector('.top h1'); if (h) h.innerHTML = 'Index <span class="h1s">유동성 · 심리 · 선행지표</span>';
     document.querySelector('.tab[data-v="index"]')?.click();
   } else {
     document.querySelector('.tab[data-v="index"]')?.remove();

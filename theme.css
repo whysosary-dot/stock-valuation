@@ -110,23 +110,49 @@ button,input,select,textarea{font-family:inherit}
 /* 날짜 select 오른쪽 ▼ 화살표 여유 (2026-11-04) — 기본 화살표를 숨기고 안쪽으로 들인 화살표를 그림 */
 .sv-dates select,.dates>select,.nav>select,select.date-nav-btn{-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;padding-left:14px!important;padding-right:38px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a8f98' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:12px 8px!important;cursor:pointer}
 
-/* ═══ DESK-SKIN START (2026-12-11 · AJD Partners 풍 데스크 디자인) — 원복: 이 블록만 지우면 예전 모습 ═══ */
+/* ═══ DESK-SKIN START (2026-12-11 · 데스크 디자인) — 원복: 이 블록만 지우면 예전 모습 ═══ */
 :root{
   --bg:#eef0f4; --panel:#ffffff; --panel-2:#f7f8fa;
   --border:#dfe3ea; --border-strong:#c9d0db;
   --text:#10151f; --text-dim:#667085; --dim:#667085;
   --accent:#1543c7; --accent-soft:#e8edfb; --focus:#d5defa;
-  --up:#cf1f2e; --down:#1543c7;
+  --up:#cf1f2e; --down:#1543c7; --navy:#0b1730;
   --radius:4px; --radius-lg:4px; --shadow:none;
 }
 body{font-variant-numeric:tabular-nums}
-/* 카드·칩·입력: 각진 모서리, 그림자 없이 얇은 선 */
+/* 1) 모서리·그림자: 각진 4px, 얇은 선 */
 .sv-card,.sv-stat,.sv-empty,.sv-input,.sv-chip,.sv-tag,
-.card,.stat,.empty,.note,.tw,.dbtn,.seg,.seg button,.tab,.ibtn,.tag,.chip,.pill,.box,.panel,.kpi,.sec-card,.ixn-card,.lq-card,.sgrid>*,
+.card,.scard,.stat,.empty,.note,.tw,.dbtn,.seg,.tab,.ibtn,.tag,.tg,.chip,.pill,.box,.panel,.kpi,.sec-card,.ixn-card,.lq-card,.tf,.ch,
 .dates select,.dates button,.nav select,.nav button,.nav .right a,.sv-dates select,.sv-dates button,.date-nav-btn,
-.tools input,.tools select,.bar input,.bar select,.bar button,input[type=search],input[type=number],select,details.note
+.tools input,.tools select,.bar input,.bar select,.bar button,input[type=search],input[type=number],input[type=text],select,details.note,ul.sum
 {border-radius:4px !important;box-shadow:none !important}
-.sv-head h1,.bar h1,.top h1{letter-spacing:.005em}
-.stat.on,.sv-stat.on{box-shadow:inset 0 -2px 0 var(--accent) !important}
-th{letter-spacing:.01em}
+.seg button,.tf button{border-radius:3px !important}
+/* 2) 제목 줄: 16px 굵게 + 12px 설명 */
+.sv-head h1,.bar h1,.top h1{font-size:16px !important;font-weight:800 !important;letter-spacing:0 !important;margin:0 !important}
+.sv-head .sub,.sv-head .s,.bar .sub,.top .meta{font-size:12px !important;color:var(--text-dim) !important;font-weight:500 !important}
+/* 3) 보기 전환 = 묶음 버튼, 선택은 네이비 */
+.seg{display:inline-flex;gap:2px;padding:2px !important;border:1px solid var(--border-strong) !important;background:var(--panel) !important}
+.seg button{border:none !important;background:none;color:var(--text-dim);font-size:13px !important;font-weight:600 !important;padding:5px 14px !important}
+.seg button.on{background:var(--navy) !important;color:#fff !important}
+.tabs .tab{border:1px solid var(--border-strong) !important;background:var(--panel) !important;color:var(--text-dim) !important;font-size:13px !important;font-weight:600 !important;padding:6px 14px !important}
+.tabs .tab.on{background:var(--navy) !important;border-color:var(--navy) !important;color:#fff !important}
+.tf{border-color:var(--border-strong) !important;overflow:hidden}
+.tf button.on{background:var(--navy) !important;color:#fff !important}
+/* 4) 거르기 칩: 선택은 옅은 파랑 */
+.chip,.sv-chip,.ch,.dbtn{border:1px solid var(--border) !important;background:var(--panel);color:var(--text-dim);font-size:12.5px !important}
+.chip.on,.sv-chip.on,.dbtn.on{background:var(--accent-soft) !important;border-color:var(--accent) !important;color:var(--accent) !important;font-weight:700 !important}
+/* 5) 숫자 카드 */
+.stat,.sv-stat{border:1px solid var(--border) !important;background:var(--panel) !important;padding:9px 12px !important}
+.stat.on,.sv-stat.on{background:var(--accent-soft) !important;border-color:var(--accent) !important;box-shadow:inset 0 -2px 0 var(--accent) !important}
+.stat b,.sv-stat b{font-size:19px !important;font-weight:800 !important;line-height:1.2 !important}
+.stat span,.sv-stat span{font-size:11.5px !important;color:var(--text-dim) !important}
+/* 6) 버튼·입력 높이와 선 */
+.ibtn,.btn{border:1px solid var(--border-strong) !important;background:var(--panel) !important;color:var(--text) !important;font-size:13px !important;font-weight:600 !important}
+.ibtn.has{border-color:var(--accent) !important;color:var(--accent) !important}
+.tools input,.tools select,.bar input[type=search],.bar input[type=number],.bar select{border:1px solid var(--border) !important;background:var(--panel) !important;font-size:13px !important;min-height:34px}
+/* 7) 표 머리글 */
+thead th{background:var(--panel-2) !important;color:var(--text-dim) !important;font-size:12px !important;font-weight:700 !important}
+/* 8) 카드 */
+.card,.scard,.sv-card{border:1px solid var(--border);padding:12px 14px}
+.tag,.tg,.sv-tag{border-radius:3px !important}
 /* ═══ DESK-SKIN END ═══ */

@@ -232,6 +232,24 @@ button{ cursor:pointer }
 }
 @media (prefers-reduced-motion:reduce){ *{ transition:none !important } }
 </style>
+<!-- ═══ DESK-SKIN START (2026-12-11) — 원복: 이 블록만 지우면 예전 모습 ═══ -->
+<style id="desk-skin">
+@media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){ --bg:#eef0f4; --surface:#ffffff; --surface-2:#f7f8fa; --line:#dfe3ea; --line-2:#eceff4; --fg:#10151f; --fg-2:#667085; --accent:#1543c7; --accent-soft:#e8edfb; --accent-ink:#1543c7; --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif; } }
+:root[data-theme="light"]{ --bg:#eef0f4; --surface:#ffffff; --surface-2:#f7f8fa; --line:#dfe3ea; --line-2:#eceff4; --fg:#10151f; --fg-2:#667085; --accent:#1543c7; --accent-soft:#e8edfb; --accent-ink:#1543c7; --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif; }
+body{font-variant-numeric:tabular-nums}
+html .badge,html .card,html .f input[type=date],html .f input[type=number],html .f input[type=text],html .f textarea,html .fab,html .ib,html .m3,html .mc,html .md,html .mghost,html .mv .sel,html .pills button,html .row .r .ed,html .row .sub .tag,html .seg,html .seg button,html .toast,html .tog i,html .top .brand i{border-radius:4px!important}
+html .m3 .mc.sub,html .mc.goal,html .md,html .mghost,html .mo .c.sel,html .seg button.on,html :root:not([data-theme="light"]) .mc.goal{box-shadow:none!important}
+.top{padding:8px 16px !important}
+.top .brand{font-size:16px !important;font-weight:800 !important}
+.top .brand i{display:none !important}
+.seg{background:var(--surface) !important;border:1px solid #c9d0db !important;padding:2px !important;gap:2px}
+.seg button{border-radius:3px !important;box-shadow:none !important;font-size:13px !important;font-weight:600 !important;color:var(--fg-2)}
+.seg button.on{background:#0b1730 !important;color:#fff !important}
+.ib{border-color:#c9d0db !important;font-weight:600 !important}
+.fab{border-radius:4px !important;background:#0b1730 !important;box-shadow:0 2px 8px rgba(11,23,48,.25) !important}
+.toast{border-radius:4px !important}
+</style>
+<!-- ═══ DESK-SKIN END ═══ -->
 </head>
 <body>
 <div class="app">

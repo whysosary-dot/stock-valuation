@@ -134,10 +134,83 @@ html[data-skin="etf"] .topbar select.cat-filter,html[data-skin="etf"] .topbar se
 html[data-skin="etf"] .topbar select:hover{border-color:var(--accent) !important;color:var(--accent) !important}
 html[data-skin="etf"] .gh-settings-btn{font-size:12.5px !important;padding:8px 10px !important;border-radius:12px !important}
 
-/* ═══ DESK-SKIN START (2026-12-11) — 원복: 이 블록만 지우면 예전 모습 ═══ */
-html[data-skin] body{background:#eef0f4 !important}
-html[data-skin] [class*="card"],html[data-skin] .highlights,html[data-skin] .sw-note,html[data-skin] .filters-wrap,html[data-skin] .main-filters,
-html[data-skin] .sort-btn,html[data-skin] .date-nav-btn,html[data-skin] .tab-btn,html[data-skin] button,html[data-skin] select,html[data-skin] input
-{border-radius:4px !important;box-shadow:none !important}
-html[data-skin] input[type=range],html[data-skin] input[type=checkbox],html[data-skin] input[type=radio]{border-radius:revert !important}
+/* ═══ DESK-SKIN START (2026-12-11 · 데스크 디자인) — 원복: 이 블록만 지우면 예전 모습 ═══ */
+html[data-skin] body{background:#eef0f4 !important;font-variant-numeric:tabular-nums}
+html[data-skin][data-skin] :is(.page,.hdr,.kpi,.ix,.sent,.dcard,.ins,.strat,.sector,.macro-box,.headline,[class*="card"],[class*="box"],.highlights,.sw-note,.filters-wrap,.main-filters,.filter-item,.metric,.sort-btn,.date-nav-btn,.tab-btn,.back-link,.insight-section,.insight-item,.day-cell,.global-upd,.industry-stat,.industry-chart-wrap,.industry-insight,.btn,button,select,input:not([type=range]):not([type=checkbox]):not([type=radio])){border-radius:4px !important;box-shadow:none !important}
+html[data-skin="calendar"][data-skin] .cal-nav button,html[data-skin="calendar"][data-skin] .chip,html[data-skin="calendar"][data-skin] .day-cell,html[data-skin="calendar"][data-skin] .day-popup,html[data-skin="calendar"][data-skin] .ev-li,html[data-skin="calendar"][data-skin] .evc,html[data-skin="calendar"][data-skin] .evc .evc-imp,html[data-skin="calendar"][data-skin] .fab,html[data-skin="calendar"][data-skin] .fbtn,html[data-skin="calendar"][data-skin] .form,html[data-skin="calendar"][data-skin] .fr input,html[data-skin="calendar"][data-skin] .fr select,html[data-skin="calendar"][data-skin] .fr textarea,html[data-skin="calendar"][data-skin] .global-upd,html[data-skin="calendar"][data-skin] .ic-opt,html[data-skin="calendar"][data-skin] .insight-item,html[data-skin="calendar"][data-skin] .insight-item .ins-badge,html[data-skin="calendar"][data-skin] .insight-section,html[data-skin="calendar"][data-skin] .modal,html[data-skin="calendar"][data-skin] .modal-btn,html[data-skin="calendar"][data-skin] .modal-memo,html[data-skin="calendar"][data-skin] .modal-tag,html[data-skin="calendar"][data-skin] .search,html[data-skin="calendar"][data-skin] .up-dd,html[data-skin="calendar"][data-skin] .vtab{border-radius:4px!important}
+html[data-skin="calendar"][data-skin] .form{box-shadow:none!important}
+html[data-skin="dart"][data-skin] #searchResults,html[data-skin="dart"][data-skin] .btn,html[data-skin="dart"][data-skin] .dc-badge,html[data-skin="dart"][data-skin] .disclosure-card,html[data-skin="dart"][data-skin] .filter-bar input[type="date"],html[data-skin="dart"][data-skin] .filter-bar select,html[data-skin="dart"][data-skin] .form-group input,html[data-skin="dart"][data-skin] .form-group select,html[data-skin="dart"][data-skin] .manual-add,html[data-skin="dart"][data-skin] .manual-add input,html[data-skin="dart"][data-skin] .modal,html[data-skin="dart"][data-skin] .search-box input,html[data-skin="dart"][data-skin] .toast,html[data-skin="dart"][data-skin] .watchlist-item{border-radius:4px!important}
+html[data-skin="dart"][data-skin] #searchResults,html[data-skin="dart"][data-skin] .disclosure-card,html[data-skin="dart"][data-skin] aside,html[data-skin="dart"][data-skin] header{box-shadow:none!important}
+html[data-skin="screener"][data-skin] .back-link,html[data-skin="screener"][data-skin] .card-btn,html[data-skin="screener"][data-skin] .card-memo,html[data-skin="screener"][data-skin] .date-nav-btn,html[data-skin="screener"][data-skin] .date-pill,html[data-skin="screener"][data-skin] .ebar input[type=number],html[data-skin="screener"][data-skin] .ebar input[type=text],html[data-skin="screener"][data-skin] .ebar select,html[data-skin="screener"][data-skin] .enote,html[data-skin="screener"][data-skin] .etw,html[data-skin="screener"][data-skin] .fav-tab-badge,html[data-skin="screener"][data-skin] .filter-item,html[data-skin="screener"][data-skin] .filter-num,html[data-skin="screener"][data-skin] .filter-toggle,html[data-skin="screener"][data-skin] .highlights,html[data-skin="screener"][data-skin] .metric,html[data-skin="screener"][data-skin] .sort-btn,html[data-skin="screener"][data-skin] .stock-card,html[data-skin="screener"][data-skin] .stock-market,html[data-skin="screener"][data-skin] .sw-badge,html[data-skin="screener"][data-skin] .sw-card,html[data-skin="screener"][data-skin] .sw-chase,html[data-skin="screener"][data-skin] .sw-note,html[data-skin="screener"][data-skin] .vb,html[data-skin="screener"][data-skin] .vnote,html[data-skin="screener"][data-skin] .vnote .vin input{border-radius:4px!important}
+html[data-skin="screener"][data-skin] .sw-card.g-S,html[data-skin="screener"][data-skin] .sw-card.k-breakout,html[data-skin="screener"][data-skin] table.et thead th,html[data-skin="screener"][data-skin] table.et tr.er>td:first-child,html[data-skin="screener"][data-skin] table.et tr>th:first-child{box-shadow:none!important}
+html[data-skin="kr"][data-skin] .dcard,html[data-skin="kr"][data-skin] .flow-card,html[data-skin="kr"][data-skin] .hdr,html[data-skin="kr"][data-skin] .hdr .dt,html[data-skin="kr"][data-skin] .hero,html[data-skin="kr"][data-skin] .ins,html[data-skin="kr"][data-skin] .ix,html[data-skin="kr"][data-skin] .kpi,html[data-skin="kr"][data-skin] .page,html[data-skin="kr"][data-skin] .sched,html[data-skin="kr"][data-skin] .sec-chart,html[data-skin="kr"][data-skin] .sent,html[data-skin="kr"][data-skin] .sent-badge,html[data-skin="kr"][data-skin] .sent-mode,html[data-skin="kr"][data-skin] .strat,html[data-skin="kr"][data-skin] .strat-mode,html[data-skin="kr"][data-skin] .summ,html[data-skin="kr"][data-skin] .tag,html[data-skin="kr"][data-skin] .tbl{border-radius:4px!important}
+html[data-skin="kr"][data-skin] .page{box-shadow:none!important}
+html[data-skin="us"][data-skin] .dcard,html[data-skin="us"][data-skin] .hdr,html[data-skin="us"][data-skin] .hdr .dt,html[data-skin="us"][data-skin] .hero,html[data-skin="us"][data-skin] .ins,html[data-skin="us"][data-skin] .ins-tag,html[data-skin="us"][data-skin] .ix,html[data-skin="us"][data-skin] .kpi,html[data-skin="us"][data-skin] .kr-card,html[data-skin="us"][data-skin] .page,html[data-skin="us"][data-skin] .pct-pill,html[data-skin="us"][data-skin] .sec-chart,html[data-skin="us"][data-skin] .sent,html[data-skin="us"][data-skin] .sent-badge,html[data-skin="us"][data-skin] .sent-mode,html[data-skin="us"][data-skin] .strat,html[data-skin="us"][data-skin] .strat-mode,html[data-skin="us"][data-skin] .summ{border-radius:4px!important}
+html[data-skin="us"][data-skin] .page{box-shadow:none!important}
+html[data-skin="awake"][data-skin] .bm-text,html[data-skin="awake"][data-skin] .co-sector,html[data-skin="awake"][data-skin] .cover .stat,html[data-skin="awake"][data-skin] .dart-orig-link,html[data-skin="awake"][data-skin] .disc-card,html[data-skin="awake"][data-skin] .ext-link,html[data-skin="awake"][data-skin] .fav-star-idx,html[data-skin="awake"][data-skin] .fav-star-page,html[data-skin="awake"][data-skin] .fin-line,html[data-skin="awake"][data-skin] .idx-btn,html[data-skin="awake"][data-skin] .industry-chart-wrap,html[data-skin="awake"][data-skin] .industry-insight,html[data-skin="awake"][data-skin] .industry-stat,html[data-skin="awake"][data-skin] .insight-card,html[data-skin="awake"][data-skin] .nf-wrap,html[data-skin="awake"][data-skin] .price-card,html[data-skin="awake"][data-skin] .sig-buy,html[data-skin="awake"][data-skin] .sig-neutral,html[data-skin="awake"][data-skin] .sig-sell,html[data-skin="awake"][data-skin] .signal-pill,html[data-skin="awake"][data-skin] .signal-reason-box,html[data-skin="awake"][data-skin] .watch-list{border-radius:4px!important}
+html[data-skin="awake"][data-skin] .page{box-shadow:none!important}
+html[data-skin="interest"][data-skin] .hdr,html[data-skin="interest"][data-skin] .hdr .headline,html[data-skin="interest"][data-skin] .macro-box,html[data-skin="interest"][data-skin] .sector{border-radius:4px!important}
+html[data-skin="interest"][data-skin] .hdr,html[data-skin="interest"][data-skin] .sector{box-shadow:none!important}
+/* ── Calendar: 보라색 → 네이비·파랑 ── */
+html[data-skin="calendar"][data-skin] .main{background:var(--bg) !important}
+html[data-skin="calendar"][data-skin] .header{padding:10px 16px !important}
+html[data-skin="calendar"][data-skin] .vtab{border:1px solid var(--border-strong) !important;background:var(--panel) !important;color:var(--text-dim) !important;font-size:13px !important;font-weight:600 !important;padding:6px 14px !important}
+html[data-skin="calendar"][data-skin] .vtab.on,html[data-skin="calendar"][data-skin] .fbtn.save{background:var(--navy) !important;background-image:none !important;border-color:var(--navy) !important;color:#fff !important}
+html[data-skin="calendar"][data-skin] .fab{background:var(--navy) !important;background-image:none !important;color:#fff !important;box-shadow:0 2px 8px rgba(11,23,48,.25) !important}
+html[data-skin="calendar"][data-skin] .btn-today{background:var(--panel) !important;border:1px solid var(--border-strong) !important;color:var(--text) !important}
+html[data-skin="calendar"][data-skin] .day-cell{border-color:var(--border) !important}
+html[data-skin="calendar"][data-skin] .day-cell.today{border:2px solid var(--accent) !important;background:var(--accent-soft) !important}
+html[data-skin="calendar"][data-skin] .dn .tb{background:var(--accent) !important}
+html[data-skin="calendar"][data-skin] .dm,html[data-skin="calendar"][data-skin] .tl-month,html[data-skin="calendar"][data-skin] .insight-header h3,html[data-skin="calendar"][data-skin] .collapse-tab{color:var(--accent) !important}
+html[data-skin="calendar"][data-skin] .chip.on,html[data-skin="calendar"][data-skin] .ic-opt.on{background:var(--accent-soft) !important;border-color:var(--accent) !important;color:var(--accent) !important}
+html[data-skin="calendar"][data-skin] .modal-btn.edit{background:var(--accent-soft) !important;color:var(--accent) !important}
+html[data-skin="calendar"][data-skin] .insight-item{background:var(--panel-2) !important;border-left:3px solid var(--accent) !important}
+html[data-skin="calendar"][data-skin] .insight-section{border-color:var(--border) !important}
+html[data-skin="calendar"][data-skin] .global-upd{background:none !important;border-color:var(--border) !important;color:var(--text-dim) !important}
+html[data-skin="calendar"][data-skin] .search:focus,html[data-skin="calendar"][data-skin] .fr input:focus,html[data-skin="calendar"][data-skin] .fr select:focus,html[data-skin="calendar"][data-skin] .fr textarea:focus{border-color:var(--accent) !important;box-shadow:0 0 0 3px var(--focus) !important}
+html[data-skin="calendar"][data-skin] .cal-title,html[data-skin="calendar"][data-skin] .month-title,html[data-skin="calendar"][data-skin] .header h2{font-size:18px !important;font-weight:800 !important}
+/* ── Dart ── */
+html[data-skin="dart"][data-skin] header{box-shadow:none !important;border-bottom:1px solid var(--border) !important;background:var(--bg) !important}
+html[data-skin="dart"][data-skin] header h1{font-size:16px !important;font-weight:800 !important}
+html[data-skin="dart"][data-skin] aside{background:var(--bg) !important;border-right:1px solid var(--border) !important}
+html[data-skin="dart"][data-skin] .btn{border:1px solid var(--border-strong) !important;font-size:13px !important;font-weight:600 !important}
+html[data-skin="dart"][data-skin] .btn-accent{background:var(--navy) !important;border-color:var(--navy) !important;color:#fff !important}
+html[data-skin="dart"][data-skin] input,html[data-skin="dart"][data-skin] select{background:var(--panel) !important;border-color:var(--border) !important;font-size:13px !important}
+/* ── KR Screener ── */
+html[data-skin="screener"][data-skin] .header h1{font-size:16px !important;font-weight:800 !important}
+html[data-skin="screener"][data-skin] .tab-bar{border-bottom:none !important;gap:2px !important;display:inline-flex !important;padding:2px !important;border:1px solid var(--border-strong) !important;border-radius:4px !important;background:var(--panel) !important;flex-wrap:wrap}
+html[data-skin="screener"][data-skin] .tab-btn{border:none !important;border-radius:3px !important;padding:5px 14px !important;font-size:13px !important;font-weight:600 !important;color:var(--text-dim) !important;margin:0 !important;background:none !important}
+html[data-skin="screener"][data-skin] .tab-btn.active{background:var(--navy) !important;color:#fff !important}
+html[data-skin="screener"][data-skin] .tab-btn::after{display:none !important}
+html[data-skin="screener"][data-skin] .sort-btn{background:var(--panel) !important;border:1px solid var(--border) !important;color:var(--text-dim) !important;font-size:12.5px !important}
+html[data-skin="screener"][data-skin] .sort-btn.active{background:var(--accent-soft) !important;border-color:var(--accent) !important;color:var(--accent) !important}
+html[data-skin="screener"][data-skin] .filter-item,html[data-skin="screener"][data-skin] .metric{background:var(--panel-2) !important;border-color:var(--border) !important}
+html[data-skin="screener"][data-skin] .back-link{background:var(--panel) !important;border:1px solid var(--border-strong) !important;color:var(--text) !important}
+html[data-skin="screener"][data-skin] #gh-settings-btn{background:var(--panel) !important}
+html[data-skin="screener"][data-skin] .stock-card{padding:14px 16px !important}
+html[data-skin="screener"][data-skin] .stock-name{font-size:16px !important;font-weight:800 !important}
+html[data-skin="screener"][data-skin] .highlights h2{font-size:15px !important}
+/* ── 브리핑 본문 (Market 한국·미국) ── */
+html[data-skin="kr"][data-skin] .page,html[data-skin="us"][data-skin] .page{max-width:1180px !important;border:1px solid var(--border) !important;padding:16px 18px !important}
+html[data-skin="kr"][data-skin] .hdr .dt,html[data-skin="us"][data-skin] .hdr .dt{border-radius:4px !important}
+html[data-skin="kr"][data-skin] .sent-badge,html[data-skin="kr"][data-skin] .sent-mode,html[data-skin="kr"][data-skin] .strat-mode,html[data-skin="kr"][data-skin] .pct-pill,html[data-skin="kr"][data-skin] .ix-t,html[data-skin="kr"][data-skin] .tag,html[data-skin="kr"][data-skin] .ins-tag,html[data-skin="us"][data-skin] .sent-badge,html[data-skin="us"][data-skin] .sent-mode,html[data-skin="us"][data-skin] .strat-mode,html[data-skin="us"][data-skin] .pct-pill,html[data-skin="us"][data-skin] .ix-t,html[data-skin="us"][data-skin] .tag,html[data-skin="us"][data-skin] .ins-tag{border-radius:3px !important}
+html[data-skin="kr"][data-skin] .kpi,html[data-skin="kr"][data-skin] .ix,html[data-skin="us"][data-skin] .kpi,html[data-skin="us"][data-skin] .ix{background:var(--panel-2) !important}
+@media (min-width:768px){
+html[data-skin="kr"][data-skin] .hdr h1,html[data-skin="us"][data-skin] .hdr h1{font-size:16px !important}
+html[data-skin="kr"][data-skin] .stit,html[data-skin="us"][data-skin] .stit{font-size:15px !important;font-weight:800 !important;color:var(--text) !important}
+html[data-skin="kr"][data-skin] .sent-badge,html[data-skin="us"][data-skin] .sent-badge{font-size:17px !important;font-weight:800 !important}
+html[data-skin="kr"][data-skin] .sent-mode,html[data-skin="us"][data-skin] .sent-mode{font-size:13px !important}
+}
+/* ── Awake 본문 ── */
+html[data-skin="awake"][data-skin] .page{max-width:1180px !important;border:1px solid var(--border) !important;padding:16px 18px !important}
+html[data-skin="awake"][data-skin] th{background:var(--panel-2) !important;color:var(--text-dim) !important;border-color:var(--border) !important;font-size:12px !important}
+html[data-skin="awake"][data-skin] td{border-color:var(--border) !important}
+html[data-skin="awake"][data-skin] .section-title{font-size:15px !important;font-weight:800 !important}
+html[data-skin="awake"][data-skin] .industry-stat{background:var(--panel-2) !important;border-color:var(--border) !important}
+/* ── Interest 본문 ── */
+html[data-skin="interest"][data-skin] .hdr,html[data-skin="interest"][data-skin] .sector,html[data-skin="interest"][data-skin] .macro-box{border-radius:4px !important;box-shadow:none !important;border:1px solid var(--border) !important}
+html[data-skin="interest"][data-skin] .hdr{padding:14px 16px !important}
+html[data-skin="interest"][data-skin] .headline{background:var(--panel-2) !important}
+html[data-skin="interest"][data-skin] h2{font-size:15px !important;font-weight:800 !important}
+html[data-skin="interest"][data-skin] .stock-name{border-radius:3px !important}
 /* ═══ DESK-SKIN END ═══ */
