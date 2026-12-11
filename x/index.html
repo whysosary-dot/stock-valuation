@@ -29,11 +29,15 @@ button.t.on{background:var(--navy);border-color:var(--navy);color:#fff}
 th{background:#f7f8fa;color:var(--mut);font-size:12px}
 h2{font-size:15px;font-weight:800}
 .wrap{max-width:none;margin:0}
+.top{gap:6px}
+button.t.dn{width:36px;min-width:36px;height:36px;padding:0;font-size:11px;color:var(--ink)}button.t.dn:disabled{color:#c9d0db}
+select#d{height:36px;min-width:150px;font-weight:500;-webkit-appearance:none;appearance:none;padding:0 38px 0 14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a8f98' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px}
+button.t:not(.dn){height:36px;margin-left:4px}
 @media (max-width:640px){body{padding:8px 10px 40px}h1 small{display:none}}
 </style>
 <!-- ═══ DESK-SKIN END ═══ -->
 </head><body><div class="wrap">
-<div class="top"><h1>X<small>팔로우 계정 데일리</small></h1><select id="d"></select><button class="t on" id="b1">오늘의 글</button><button class="t" id="b2">팔로우 분류</button><span class="meta" id="m"></span></div>
+<div class="top"><h1>X<small>팔로우 계정 데일리</small></h1><button class="t dn" id="dp" title="이전 날">◀</button><select id="d"></select><button class="t dn" id="dn" title="다음 날">▶</button><button class="t on" id="b1">오늘의 글</button><button class="t" id="b2">팔로우 분류</button><span class="meta" id="m"></span></div>
 <div id="v"></div></div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -49,7 +53,7 @@ async function day(){const d=$('d').value;if(!d){$('v').innerHTML='<div class="b
 async function accs(){try{const x=await J('accounts.json');$('m').textContent='분류 기준일 '+x.updated;let h='';
  for(const c of x.cats){h+=`<h2>${esc(c.name)} <span class="c">${c.accounts.length}개</span></h2><div class="box" style="padding:4px 10px"><table>`+c.accounts.map(a=>`<tr><td style="width:38%"><a href="https://x.com/${esc(a.h)}" target="_blank" rel="noopener" style="color:#1f2937;text-decoration:none"><b>${esc(a.n)}</b></a> <span class="meta">@${esc(a.h)}</span></td><td>(${esc(a.p)})</td></tr>`).join('')+'</table></div>'}
  $('v').innerHTML=h}catch(e){$('v').innerHTML='<div class="box warn">불러오기 실패: '+esc(e.message)+'</div>'}}
-function go(){$('b1').classList.toggle('on',mode==1);$('b2').classList.toggle('on',mode==2);$('d').style.display=mode==1?'':'none';mode==1?day():accs()}
-$('b1').onclick=()=>{mode=1;go()};$('b2').onclick=()=>{mode=2;go()};$('d').onchange=day;
-J('data/index.json').then(x=>{$('d').innerHTML=x.dates.map(d=>`<option>${d}</option>`).join('');go()}).catch(()=>go());
+function go(){$('b1').classList.toggle('on',mode==1);$('b2').classList.toggle('on',mode==2);$('d').style.display=mode==1?'':'none';$('dp').style.display=$('dn').style.display=mode==1?'':'none';dnUpd();mode==1?day():accs()}
+$('b1').onclick=()=>{mode=1;go()};$('b2').onclick=()=>{mode=2;go()};$('d').onchange=()=>{dnUpd();day()};function dnUpd(){const s=$('d');$('dp').disabled=!(s.selectedIndex<s.options.length-1);$('dn').disabled=!(s.selectedIndex>0)}$('dp').onclick=()=>{const s=$('d');if(s.selectedIndex<s.options.length-1){s.selectedIndex++;s.onchange()}};$('dn').onclick=()=>{const s=$('d');if(s.selectedIndex>0){s.selectedIndex--;s.onchange()}};
+J('data/index.json').then(x=>{$('d').innerHTML=x.dates.map(d=>`<option>${d}</option>`).join('');go();dnUpd()}).catch(()=>go());
 </script></body></html>

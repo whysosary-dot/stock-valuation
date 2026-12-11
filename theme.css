@@ -133,6 +133,14 @@ body{font-variant-numeric:tabular-nums}
 /* 2-1) 모든 탭 같은 왼쪽 정렬(화면 왼쪽 16px에서 시작) · 머리줄 순서 = 제목 → 설명 → 날짜 */
 .wrap,.sv-wrap{max-width:none !important;margin-left:0 !important;margin-right:0 !important}
 .sv-head .dates,.sv-head .sv-dates{order:3}
+/* 2-2) 날짜 이동 = [◀][날짜 ▾][▶] 한 가지 모양 */
+.dates,.sv-dates,.nav,.date-nav{gap:6px !important}
+.dates>button,.sv-dates button,button.date-nav-btn{width:36px !important;min-width:36px !important;padding:0 !important}
+.nav>button{width:39px !important;min-width:39px !important;padding:0 !important}
+.dates>button,.sv-dates button,.nav>button,button.date-nav-btn{font-size:11px !important;color:var(--text) !important;border:1px solid var(--border-strong) !important;background:var(--panel) !important;cursor:pointer}
+.dates>button:disabled,.sv-dates button:disabled,.nav>button:disabled,button.date-nav-btn:disabled{color:var(--border-strong) !important;opacity:1 !important;cursor:default}
+.dates>select,.sv-dates select,.nav>select,select.date-nav-btn{border:1px solid var(--border-strong) !important;background-color:var(--panel) !important;color:var(--text) !important;font-weight:500 !important;min-width:150px}
+#hist{height:34px !important;font-size:13px !important;border-color:var(--border-strong) !important;padding:0 8px !important}
 /* 3) 보기 전환 = 묶음 버튼, 선택은 네이비 */
 .seg{display:inline-flex;gap:2px;padding:2px !important;border:1px solid var(--border-strong) !important;background:var(--panel) !important}
 .seg button{border:none !important;background:none;color:var(--text-dim);font-size:13px !important;font-weight:600 !important;padding:5px 14px !important}

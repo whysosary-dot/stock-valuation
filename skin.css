@@ -170,6 +170,15 @@ html[data-skin="calendar"][data-skin] .global-upd{position:static !important;ord
 html[data-skin="calendar"][data-skin] .header{padding-top:10px !important}
 html[data-skin="calendar"][data-skin] .search:focus,html[data-skin="calendar"][data-skin] .fr input:focus,html[data-skin="calendar"][data-skin] .fr select:focus,html[data-skin="calendar"][data-skin] .fr textarea:focus{border-color:var(--accent) !important;box-shadow:0 0 0 3px var(--focus) !important}
 html[data-skin="calendar"][data-skin] .cal-title,html[data-skin="calendar"][data-skin] .month-title,html[data-skin="calendar"][data-skin] .header h2{font-size:18px !important;font-weight:800 !important}
+/* 월 이동 화살표도 다른 탭의 날짜 이동과 같은 모양 */
+html[data-skin="calendar"][data-skin] .cal-nav{gap:6px !important;display:flex;align-items:center}
+html[data-skin="calendar"][data-skin] .cal-nav button:not(.btn-today){font-size:0 !important;width:36px !important;height:36px !important;padding:0 !important;border:1px solid var(--border-strong) !important;background:var(--panel) !important;color:var(--text) !important}
+html[data-skin="calendar"][data-skin] .cal-nav button:not(.btn-today)::before{content:"◀";font-size:11px}
+html[data-skin="calendar"][data-skin] .cal-nav .ml + button::before{content:"▶"}
+html[data-skin="calendar"][data-skin] .cal-nav .ml{font-size:15px !important;font-weight:700 !important;height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;min-width:120px;border:1px solid var(--border-strong);border-radius:4px;background:var(--panel)}
+html[data-skin="calendar"][data-skin] .cal-nav .btn-today{height:36px !important;font-size:13px !important;font-weight:600 !important}
+html[data-skin="screener"][data-skin] .date-nav{margin:0 !important}
+@media (max-width:640px){ html[data-skin="dart"][data-skin] header h1,html[data-skin="dart"][data-skin] header .btn{white-space:nowrap !important} }
 /* Calendar 머리줄: 제목 + 월 이동 … 필터 버튼은 오른쪽 끝 (왼쪽 세로 띠 제거) */
 html[data-skin="calendar"][data-skin] .header::before{content:"Calendar";font-size:16px;font-weight:800;color:var(--text);margin-right:2px}
 @media (max-width:640px){ html[data-skin="calendar"][data-skin] .header::before{display:none} }
@@ -177,7 +186,7 @@ html[data-skin="calendar"][data-skin] .header::before{content:"Calendar";font-si
   html[data-skin="calendar"][data-skin] .app{position:relative}
   html[data-skin="calendar"][data-skin] .sidebar.collapsed{position:absolute !important;top:9px;right:16px;width:auto !important;height:auto !important;max-height:none !important;border:none !important;background:none !important;z-index:5;overflow:visible !important}
   html[data-skin="calendar"][data-skin] .sidebar.collapsed .collapse-tab{writing-mode:horizontal-tb !important;flex-direction:row !important;height:34px !important;width:auto !important;padding:0 12px !important;border:1px solid var(--border-strong) !important;border-radius:4px !important;background:var(--panel) !important;color:var(--text) !important;font-size:13px !important;font-weight:600 !important;letter-spacing:0 !important;white-space:nowrap}
-  html[data-skin="calendar"][data-skin] .sidebar.collapsed ~ .main .header{padding-right:128px !important}
+  html[data-skin="calendar"][data-skin] .sidebar.collapsed ~ .main .header{padding-right:150px !important}
 }
 html[data-skin="dart"][data-skin] header{padding:8px 16px !important;height:auto !important;min-height:52px !important}
 html[data-skin="dart"][data-skin] header h1,html[data-skin="dart"][data-skin] header h1 *{color:var(--text) !important;font-size:16px !important;font-weight:800 !important}
