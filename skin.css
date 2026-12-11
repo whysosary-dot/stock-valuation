@@ -166,7 +166,8 @@ html[data-skin="calendar"][data-skin] .chip.on,html[data-skin="calendar"][data-s
 html[data-skin="calendar"][data-skin] .modal-btn.edit{background:var(--accent-soft) !important;color:var(--accent) !important}
 html[data-skin="calendar"][data-skin] .insight-item{background:var(--panel-2) !important;border-left:3px solid var(--accent) !important}
 html[data-skin="calendar"][data-skin] .insight-section{border-color:var(--border) !important}
-html[data-skin="calendar"][data-skin] .global-upd{background:none !important;border-color:var(--border) !important;color:var(--text-dim) !important}
+html[data-skin="calendar"][data-skin] .global-upd{position:static !important;order:9;background:none !important;border:none !important;padding:0 !important;color:var(--text-dim) !important;font-size:11px !important}
+html[data-skin="calendar"][data-skin] .header{padding-top:10px !important}
 html[data-skin="calendar"][data-skin] .search:focus,html[data-skin="calendar"][data-skin] .fr input:focus,html[data-skin="calendar"][data-skin] .fr select:focus,html[data-skin="calendar"][data-skin] .fr textarea:focus{border-color:var(--accent) !important;box-shadow:0 0 0 3px var(--focus) !important}
 html[data-skin="calendar"][data-skin] .cal-title,html[data-skin="calendar"][data-skin] .month-title,html[data-skin="calendar"][data-skin] .header h2{font-size:18px !important;font-weight:800 !important}
 /* ── Dart ── */
