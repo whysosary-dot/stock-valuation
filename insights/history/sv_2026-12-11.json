@@ -1,0 +1,112 @@
+{
+ "tab": "sv",
+ "date": "2026-12-11",
+ "as_of": "데이터 기준 2026-12-11 15:40 KST",
+ "headline": "美 긴축·AI 자금조달 우려에 반도체 공급망 전면 하락, 기판주 낙폭 최대",
+ "insights": [
+  {
+   "title": "반도체 급락의 출발점은 미국 — 긴축 우려와 AI 데이터센터 자금조달 불안",
+   "body": "간밤 다우 -3.13%, 나스닥 -3.03%, 필라델피아반도체지수 -4.69%로 급락했고 11월 CPI(전년비 3.7%)가 예상에 부합했음에도 연준 추가 긴축 우려를 잠재우지 못했다. 여기에 엔비디아가 네오클라우드 파트너 인프라에 최대 35억달러 보증을 공시하며 AI 데이터센터 자금조달 리스크가 부각됐다. 그 결과 커버리지 반도체 6개 섹터(전공정·팹리스·기판·후공정·테스트·메모리) 46종목이 한 종목도 오르지 못했고, 대만 자취안지수도 -5.31%로 이번 주 두 번째 5%대 급락을 기록했다.",
+   "tags": [
+    "반도체",
+    "매크로",
+    "빅테크"
+   ],
+   "kind": "news"
+  },
+  {
+   "title": "기판주가 가장 크게 빠졌다 — 실적보다 밸류에이션 재평가",
+   "body": "반도체 기판 섹터 평균 -7.8%로 대만 유니마이크론·킨서스·난야PCB가 일제히 가격제한폭(-10%)까지 밀렸고, 1주 수익률도 -23~-26%로 커버리지 최하위다. 유니마이크론은 한 달간 약 19% 하락했지만 같은 시기 TSMC는 역대 11월 최대 매출을 냈고 트라이포드 11월 매출은 월간 최고치를 경신해, 실적 지표와 주가가 반대로 움직이고 있다. 국내 이수페타시스·심텍·대덕전자도 6~8%대 동반 하락해 대만 기판주와 같은 흐름을 탔다.",
+   "tags": [
+    "반도체 기판",
+    "대만"
+   ],
+   "kind": "mixed"
+  },
+  {
+   "title": "메모리 안에서도 차별화 — NAND가 DRAM보다 약했다",
+   "body": "샌디스크 -8.6%, 키옥시아 -8.1%로 NAND 비중이 큰 종목의 낙폭이 마이크론(-4.0%)보다 컸다. UBS가 메모리 탑픽으로 마이크론·삼성전자·SK하이닉스를 꼽으며 샌디스크를 제외했고, NAND 가격이 DRAM보다 먼저 꺾일 수 있다는 판단이 배경이다. 마이크론은 350억달러 자사주 매입 승인에도 3.97% 하락해 개별 호재가 업종 매도세를 이기지 못했다.",
+   "tags": [
+    "반도체",
+    "메모리",
+    "샌디스크"
+   ],
+   "kind": "news"
+  },
+  {
+   "title": "매수 리스트 다수가 직접 노출 — 엔비디아는 52주 신저가권",
+   "body": "매수 리스트 중 SK하이닉스(-8.1%)·삼성전자(-5.6%)·엔비디아(-5.5%)·제주반도체(-5.6%)·파두(-10.5%)가 반도체 매도의 직접 영향을 받았고, 엔비디아는 52주 신저가권에 들어섰다. 파두는 업종 동반 약세 외 개별 원인은 미확인(공시·보도 없음)이다. 반면 같은 매수 리스트의 스퀘어에닉스는 캡콤과 함께 52주 신고가권을 유지해, 게임 섹터 전 종목 하락 속에서도 일본 게임주는 추세가 꺾이지 않았다.",
+   "tags": [
+    "매수 리스트",
+    "반도체",
+    "게임"
+   ],
+   "kind": "mixed"
+  },
+  {
+   "title": "52주 신저가 누적과 비반도체 개별 급등락",
+   "body": "신저가권에 하나마이크론·유진테크·파크시스템스·넥스틴 등 국내 장비·후공정주가 몰려 하루 급락이 아닌 추세 하락임을 보여준다. 조선(-1.5%)·엔터(0.0%)는 상대적으로 버텼다. 애니플러스 +11.5%, 대우건설 -7.8%는 원인 미확인(당일 공시·보도 없음)이다.",
+   "tags": [
+    "반도체 전공정",
+    "조선",
+    "콘텐츠",
+    "건설"
+   ],
+   "kind": "data"
+  }
+ ],
+ "watch": [
+  "12/17(미 현지) 장 마감 후 마이크론 FQ1 실적 — 가이던스 매출총이익률 약 86.25% 유지 여부가 메모리 가격 판단 기준",
+  "외국인의 반도체 대형주 현물·코스피200 선물 순매도 지속 여부",
+  "AI 데이터센터 프로젝트 공사 중단이 실제 발주 취소·투자 축소로 번지는지(엔비디아 파트너 보증 관련 후속 보도)",
+  "대만 자취안·ABF 기판 3사의 하한가 연속 여부"
+ ],
+ "sources": [
+  {
+   "title": "美 긴축·AI 자금 우려…삼전 5%·SK하닉 7% 급락[핫종목]",
+   "url": "https://www.news1.kr/finance/market-exr/6383539",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "엔비디아 이어 삼전·SK하이닉스·TSMC까지 급락…반도체 수급 변곡점 오나",
+   "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=513445",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "세계 1위 파운드리 TSMC 휘청… 한미반도체·원익IPS 단기 조정과 반등 조건은?",
+   "url": "https://pinpointnews.co.kr/news/articleView.html?idxno=513438",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "주가는 식었는데 TSMC 역대 11월 최대 매출…대만 AI 공급망의 '엇갈린 신호'",
+   "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612110083",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Chip Stocks Micron, Marvell, Intel, and SanDisk Are Falling in Pre-Market Despite Strong TSMC and Broadcom Results",
+   "url": "https://www.tipranks.com/news/why-micron-marvell-intel-and-sandisk-stocks-are-falling-despite-strong-tsmc-and-broadcom-results?amp=",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Why Sandisk Stock Just Dropped",
+   "url": "https://www.fool.com/investing/2026/12/10/why-sandisk-stock-just-dropped/",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Stock Market Today, Dec. 10: Why Micron Stock Fell 4% Today Despite a Massive $35 Billion Buyback",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-today-dec-10-why-micron-stock-fell-4-today-despite-a-massive-usd35-billion-buyback/",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "美 반도체주 급락 여파…삼성전자·SK하이닉스 프리마켓서 동반 하락",
+   "url": "https://www.ziksir.com/news/articleView.html?idxno=156609",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Micron Reports Dec. 17: The Memory-Cycle Number to Watch",
+   "url": "https://fool.com/investing/2026/12/04/micron-reports-dec-17-the-memory-cycle-number-to-watch",
+   "date": "2026-12-04"
+  }
+ ],
+ "generated_at": "2026-12-11T16:08:38+09:00"
+}
