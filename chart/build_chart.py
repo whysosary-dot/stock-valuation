@@ -442,6 +442,13 @@ def build_kr():
     json.dump({"date": kospi[0][-1], "generated_at": datetime.datetime.now(KST).isoformat(timespec="seconds"), "bench": "코스피", "cards": cards,
                "stage_dist": kr_dist, "stage_summary": kr_sum},
               open(os.path.join(DATA, "groups_kr.json"), "w"), ensure_ascii=False)
+    try:  # 대시보드 머리줄용 작은 파일 (지수 종가·등락률)
+        q = {"date": kospi[0][-1]}
+        for key, nm in (("kospi", "코스피"), ("kosdaq", "코스닥")):
+            c_ = next((c for c in cards if c["name"] == nm), None)
+            if c_: q[key] = {"last": c_.get("last"), "chg": c_.get("chg")}
+        json.dump(q, open(os.path.join(DATA, "quotes_kr.json"), "w"))
+    except Exception as e: print("  quotes_kr 실패:", e)
     print(f"  groups_kr: {len(cards)} cards")
     # 스캔: 시총 1,000억 이상 & 당일 거래대금 10억 이상
     scan_univ = {tk: u for tk, u in univ.items() if u["mcap"] >= 1000 and tk in series and series[tk][4][-1] * series[tk][5][-1] >= 1e9}
@@ -537,7 +544,7 @@ def yf_download(tickers, period="3y"):
 
 def build_us():
     print("US universe …"); univ = us_universe(); print(f"  {len(univ)} stocks")
-    syms = sorted(set(list(univ.keys()) + [t for _, t, _ in US_ETFS] + [s for _, s, _ in MACRO]))
+    syms = sorted(set(list(univ.keys()) + [t for _, t, _ in US_ETFS] + [s for _, s, _ in MACRO] + ["^IXIC", "^GSPC"]))
     print(f"  download {len(syms)} …"); series = yf_download(syms); print(f"  got {len(series)}")
     # 시총: 스캔 히트 종목만 info 조회(느림) 대신 S&P 편입 자체로 규모 담보 — mcap 은 비움
     spy = series.get("SPY")
@@ -575,6 +582,13 @@ def build_us():
     for c in mcards: c.pop("_date", None)
     json.dump({"date": spy[0][-1] if spy else TODAY, "generated_at": datetime.datetime.now(KST).isoformat(timespec="seconds"), "cards": mcards},
               open(os.path.join(DATA, "groups_macro.json"), "w"), ensure_ascii=False)
+    try:  # 대시보드 머리줄용 작은 파일 (나스닥·S&P500 지수, 원/달러)
+        q = {"date": spy[0][-1] if spy else TODAY}
+        for key, sym in (("nasdaq", "^IXIC"), ("sp500", "^GSPC"), ("usdkrw", "KRW=X")):
+            if sym in series and len(series[sym][4]) > 1:
+                cc = series[sym][4]; q[key] = {"last": round(cc[-1], 2), "chg": round((cc[-1] / cc[-2] - 1) * 100, 2)}
+        json.dump(q, open(os.path.join(DATA, "quotes_us.json"), "w"))
+    except Exception as e: print("  quotes_us 실패:", e)
     print(f"  groups_us {len(cards)} · macro {len(mcards)}")
     scan_univ = {tk: u for tk, u in univ.items() if tk in series and series[tk][4][-1] * series[tk][5][-1] >= 5e6}  # 거래대금 $5M+
     hits, rs = scan_market(scan_univ, series, (spy[0], spy[4]), "US")

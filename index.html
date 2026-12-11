@@ -1630,7 +1630,9 @@ body.lsb-hide #lsb-top{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
 body.lsb-hide #lsb-rule{height:0}
 body.lsb-on .page-tabs,body.lsb-on .page-tabs.collapsed{padding-top:0}
 @media (max-width:1100px){ #lsb-top .qd{display:none} }
-@media (max-width:860px){ #lsb-top .q.fx{display:none} }
+@media (max-width:1240px){ #lsb-top .qd{display:none} #lsb-top .quotes{gap:14px} }
+@media (max-width:1000px){ #lsb-top .q.fx{display:none} }
+@media (max-width:780px){ #lsb-top .q.us{display:none} }
 @media (max-width:640px){ #lsb-top{padding:7px 12px;padding-top:calc(7px + env(safe-area-inset-top));gap:9px} #lsb-top img{height:28px;width:28px} #lsb-top .brand b{font-size:13.5px} #lsb-top .brand span{display:none} #lsb-top .quotes{display:none} #lsb-top .gh-commit-btn{margin-left:auto;padding:7px 11px;font-size:12.5px} #lsb-top .gh-settings-btn{display:none} }
 /* 본문 iframe 은 남은 높이를 정확히 채움 */
 .page > iframe{flex:1 1 auto;height:auto !important;min-height:0}
@@ -1697,11 +1699,15 @@ td input,td textarea{border-radius:3px}
   // 지수(종가): Chart 탭 데이터에서 — 좁은 화면(폰)에서는 표시하지 않으므로 받지 않음
   if(innerWidth>640) setTimeout(async()=>{ try{
     const B='https://raw.githubusercontent.com/whysosary-dot/stock-valuation/data/', t='?t='+Math.floor(Date.now()/600000);
-    const [kr,mc]=await Promise.all([fetch(B+'groups_kr.json'+t).then(r=>r.json()), fetch(B+'groups_macro.json'+t).then(r=>r.json()).catch(()=>null)]);
+    const J=u=>fetch(B+u+t).then(r=>r.ok?r.json():null).catch(()=>null);
     const f=(n,d)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
     const q=(lab,c,cls)=>c&&c.last!=null?`<span class="q ${cls||''}"><small>${lab}</small><b>${f(c.last,2)}</b><i class="${c.chg>0?'u':c.chg<0?'d':''}">${c.chg>0?'+':''}${f(c.chg,1)}%</i></span>`:'';
-    const by=(d,n)=>d&&(d.cards||[]).find(x=>x.name===n);
-    document.getElementById('lsb-quotes').innerHTML=q('KOSPI',by(kr,'코스피'))+q('KOSDAQ',by(kr,'코스닥'))+q('USD/KRW',by(mc,'원/달러'),'fx')+`<span class="qd">${kr.date||''} 종가 기준</span>`;
+    let [qk,qu]=await Promise.all([J('quotes_kr.json'),J('quotes_us.json')]);
+    if(!qk){ const kr=await J('groups_kr.json'); const by=n=>kr&&(kr.cards||[]).find(x=>x.name===n); if(kr) qk={date:kr.date,kospi:by('코스피'),kosdaq:by('코스닥')}; }   // 작은 파일이 아직 없을 때만
+    if(!qu){ const mc=await J('groups_macro.json'); const c=mc&&(mc.cards||[]).find(x=>x.name==='원/달러'); if(c) qu={date:mc.date,usdkrw:c}; }
+    qk=qk||{}; qu=qu||{};
+    const md=d=>d?d.slice(5).replace('-','/'):'';
+    document.getElementById('lsb-quotes').innerHTML=q('KOSPI',qk.kospi)+q('KOSDAQ',qk.kosdaq)+q('NASDAQ',qu.nasdaq,'us')+q('USD/KRW',qu.usdkrw,'fx')+`<span class="qd">종가 · 한국 ${md(qk.date)} · 미국 ${md(qu.date)}</span>`;
   }catch(_){} },800);
   // 아래로 스크롤하면 머리줄을 접고, 맨 위로 오면 다시 편다. 탭 안쪽(iframe 포함) 스크롤을 모두 듣는다.
   const seen=new WeakSet(); let lock=0;
