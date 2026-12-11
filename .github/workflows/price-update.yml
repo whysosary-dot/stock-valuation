@@ -36,7 +36,7 @@ jobs:
           }
           n=0
           while [ $(date +%s) -lt $DEADLINE ]; do
-            if inwin; then python3 hourly_price_update.py 2>&1 | tail -4 || true; n=$((n+1)); fi
+            if inwin; then python3 hourly_price_update.py 2>&1 | tail -4 || true; python3 quotes_update.py 2>&1 | tail -1 || true; n=$((n+1)); fi
             sleep $(( 600 - $(date -u +%s) % 600 ))
           done
           echo "갱신 ${n}회 — 다음 run 으로 넘김"

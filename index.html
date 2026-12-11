@@ -1702,12 +1702,12 @@ td input,td textarea{border-radius:3px}
     const J=u=>fetch(B+u+t).then(r=>r.ok?r.json():null).catch(()=>null);
     const f=(n,d)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
     const q=(lab,c,cls)=>c&&c.last!=null?`<span class="q ${cls||''}"><small>${lab}</small><b>${f(c.last,2)}</b><i class="${c.chg>0?'u':c.chg<0?'d':''}">${c.chg>0?'+':''}${f(c.chg,1)}%</i></span>`:'';
-    let [qk,qu]=await Promise.all([J('quotes_kr.json'),J('quotes_us.json')]);
-    if(!qk){ const kr=await J('groups_kr.json'); const by=n=>kr&&(kr.cards||[]).find(x=>x.name===n); if(kr) qk={date:kr.date,kospi:by('코스피'),kosdaq:by('코스닥')}; }   // 작은 파일이 아직 없을 때만
-    if(!qu){ const mc=await J('groups_macro.json'); const c=mc&&(mc.cards||[]).find(x=>x.name==='원/달러'); if(c) qu={date:mc.date,usdkrw:c}; }
-    qk=qk||{}; qu=qu||{};
-    const md=d=>d?d.slice(5).replace('-','/'):'';
-    document.getElementById('lsb-quotes').innerHTML=q('KOSPI',qk.kospi)+q('KOSDAQ',qk.kosdaq)+q('NASDAQ',qu.nasdaq,'us')+q('USD/KRW',qu.usdkrw,'fx')+`<span class="qd">종가 · 한국 ${md(qk.date)} · 미국 ${md(qu.date)}</span>`;
+    const md=d=>d?d.slice(5,10).replace('-','/'):'';
+    const Q=await J('quotes.json');   // 지수 4개만 담은 작은 파일 (장중 10분마다 갱신)
+    if(Q&&Q.kospi){ const hm=(Q.updated_at||'').slice(11,16);
+      document.getElementById('lsb-quotes').innerHTML=q('KOSPI',Q.kospi)+q('KOSDAQ',Q.kosdaq)+q('NASDAQ',Q.nasdaq,'us')+q('USD/KRW',Q.usdkrw,'fx')+`<span class="qd">한국 ${md(Q.kospi.date)} · 미국 ${md((Q.nasdaq||{}).date)} · ${md(Q.updated_at)} ${hm} 갱신</span>`;
+    } else { let [qk,qu]=await Promise.all([J('quotes_kr.json'),J('quotes_us.json')]); qk=qk||{}; qu=qu||{};
+      document.getElementById('lsb-quotes').innerHTML=q('KOSPI',qk.kospi)+q('KOSDAQ',qk.kosdaq)+q('NASDAQ',qu.nasdaq,'us')+q('USD/KRW',qu.usdkrw,'fx')+`<span class="qd">종가 · 한국 ${md(qk.date)} · 미국 ${md(qu.date)}</span>`; }
   }catch(_){} },800);
   // 아래로 스크롤하면 머리줄을 접고, 맨 위로 오면 다시 편다. 탭 안쪽(iframe 포함) 스크롤을 모두 듣는다.
   const seen=new WeakSet(); let lock=0;
