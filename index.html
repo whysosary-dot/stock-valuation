@@ -3336,6 +3336,14 @@ const TAB_REPOS = {
   awake:     { repo: 'whysosary-dot/awake-disclosure' },
   interest:  { repo: 'whysosary-dot/watchlist-briefing' },
   diary:     { repo: 'whysosary-dot/invest-private', path: 'sv/diary.json' },
+  // 2026-12-11 추가 — 같은 저장소 안의 탭은 폴더(path)·브랜치(sha)로 구분
+  report:    { repo: 'whysosary-dot/stock-valuation', path: 'report/data' },
+  telegram:  { repo: 'whysosary-dot/stock-valuation', path: 'telegram/data' },
+  x:         { repo: 'whysosary-dot/stock-valuation', path: 'x/data' },
+  earnboard: { repo: 'whysosary-dot/stock-valuation', path: 'earnboard/data' },
+  chart:     { srcs: [{ repo: 'whysosary-dot/stock-valuation', sha: 'data' }, { repo: 'whysosary-dot/stock-valuation', path: 'insights/chart.json' }] },  // 차트 데이터(data 브랜치) + AI 인사이트
+  sheet:     { srcs: [{ repo: 'whysosary-dot/invest-private', path: 'sv/sheets' }, { repo: 'whysosary-dot/invest-private', path: 'sv/research' }] },
+  schedule:  { repo: 'whysosary-dot/invest-private', path: 'sv/schedule.json' },
 };
 const TAB_VISIT_KEY    = 'sv_tab_lastvisit_v1';
 const TAB_COMMIT_KEY   = 'sv_tab_commit_cache_v1';
@@ -3392,8 +3400,8 @@ function markTabVisited(page) {
   if (btn) btn.classList.remove('has-update');
 }
 
-async function fetchLatestCommitISO(repo, path, forceFresh = false) {
-  const cacheKey = path ? `${repo}|${path}` : repo;
+async function fetchLatestCommitISO(repo, path, forceFresh = false, sha = null) {
+  const cacheKey = (path ? `${repo}|${path}` : repo) + (sha ? `@${sha}` : '');
   const cache = loadCommitCache();
   const cached = cache[cacheKey];
   if (!forceFresh && cached && (Date.now() - cached.fetchedAt) < COMMIT_TTL_MS) {
@@ -3402,6 +3410,7 @@ async function fetchLatestCommitISO(repo, path, forceFresh = false) {
   try {
     const qs = new URLSearchParams({ per_page: '1' });
     if (path) qs.set('path', path);
+    if (sha) qs.set('sha', sha);
     const headers = { 'Accept': 'application/vnd.github+json' };
     // 다이어리용 PAT가 있으면 인증해서 rate limit을 5000/hr로 확장
     const pat = (localStorage.getItem('sv_github_pat') || '').trim();
@@ -3432,7 +3441,8 @@ async function refreshTabUpdateDots(opts = {}) {
   const activePage = document.querySelector('.page-tab-btn.active')?.dataset.page;
   const entries = Object.entries(TAB_REPOS);
   await Promise.all(entries.map(async ([page, conf]) => {
-    const iso = conf.repos ? (await Promise.all(conf.repos.map(r => fetchLatestCommitISO(r, null, forceFresh)))).filter(Boolean).sort().pop() : await fetchLatestCommitISO(conf.repo, conf.path, forceFresh);
+    const srcs = conf.srcs || (conf.repos ? conf.repos.map(r => ({ repo: r })) : [conf]);
+    const iso = (await Promise.all(srcs.map(c => fetchLatestCommitISO(c.repo, c.path || null, forceFresh, c.sha || null)))).filter(Boolean).sort().pop();
     if (!iso) return;
     const btn = document.querySelector(`.page-tab-btn[data-page="${page}"]`);
     if (!btn) return;
@@ -7332,6 +7342,10 @@ async function ghCommitAllRun(pat) {
     } catch (e) { errs.push('Earnings 읽음: ' + e.message); }
 
     if (!errs.length) {
+      // 내가 방금 올린 커밋 때문에 내 화면에 초록불이 켜지지 않도록 방문 처리
+      try { const _m = loadVisitMap(), _t = new Date(Date.now() + 20000).toISOString();
+        ['valuation', 'diary', 'sheet', 'schedule'].forEach(k => { _m[k] = _t; const b = document.querySelector(`.page-tab-btn[data-page="${k}"]`); if (b) b.classList.remove('has-update'); });
+        saveVisitMap(_m); } catch (_) {}
       toast('✅ GitHub 커밋 완료! (밸류·일기·폴더' + (scrSynced ? '·스크리너 즐겨찾기' : '') + (schSynced ? '·일정' : '') + (ebSynced ? '·Earnings 읽음' : '') + ')', 'ok', 3500);
     } else if (errs.some(m => m.includes('401') || m.includes('403'))) {
       toast('❌ 토큰 오류 — ⚙️ 버튼에서 토큰을 확인하세요', 'err', 5000);
