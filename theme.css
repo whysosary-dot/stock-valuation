@@ -164,6 +164,12 @@ body{font-variant-numeric:tabular-nums}
 .tools input,.tools select,.bar input[type=search],.bar input[type=number],.bar select{border:1px solid var(--border) !important;background:var(--panel) !important;font-size:13px !important;min-height:34px}
 /* 7) 표 머리글 */
 thead th{background:var(--panel-2) !important;color:var(--text-dim) !important;font-size:12px !important;font-weight:700 !important}
+/* 7-1) 즐겨찾기 별 = ⭐ 하나로 (꺼짐: 회색, 켜짐: 노란 별) */
+.favbtn,.fav,.fav-toggle{font-size:0 !important;line-height:1 !important;color:transparent !important;transform:none !important}
+.favbtn::before,.fav::before,.fav-toggle::before{content:"⭐";font-size:16px;filter:grayscale(1);opacity:.32;transition:opacity .12s,filter .12s}
+.favbtn.on::before,.fav.on::before,.fav-toggle.on::before{filter:none;opacity:1}
+.fav-stat span::before,.favchip::before,.favmeta::before{content:"⭐ ";font-size:.95em}
+.favchip.on{background:#fff7e6 !important;border-color:#f59e0b !important;color:#b45309 !important}
 /* 8) 카드 */
 .card,.scard,.sv-card{border:1px solid var(--border);padding:12px 14px}
 .tag,.tg,.sv-tag{border-radius:3px !important}

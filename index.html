@@ -1644,6 +1644,10 @@ td input,td textarea{border-radius:3px}
 .insight-chip{border-radius:4px !important}
 .diary-fmt-btn{border-radius:4px !important}
 @media (max-width:700px){ .topbar{padding:8px 12px} .table-wrap{padding:8px 8px 16px} }
+/* 즐겨찾기 별 = ⭐ (다른 탭과 같은 별) */
+.star-btn{font-size:0 !important;opacity:1 !important}
+.star-btn::before{content:"⭐";font-size:14px;filter:grayscale(1);opacity:.32}
+.star-btn.active::before{filter:none;opacity:1}
 /* Diary 머리줄 제목 (폰에서는 다른 탭처럼 숨김) */
 .diary-topbar::before{content:"Diary";font-size:16px;font-weight:800;color:var(--text);margin-right:4px;align-self:center;flex:none}
 @media (max-width:640px){ .diary-topbar::before{display:none} }

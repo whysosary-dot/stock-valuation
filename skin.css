@@ -181,7 +181,9 @@ html[data-skin="screener"][data-skin] .tab-btn.tab-earn,html[data-skin="screener
 html[data-skin="screener"][data-skin] .tab-btn.tab-earn::before{content:"실적";font-size:13px;display:inline !important}
 html[data-skin="screener"][data-skin] .tab-btn.tab-value::before{content:"저PBR 실적주";font-size:13px;display:inline !important}
 html[data-skin="screener"][data-skin] .back-link{font-size:0 !important}
-html[data-skin="screener"][data-skin] .back-link::after{content:"즐겨찾기 전체";font-size:13px;font-weight:600}
+html[data-skin="screener"][data-skin] .back-link::after{content:"⭐ 즐겨찾기 전체";font-size:13px;font-weight:600}
+html[data-skin="screener"][data-skin] .tab-btn.tab-fav::before{content:"⭐ ";display:inline !important}
+html[data-skin="screener"][data-skin] .fav-toggle{font-size:0 !important}html[data-skin="screener"][data-skin] .fav-toggle::before{font-size:18px}
 /* 월 이동 화살표도 다른 탭의 날짜 이동과 같은 모양 */
 html[data-skin="calendar"][data-skin] .cal-nav{gap:6px !important;display:flex;align-items:center}
 html[data-skin="calendar"][data-skin] .cal-nav button:not(.btn-today){font-size:0 !important;width:36px !important;height:36px !important;padding:0 !important;border:1px solid var(--border-strong) !important;background:var(--panel) !important;color:var(--text) !important}

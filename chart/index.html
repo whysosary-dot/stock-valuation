@@ -179,7 +179,7 @@ body{padding:12px 14px 40px}
     <button class="chip" data-m="us">🇺🇸 미국</button>
     <span style="width:10px"></span>
     <span id="tagchips"></span>
-    <button class="chip favchip" id="favchip" title="별표한 종목만 모아 보기 (한국·미국 전체)">★ 즐겨찾기 <span class="n" id="favn">0</span></button>
+    <button class="chip favchip" id="favchip" title="별표한 종목만 모아 보기 (한국·미국 전체)">즐겨찾기 <span class="n" id="favn">0</span></button>
     <span class="hist">이력 <select id="hist"></select></span>
   </div>
   <p class="tip" id="scan-tip"></p>
@@ -499,7 +499,7 @@ function scanCard(h, opts = {}) {
   if (h.earnings) tags.push(`<span class="tg e">실적 ${h.earnings}</span>`);
   const fk = favKey(h); const isFav = !!(FAV.map[fk] && !FAV.map[fk].removed);
   el.innerHTML = `<div class="h"><span class="tk"><a href="${link(h)}" target="_blank" rel="noopener">${esc(h.mkt === 'KR' ? h.name : h.tk)}</a></span><span class="nm">${esc(h.mkt === 'KR' ? h.tk + ' · ' + (h.mkt_sub || '') : h.name)}</span><span class="px ${cls(h.chg)}">${fmtN(h.price, h.mkt)} ${fmtPct(h.chg)}</span><button class="fav${isFav ? ' on' : ''}" data-k="${esc(fk)}" title="즐겨찾기 (★ 눌러 모아 보기)">${isFav ? '★' : '☆'}</button></div>
-    ${opts.favmeta ? `<div class="favmeta">★ ${esc(opts.favmeta)}</div>` : ''}
+    ${opts.favmeta ? `<div class="favmeta">${esc(opts.favmeta)}</div>` : ''}
     <div class="desc">${esc([h.sector, h.industry].filter(Boolean).join(' · '))}${mcap ? ' · ' + mcap : ''}</div>
     ${(h.desc || DESC[h.mkt + ':' + h.tk]) ? `<div class="biz">${esc(h.desc || DESC[h.mkt + ':' + h.tk])}</div>` : ''}
     <div class="tags">${tags.join('')}</div>
@@ -519,7 +519,7 @@ function renderScan() {
   if (state.favOnly) {
     const favs = favActive().sort((a, b) => (b.updated || 0) - (a.updated || 0));
     $('#tagchips').innerHTML = '';
-    $('#scan-tip').innerHTML = `<b>★ 즐겨찾기</b> · ${favs.length}종목 (한국·미국 전체). 오늘 스캔에 다시 걸린 종목은 최신 데이터로, 아니면 별표할 때의 차트로 보여줍니다. ${favPat() ? '다른 기기와 동기화됨(invest-private)' : '이 기기에만 저장 — 메인 ⚙️ 토큰을 넣으면 기기 간 동기화'}. 별을 다시 누르면 해제.`;
+    $('#scan-tip').innerHTML = `<b>⭐ 즐겨찾기</b> · ${favs.length}종목 (한국·미국 전체). 오늘 스캔에 다시 걸린 종목은 최신 데이터로, 아니면 별표할 때의 차트로 보여줍니다. ${favPat() ? '다른 기기와 동기화됨(invest-private)' : '이 기기에만 저장 — 메인 ⚙️ 토큰을 넣으면 기기 간 동기화'}. 별을 다시 누르면 해제.`;
     if (!favs.length) { el.innerHTML = '<div class="empty">아직 별표한 종목이 없습니다. 스캔 카드 오른쪽 위 ☆ 를 누르세요.</div>'; return; }
     const sec = (title, arr) => { if (!arr.length) return; const hd = document.createElement('div'); hd.className = 'sec-h'; hd.innerHTML = `${title} <span class="s">${arr.length}개</span>`; el.appendChild(hd); const gr = document.createElement('div'); gr.className = 'sgrid'; arr.forEach(f => {
       const live = (state.data['scan_' + f.mkt.toLowerCase()] || { hits: [] }).hits.find(x => x.tk === f.tk);
