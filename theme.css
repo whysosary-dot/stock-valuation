@@ -165,7 +165,7 @@ body{font-variant-numeric:tabular-nums}
 /* 7) 표 머리글 */
 thead th{background:var(--panel-2) !important;color:var(--text-dim) !important;font-size:12px !important;font-weight:700 !important}
 /* 7-1) 즐겨찾기 별 = ⭐ 하나로 (꺼짐: 회색, 켜짐: 노란 별) */
-.favbtn,.fav,.fav-toggle{font-size:0 !important;line-height:1 !important;color:transparent !important;transform:none !important}
+.favbtn,.fav,.fav-toggle{font-size:0 !important;line-height:1 !important;color:#000 !important}
 .favbtn::before,.fav::before,.fav-toggle::before{content:"⭐";font-size:16px;filter:grayscale(1);opacity:.32;transition:opacity .12s,filter .12s}
 .favbtn.on::before,.fav.on::before,.fav-toggle.on::before{filter:none;opacity:1}
 .fav-stat span::before,.favchip::before,.favmeta::before{content:"⭐ ";font-size:.95em}
