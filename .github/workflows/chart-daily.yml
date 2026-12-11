@@ -11,6 +11,7 @@ on:
     - cron: '53 8 * * 1-5'    # 17:53 KST
     - cron: '17 10 * * 1-5'   # 19:17 KST (지연 보험)
     - cron: '29 13 * * 1-5'   # 22:29 KST (지연 보험)
+    - cron: '23 21 * * 0-4'   # 06:23 KST 다음날 (미국 마감 직후)
     - cron: '43 21 * * 0-4'   # 06:43 KST 다음날
     - cron: '53 22 * * 0-4'   # 07:53 KST
     - cron: '17 1 * * 1-5'    # 10:17 KST (지연 보험)
@@ -64,7 +65,7 @@ jobs:
           # KR: 15:30 마감 + 네이버 반영 여유 → 16:30 KST 이후 당일 기대
           # US: 16:00 ET 마감 + 여유 → 17:00 ET 이후 당일 기대 (ET = UTC-4/-5; 보수적으로 -5)
           exp_kr = expected(9, 16, 30)
-          exp_us = expected(-5, 17, 0)
+          exp_us = expected(-5, 16, 20)   # 마감 20분 뒤부터 당일 기대 (06:20 KST 겨울)
           need = []
           if meta.get("kr_date", "") < exp_kr: need.append("kr")
           if meta.get("us_date", "") < exp_us: need.append("us")
