@@ -1686,8 +1686,8 @@ td input,td textarea{border-radius:3px}
 </style>
 <script id="desk-skin-js">
 /* 브랜드 머리줄 만들기 + 스크롤하면 접기 (이 블록을 지우면 버튼은 원래 탭 줄에 그대로 남음) */
-(function(){ try{
-  const nav=document.getElementById('page-tabs-nav'); if(!nav) return;
+(function lsbInit(){ try{
+  const nav=document.getElementById('page-tabs-nav'); if(!nav){ document.addEventListener('DOMContentLoaded',lsbInit,{once:true}); return; }
   const top=document.createElement('div'); top.id='lsb-top';
   top.innerHTML='<img src="logo-leesongberg.png?v=1" alt="Leesongberg"><div class="brand"><b>LEESONGBERG</b><span>Invest Desk</span></div><div class="quotes" id="lsb-quotes"></div>';
   const rule=document.createElement('div'); rule.id='lsb-rule';
