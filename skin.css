@@ -185,6 +185,8 @@ html[data-skin="calendar"][data-skin] .cal-nav button:not(.btn-today)::before{co
 html[data-skin="calendar"][data-skin] .cal-nav .ml + button::before{content:"▶"}
 html[data-skin="calendar"][data-skin] .cal-nav .ml{font-size:15px !important;font-weight:700 !important;height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;min-width:120px;border:1px solid var(--border-strong);border-radius:4px;background:var(--panel)}
 html[data-skin="calendar"][data-skin] .cal-nav .btn-today{height:36px !important;font-size:13px !important;font-weight:600 !important}
+html[data-skin="calendar"][data-skin] .cal-nav button:not(.btn-today)::before{font-weight:400 !important}
+html[data-skin="screener"][data-skin] button.date-nav-btn{font-weight:400 !important;font-size:11px !important}
 html[data-skin="screener"][data-skin] .date-nav{margin:0 !important}
 @media (max-width:640px){ html[data-skin="dart"][data-skin] header h1,html[data-skin="dart"][data-skin] header .btn{white-space:nowrap !important} }
 /* 필터(접힌 사이드바) 숨김 — 2026-12-11 요청 */
@@ -241,7 +243,7 @@ html[data-skin="screener"][data-skin] .date-nav{gap:6px !important;flex-wrap:now
 @media (min-width:700px){
   html[data-skin="calendar"][data-skin] .content{padding:4px 16px 10px !important;display:flex !important;flex-direction:column !important;min-height:0 !important}
   html[data-skin="calendar"][data-skin] .content > *{flex:none}
-  html[data-skin="calendar"][data-skin] .cal-grid{flex:1 0 auto !important;min-height:calc(100% - 2px);grid-template-columns:repeat(7,minmax(0,1fr)) !important;grid-template-rows:auto !important;grid-auto-rows:minmax(92px,1fr) !important;gap:4px !important;width:100% !important}
+  html[data-skin="calendar"][data-skin] .cal-grid{flex:none !important;height:100% !important;min-height:500px;grid-template-columns:repeat(7,minmax(0,1fr)) !important;grid-template-rows:auto !important;grid-auto-rows:minmax(92px,1fr) !important;gap:4px !important;width:100% !important}
   html[data-skin="calendar"][data-skin] .cal-grid .day-cell{min-height:0 !important;min-width:0 !important;overflow:hidden !important}
   html[data-skin="calendar"][data-skin] .cal-grid .de{font-size:11px !important}
 }
