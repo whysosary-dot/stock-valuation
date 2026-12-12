@@ -237,6 +237,14 @@ html[data-skin="screener"][data-skin] .topbar{position:static !important}
 @media (max-width:900px){ html[data-skin="screener"][data-skin] .date-nav::after{display:none} }
 html[data-skin="screener"][data-skin] .topbar{padding-top:10px !important}
 html[data-skin="screener"][data-skin] .date-nav{gap:6px !important;flex-wrap:nowrap !important}
+/* Calendar 달력: 화면 폭·높이에 맞춰 7열·주 단위 칸이 한 화면에 들어오게 (폰 제외) */
+@media (min-width:700px){
+  html[data-skin="calendar"][data-skin] .content{padding:4px 16px 10px !important;display:flex !important;flex-direction:column !important;min-height:0 !important}
+  html[data-skin="calendar"][data-skin] .content > *{flex:none}
+  html[data-skin="calendar"][data-skin] .cal-grid{flex:1 0 auto !important;min-height:calc(100% - 2px);grid-template-columns:repeat(7,minmax(0,1fr)) !important;grid-template-rows:auto !important;grid-auto-rows:minmax(92px,1fr) !important;gap:4px !important;width:100% !important}
+  html[data-skin="calendar"][data-skin] .cal-grid .day-cell{min-height:0 !important;min-width:0 !important;overflow:hidden !important}
+  html[data-skin="calendar"][data-skin] .cal-grid .de{font-size:11px !important}
+}
 /* Calendar 머리줄 좌표도 같은 자리·크기 */
 html[data-skin="calendar"][data-skin] .header{gap:6px !important;padding:10px 16px !important;align-items:center !important}
 html[data-skin="calendar"][data-skin] .header::before{min-width:96px;margin-right:4px !important;display:inline-block}
