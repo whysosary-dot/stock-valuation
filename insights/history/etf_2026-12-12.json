@@ -1,0 +1,121 @@
+{
+ "tab": "etf",
+ "date": "2026-12-12",
+ "as_of": "데이터 기준 2026-12-05 03:22 KST (데이터 미갱신 — 이번 주 FOMC·CPI 미반영)",
+ "headline": "[데이터 미갱신] 美 인허가법·양자암호 경고가 전력·보안 올리고 코인 끌어내렸다",
+ "insights": [
+  {
+   "title": "전력/인프라 급등의 직접 원인은 美 인허가 개혁법(BAAJA)이다",
+   "body": "미 하원이 12월 1일 BAAJA를 찬성 249·반대 176으로 통과시켰고 12월 3일 대통령 서명으로 제정됐다. 인허가 소송 기한을 6년에서 150일로 줄이고, 주정부가 1년 내 결정하지 않으면 FERC가 송전선을 직접 승인하도록 해 변압기·배전 설비 발주 병목 해소 기대가 국내 전력기기주로 번졌다(12/2 KODEX AI전력핵심설비·HANARO 전력설비투자 각 +7.12%). 다만 전력/인프라 섹터는 3개월 -18.8%였던 만큼 이번 주 +15.9%는 낙폭 회복 성격이 크고, 원자력은 체코 사태 이후 증권가 목표배수 하향으로 1개월 -0.3%에 그쳐 전력기기와 온도차가 있다.",
+   "tags": [
+    "전력/인프라",
+    "원자력",
+    "정책"
+   ],
+   "kind": "mixed"
+  },
+  {
+   "title": "NSA 양자암호 경고 하나가 수혜(보안·양자)와 피해(비트코인)를 갈랐다",
+   "body": "NSA가 12월 2일 국가안보 시스템의 양자내성암호(PQC) 전환을 즉시 가속하라고 권고하자 사이버보안·양자 종목이 동반 급등했고(BUG 1주 +17.6%, SOL 미국양자컴퓨팅TOP10 +19.6%), 같은 이유로 암호 체계 신뢰 우려가 비트코인을 강타했다. 비트코인은 12월 3일 하루 -13.66%로 FTX 사태 이후 최대 낙폭을 냈고 미국 현물 ETF에서 주간 18억달러가 빠졌다(IBIT 1주 -18.6%, 52주 위치 0). 해킹이 아니라 '경고'가 촉발한 매도였고 파생 레버리지 청산이 낙폭을 키웠다는 분석이 나온다.",
+   "tags": [
+    "사이버보안",
+    "양자컴퓨팅",
+    "코인"
+   ],
+   "kind": "news"
+  },
+  {
+   "title": "주가 반등에도 크로스에셋은 '위험회피' — 연준 인상 국면이 배경이다",
+   "body": "주식형 ETF 평균이 +2.9% 오른 주에도 위험선호 스프레드는 1주 -3.35%p·1개월 -10.66%p로 방어 바스켓 우위가 이어졌다. 달러(UUP)는 52주 위치 100으로 고점, 장기국채(TLT)는 1주 -0.9%로 금리 상승 쪽이고, 하이일드(HYG) 52주 위치 24로 신용도 개선 신호가 없다. 시장은 데이터 기준일에 이미 12월 인상을 반영하고 있었으며(CME 인상 확률 94.6%), 연준은 실제로 12월 9일 4.00~4.25%로 인상하고 2027년 말 점도표를 4.6%로 올렸다 — 이 결정은 이번 데이터에 반영되지 않았다.",
+   "tags": [
+    "크로스에셋",
+    "금리",
+    "달러"
+   ],
+   "kind": "mixed"
+  },
+  {
+   "title": "가격은 올랐는데 국내 투자자는 반등을 '정리·헤지' 기회로 썼다",
+   "body": "코스피200 ETF가 1주 +7.3% 오른 주에 국내 업종/테마 -4,055억, 레버리지 -2,381억, 반도체 -1,798억이 빠졌고, 인버스(+2,687억)·대기자금(+2,869억)·미국 지수(+6,183억)로 돈이 이동했다. 6거래일 연속 반등 뒤 12월 4일 오픈AI 매출 목표 미달 보도로 코스피가 -5.01% 급락하며 매도 사이드카가 발동된 것이 인버스 유입과 반도체 유출의 배경으로 보인다. 코스닥150 현물에는 +2,751억이 들어왔지만 코스닥150 레버리지는 -1,120억으로, 방향성 베팅보다 노출 축소 쪽 흐름이다.",
+   "tags": [
+    "자금흐름",
+    "인버스",
+    "반도체"
+   ],
+   "kind": "mixed"
+  },
+  {
+   "title": "이번 주 상위는 '1년 낙오자'의 반등, 구조적 강세는 방어·실물 인프라 묶음이다",
+   "body": "1주 상위의 원자력·양자·200중공업·전력 ETF는 1년 또는 3개월 수익률이 마이너스인 저점 반등 그룹이라 추세 전환보다는 정책·뉴스 촉매형 반등에 가깝다. 반대로 4기간 모두 플러스인 구조적 강세는 사이버보안·바이오(IBB·XBI)·유틸리티(XLU)·글로벌 인프라(IGF)·운송으로, 52주 고점권(XLP·PPH·VHT)과 함께 방어·현금흐름형 자산이다. 구조적 약세는 중국 인터넷(KWEB·MCHI)·소셜미디어·K콘텐츠·2차전지로, 성장 기대가 꺾인 소비·플랫폼 테마가 묶여 있다.",
+   "tags": [
+    "구조",
+    "로테이션"
+   ],
+   "kind": "data"
+  }
+ ],
+ "watch": [
+  "다음 갱신 데이터에 처음 반영될 12/9 FOMC 인상(4.00~4.25%)·2027 점도표 4.6%와 11월 CPI·브로드컴 실적에 대한 반응 — 위험선호 스프레드가 플러스로 돌아서는지",
+  "오픈AI 매출 둔화 보도 이후 AI 반도체 변동성 — 반도체 ETF 자금 유출(-1,798억)이 이어지는지",
+  "BAAJA 후속 절차: 연방기관 180일 내 규정 정비, FERC 90일 내 송전요금 정책 수정 — 전력 ETF 반등의 실적 근거로 이어지는지",
+  "12/18(금) 미국 분기 선물·옵션 동시 만기와 연방정부 임시예산 만료에 따른 셧다운 재발 우려"
+ ],
+ "sources": [
+  {
+   "title": "전력기기주 美법안 통과에 급등",
+   "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=493096",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "BAAJA 제정 — 트럼프 대통령 서명(시대일보)",
+   "url": "https://www.sidae.com/article/2026120412000144564",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "\"내 계좌만 -17% 주르륵\"...다른 AI전력 ETF '수익률 40%' 찍을 때...왜[ETFvsETF]",
+   "url": "https://www.mt.co.kr/article/2026120914261344872",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "CrowdStrike, Cloudflare and Palo Alto surge after NSA security warning",
+   "url": "https://coincentral.com/crowdstrike-cloudflare-and-palo-alto-surge-after-nsa-security-warning/",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Bitcoin fell 22% in a week, has it found a floor?",
+   "url": "https://crypto.news/bitcoin-22-percent-selloff-dwf-labs/",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Bitcoin falls 13.66%, its biggest one-day drop since FTX",
+   "url": "https://cryptonews.net/news/bitcoin/33844623/",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "A 94.6% hike probability sets the stage for the Fed and CPI",
+   "url": "https://www.cmegroup.com/videos/2026/12/04/a-94-6-hike-probability-sets-the-stage-for-the-fed-and-cpi-12-.hideRightRail.hideHeader.hideSubnav.hideFooter.hideAddThisExt.html",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Fed raises rates by 0.25% to 4–4.25%, projects two more hikes in 2027",
+   "url": "https://stockanalysis.com/news/fed-raises-rates-december-2026/",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "[12/7] 개장 전 뉴스 체크포인트",
+   "url": "https://alphasquare.co.kr/home/insight/posts/2f44ab5a-7d22-4ca9-840e-cef4d77f9b51",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "BAAJA 제정 완료, 공급망엔 속도를! 수요엔 비용을!(DS투자증권)",
+   "url": "https://file.alphasquare.co.kr/media/pdfs/market-report/%EC%97%90%EB%84%88%EC%A7%80BAAJA20261207DS%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C.pdf",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "12월 FOMC에 주목해야 할 한 주(KB Think)",
+   "url": "https://kbthink.com/investment/trend/weekly/261207.html",
+   "date": "2026-12-07"
+  }
+ ],
+ "generated_at": "2026-12-12T10:10:51+09:00"
+}
