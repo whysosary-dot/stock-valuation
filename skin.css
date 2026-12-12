@@ -239,6 +239,8 @@ html[data-skin="screener"][data-skin] .topbar{position:static !important}
 @media (max-width:900px){ html[data-skin="screener"][data-skin] .date-nav::after{display:none} }
 html[data-skin="screener"][data-skin] .topbar{padding-top:10px !important}
 html[data-skin="screener"][data-skin] .date-nav{gap:6px !important;flex-wrap:nowrap !important}
+/* 본문 배율 1.08 때문에 100vh 가 화면보다 8% 길어지던 것 보정 (아래가 잘리던 원인) */
+html[data-skin="calendar"][data-skin] .app{height:calc(100vh / 1.08) !important;height:calc(100dvh / 1.08) !important}
 /* Calendar 달력: 화면 폭·높이에 맞춰 7열·주 단위 칸이 한 화면에 들어오게 (폰 제외) */
 @media (min-width:700px){
   html[data-skin="calendar"][data-skin] .content{padding:4px 16px 10px !important;display:flex !important;flex-direction:column !important;min-height:0 !important}
