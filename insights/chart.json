@@ -1,7 +1,7 @@
 {
  "tab": "chart",
- "date": "2026-12-14",
- "as_of": "한국 2026-12-14 · 미국 2026-12-11 종가 기준",
+ "date": "2026-12-15",
+ "as_of": "한국 2026-12-14 · 미국 2026-12-14 종가 기준",
  "sections": {
   "kr": {
    "headline": "5% 급락 뒤 기술적 반등 — 일▲·주▼·월▼, 4단계 하락 추세 속 되돌림",
@@ -76,134 +76,120 @@
    ]
   },
   "us": {
-   "headline": "연준 인상+AI 자금 우려에 2주 연속 하락 — 일 반등·주▼·월▼, 4단계 진입",
+   "headline": "일·주·월 모두 하락 추세 — 반도체발 매도 재개, 방어 섹터만 생존",
    "insights": [
     {
-     "title": "주간 하락의 원인: 연준 2027년 추가 인상 시사와 AI 금융 스트레스의 결합",
-     "body": "연준은 9일 기준금리를 4.00~4.25%로 25bp 올렸고 점도표상 2027년 말 금리 중간값을 4.6%로 높였다. 10일에는 엔비디아 투자처 엔스케일의 데이터센터 건설 중단이 겹쳐 S&P 500이 2.9% 급락했고 11개 섹터가 모두 1.5% 이상 떨어졌다. 금리 경로와 AI 캐펙스 자금조달이 같은 문제로 묶이면서 S&P 500은 4단계 1주째로 넘어갔다.",
+     "title": "반도체·AI 인프라가 다시 지수를 끌어내렸다",
+     "body": "월요일 하락은 반도체와 AI 인프라 종목이 주도했고, 주요 지수는 1주 최저로 밀렸다. 보도에 따르면 샌디스크가 11% 넘게, 마이크론이 7% 넘게 내리며 메모리 쪽 낙폭이 컸다. 지난주 금요일 반도체 반등이 하루 만에 되돌려진 셈이어서, 일·주·월 세 축이 모두 아래를 향하는 '추세' 국면이 유지됐다.",
      "tags": [
-      "연준",
-      "AI캐펙스",
+      "반도체",
+      "AI"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "지수는 4단계, 동일가중은 3단계 — 대형 기술주에 집중된 하락",
+     "body": "S&P 500·나스닥100·러셀2000이 모두 와인스타인 4단계인 반면 동일가중 지수는 아직 3단계이고 30주선과의 거리도 훨씬 가깝다. 하락의 무게가 시가총액 상위 기술주에 실려 있다는 뜻이다. 다만 S&P 1500 종목 중 4단계 비중이 4주 사이 41%에서 48%로 늘어, 약세가 대형주에서 종목 전반으로 번지는 중이다.",
+     "tags": [
+      "시장 폭",
       "와인스타인"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "금요일 반등은 유가 급락 덕 — 나스닥 주도, 동일가중은 약세",
-     "body": "11일 반등은 하원의 이란 전쟁 제한 결의안 통과와 네타냐후 실각으로 유가가 급락하고 국채금리가 내려간 영향이었다. 나스닥 100과 반도체가 반등을 주도했지만 동일가중 S&P 500과 러셀2000은 내려 반등 폭이 좁았다. 다만 3개월로 보면 동일가중이 시총가중보다 훨씬 덜 빠져 하락의 중심은 대형 기술주이며, 동일가중은 아직 3단계(천정권)에 머물러 있다.",
-     "tags": [
-      "시장폭",
-      "동일가중",
-      "유가"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "주도 섹터: 금리·AI에서 먼 방어·이익 가시성 섹터",
-     "body": "사이버보안·헬스케어·필수소비재·바이오·인도가 주·월 추세 위 + 상대강세 그룹이다. 사이버보안은 월간 강세지만 이번 주 낙폭이 커 '월간 강세 속 주간 꺾임'이며, 헬스케어·필수소비재는 금리 인상기에 이익 안정성이 부각된 방어적 성격이다. 커뮤니케이션은 4단계에서 1단계로 바뀌고 주·월 뱃지가 동시에 ▲로 바뀌어 가장 뚜렷한 개선을 보였다.",
-     "tags": [
-      "섹터로테이션",
-      "뱃지변경"
      ],
      "kind": "data"
     },
     {
-     "title": "단계 악화가 넓게 퍼짐 — 반등 초기는 방산·리츠뿐",
-     "body": "이번 주 경기소비재·리츠·유틸리티·소재가 1단계에서 4단계로, 금융·소프트웨어·운송·에너지가 2단계에서 3단계로 밀렸다. S&P 1500 종목 중 4단계 비중이 4주 사이 31%에서 46%로 늘어 종목 단위 약세가 확산 중이다. 50일선 위·30주선 아래인 반등 초기 섹터는 방산·리츠 두 개뿐이며, 에너지는 유가 급락으로 주·월 뱃지가 동시에 ▼로 돌아섰다.",
+     "title": "주도 후보는 방어·비(非)AI — 사이버보안·헬스케어·필수소비재",
+     "body": "주·월 추세 위에서 상대강세를 유지하는 섹터는 사이버보안·인도·헬스케어·필수소비재·바이오 5개뿐이다. 경기 방어 성격이거나 AI 설비투자 사이클과 거리가 있는 업종이라는 공통점이 있어, 공격적 순환매라기보다 피난처 수급으로 읽힌다. 필수소비재가 이날 일간 뱃지를 잃은 점은 방어 섹터마저 단기 매물을 받기 시작했다는 신호다.",
      "tags": [
-      "와인스타인",
-      "에너지"
+      "주도 섹터",
+      "방어주"
+     ],
+     "kind": "data"
+    },
+    {
+     "title": "뱃지 악화: 커뮤니케이션·금융·소프트웨어·소매",
+     "body": "커뮤니케이션은 이번 주 1단계에서 4단계로 바로 내려앉으며 주·월 뱃지를 동시에 잃었고, 금융·소프트웨어·소매는 월간 뱃지를 잃었다. 개별 섹터 재료는 확인되지 않았고(원인 미확인), 지수 전반의 매도에 동반된 것으로 보인다. 반등 초기 후보(50일선 위·30주선 아래)는 리츠·방산·커뮤니케이션인데, 커뮤니케이션은 단계가 악화돼 신뢰도가 낮다.",
+     "tags": [
+      "뱃지 변경",
+      "반등 초기"
      ],
      "kind": "data"
     }
    ],
    "watch": [
-    "상원의 이란 전쟁권한 결의안 처리 — 지난 11월엔 부결",
-    "2027년 추가 인상 시사 이후 10년물 금리 방향",
-    "AI 데이터센터 자금조달 차질 사례가 늘어나는지",
-    "동일가중 S&P 500이 30주선을 지키는지(3단계 1주째)"
+    "반도체(SMH)가 지난주 저점을 지키는지 — 이탈 시 4단계 하락 가속",
+    "동일가중 지수의 30주선 회복 여부(3단계 → 4단계 전환 갈림길)",
+    "30주선 위 섹터 수가 5개에서 늘어나는지 — 추세 전환의 최소 조건",
+    "17일 ECB 회의(시장은 25bp 인상을 99% 반영)와 금리 반응"
    ],
    "sources": [
     {
-     "title": "US Stocks Slide as Fed Tightening and AI Financing Strains Collide (TMGM)",
-     "url": "https://www.tmgm.com/en/analysis/market-insight/fed-rate-hike-ai-financing-us-stock-selloff",
-     "date": "2026-12-11"
+     "title": "Stocks Settle Sharply Lower as Tech Weakness Weighs",
+     "url": "https://nasdaq.com/articles/stocks-settle-sharply-lower-tech-weakness-weighs",
+     "date": "2026-12-14"
     },
     {
-     "title": "How major US stock indexes fared Friday 12/11/2026",
-     "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/",
-     "date": "2026-12-11"
-    },
-    {
-     "title": "Fed raises interest rates as inflation persists (MarketPulse)",
-     "url": "https://marketpulse.com/markets/fed-raises-interest-rates-as-inflation-persists",
-     "date": "2026-12-11"
-    },
-    {
-     "title": "Oil falls after US House vote to curb Iran war, Netanyahu ouster (Reuters)",
-     "url": "https://srnnews.com/oil-falls-after-us-house-vote-to-curb-iran-war-netanyahu-ouster/",
-     "date": "2026-12-11"
+     "title": "너무 떨어졌나…반도체주 반등에 나스닥 1.09%↑[뉴욕마감]",
+     "url": "https://news.mtn.co.kr/article/2026121206444323638",
+     "date": "2026-12-12"
     }
    ]
   },
   "macro": {
-   "headline": "유가 지정학 프리미엄 소멸·달러 강세 — 월간 위험회피 지속, 일간만 완화",
+   "headline": "달러 강세·구리 약세·VIX 상승 — 일·주·월 모두 위험회피",
    "insights": [
     {
-     "title": "원유 급락의 이유: 전쟁 프리미엄 소멸 + 수요 둔화",
-     "body": "하원의 이란 전쟁 제한 결의안 통과와 이스라엘 총리 교체로 지정학 프리미엄이 빠지며 유가가 8월 이후 최저로 떨어졌다. IEA도 4분기 수요 둔화를 지적했다. 원유는 일·주·월 모두 ▼이고 30주선 아래라 하루 급락이 아니라 3개월째 이어진 하락 추세의 연장이다. 결의안은 구속력이 없고 상원 통과가 불확실해 프리미엄이 되돌아올 여지도 남아 있다.",
-     "tags": [
-      "원유",
-      "지정학",
-      "IEA"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "달러↑·구리↓·금↓·코인↓ — 긴축형 위험회피 조합",
-     "body": "달러 인덱스는 일·주·월 ▲로 52주 고점 근처이고 미 10년물 금리도 30주선 위다. 반면 구리·금·은·비트코인은 모두 월간 ▼로, 금까지 함께 약한 것은 안전자산 선호가 아니라 연준 추가 인상 전망에 따른 달러·실질금리 부담이 자산 전반을 누르고 있음을 뜻한다. VIX는 하루 급락했지만 1개월·3개월 기준으로는 크게 올라 있어 변동성 국면이 끝났다고 보기 어렵다.",
+     "title": "강달러가 원자재의 가장 큰 역풍",
+     "body": "달러 인덱스는 일·주·월 모두 상승 추세이고 52주 고점에 있다. 삭소은행은 매파적 연준과 유동성 확보 수요가 달러를 밀어 올리면서 금속을 중심으로 원자재 전반의 주된 역풍이 되고 있다고 진단했다. 금·은·구리·알루미늄이 일·주·월 모두 하락인 것과 맞아떨어진다.",
      "tags": [
       "달러",
-      "금리",
-      "크로스에셋"
+      "원자재"
      ],
      "kind": "mixed"
     },
     {
-     "title": "천연가스만 구조적 강세, 원/달러는 3개월 원화 강세 쪽",
-     "body": "천연가스는 일·주·월이 모두 ▲인 유일한 원자재로 원유와 반대로 움직였다(원인 미확인 — 계절 수요 외 별도 보도 확인 못 함). 원/달러 카드는 30주선 아래로 3개월 기준 원화가 다소 강한 쪽이지만, 한국은행 집계상 올해 외국인 주식자금 순유출이 역대 최대여서 환율이 주식 수급을 대변하지 못하는 상태다.",
+     "title": "금이 안전자산 역할을 못 하는 국면",
+     "body": "주식과 금·비트코인이 함께 내리고 VIX와 달러만 오르는 조합은, 헤지 자산 선호가 아니라 현금(달러) 선호가 지배하는 전형적인 유동성 위축 구도다. 금은 실질금리와 달러에 눌려 30주선 아래에 머물고 있다. 반면 장기국채 ETF는 1개월 기준 올라, 안전자산 수요가 금이 아닌 국채로 향하고 있다.",
      "tags": [
-      "천연가스",
-      "원달러"
+      "금",
+      "VIX",
+      "국채"
      ],
      "kind": "mixed"
+    },
+    {
+     "title": "유가 하락은 물가 부담을 덜지만 경기 신호는 약하다",
+     "body": "WTI·브렌트는 일·주·월 하락 추세이며 지난주에도 큰 폭으로 밀렸다. 유가 하락은 장기 금리 부담을 덜어주는 요인으로 보도됐으나, 구리·알루미늄 동반 약세와 겹치면 수요 둔화 우려로도 읽힌다. 이날 알루미늄 급락과 옥수수 급등의 개별 원인은 확인되지 않았다(원인 미확인). 천연가스만 날씨 수요로 독자 강세다.",
+     "tags": [
+      "유가",
+      "구리",
+      "천연가스"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "원/달러는 강달러 속에서도 30주선 아래",
+     "body": "달러 인덱스가 오르는데도 원/달러는 일·주·월 모두 하락 방향이고 30주선 아래에 있다. 유로 약세가 달러 인덱스 상승을 주도하고 원화는 상대적으로 버티는 구도다. 다만 한국 ETF(EWY)와 반도체 약세가 이어지면 외국인 수급을 통해 방향이 바뀔 수 있다.",
+     "tags": [
+      "원/달러"
+     ],
+     "kind": "data"
     }
    ],
    "watch": [
-    "상원 표결·호르무즈 해협 통항 — 유가 프리미엄 재유입 여부",
-    "달러 인덱스 52주 고점 돌파 여부",
-    "VIX가 30주선 아래로 내려오는지",
-    "구리 반등 없이 주가만 반등하는지(경기 확인 부재)"
+    "달러 인덱스의 고점 경신 지속 여부 — 꺾여야 금속·신흥국 반등 여건",
+    "미 10년물 금리가 30주선 위를 유지하는지와 장기국채 ETF 반등 지속",
+    "VIX 추가 상승 시 하이일드(HYG) 동반 약세 여부",
+    "구리의 30주선 회복 — 경기 둔화 신호 해소 조건"
    ],
    "sources": [
     {
-     "title": "Oil Falls After US House Vote Indicates Potential Iran War De-Escalation — IEA Sees Demand Declining In Q4",
-     "url": "https://stocktwits.com/news-articles/markets/equity/oil-falls-after-us-house-vote-indicates-potential-iran-war-de-escalation-iea-sees-demand-declining-in-q4/cN58Ba5R9yi",
+     "title": "Commodities weekly: Hawkish Fed, thinning liquidity and the search for peak dollar",
+     "url": "https://www.home.saxo/en-gb/content/articles/commodities/commodities-weekly-hawkish-fed-thinning-liquidity-and-the-search-for-peak-dollar-11122026",
      "date": "2026-12-11"
     },
     {
-     "title": "Oil dips as US House votes again to curb Iran war, but the Senate is the real test",
-     "url": "https://investinglive.com/commodities/oil-dips-as-us-house-votes-again-to-curb-iran-war-but-the-senate-is-the-real-test/",
-     "date": "2026-12-11"
-    },
-    {
-     "title": "Fed Hikes to 4%-4.25% in a 12-0 Vote; 2027 Dot Rises to 4.6%",
-     "url": "https://fourweekmba.com/ai-fed-hikes-to-4-4-25-in-a-12-0-vote-2027-dot-rises-to-4-6/",
-     "date": "2026-12-09"
-    },
-    {
-     "title": "코스피 또 5%대 급락…AI 투자 불안에 외국인 '팔자'",
-     "url": "https://www.nocutnews.co.kr/news/6620628",
+     "title": "investingLive Americas FX news wrap 11 Dec: Fed talks hikes as oil slides 6%",
+     "url": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-11-dec-it-s-a-wrap-fed-talks-hikes-as-oil-slides-6/",
      "date": "2026-12-11"
     }
    ]
@@ -270,62 +256,60 @@
    ]
   },
   "scan_us": {
-   "headline": "급락 주간에 포착 9건 — 유가 수혜·개별 재료만 살아남아",
+   "headline": "포착 3건뿐 — 약세장에서 신호 급감, 섹터 쏠림 없는 개별 재료",
    "insights": [
     {
-     "title": "포착 가뭄 자체가 신호",
-     "body": "유니버스 1,494개(S&P 1500 수준) 가운데 9건만 포착돼 신고가·RS 선두가 각 1건에 그쳤다. S&P 1500 종목의 4단계 비중이 46%로 늘어난 시장에서 신고가 종목이 사라진 것은 지수 약세가 종목 단위로 넓게 퍼졌다는 뜻이다. 데이터 품질 이상은 보이지 않으며 표본 감소는 시장 상태를 반영한 것이다.",
+     "title": "히트 3건은 시장 폭 위축의 반영",
+     "body": "유니버스 1,493개 중 포착이 3건에 그쳤다. 유니버스 수는 정상 범위로 보여 데이터 누락보다는 지수·섹터 전반이 4단계인 약세장에서 신고가·돌파 신호 자체가 드물어진 결과로 해석된다. 세 종목이 보험·수도 유틸리티·반도체로 흩어져 있어 섹터 수급이 아닌 개별 재료 성격이다.",
      "tags": [
-      "시장폭",
-      "데이터품질"
+      "데이터 품질",
+      "시장 폭"
      ],
      "kind": "data"
     },
     {
-     "title": "산업재 쏠림은 유가 하락 수혜 — 항공",
-     "body": "유나이티드항공의 200일선 돌파는 유가 급락에 항공주가 반응한 결과로 한국 항공주 신고가와 같은 재료다. Owens Corning은 행동주의 펀드의 매각 요구로 급등한 뒤 3회 연속 포착돼 섹터 흐름보다 개별 이벤트 성격이다. Chewy도 주간 급등 기사 외 섹터 동반 움직임은 없어 개별 재료로 분류한다.",
+     "title": "래티스 — 반도체 급락일에 역행한 RS 선두",
+     "body": "반도체 섹터가 크게 밀린 날 래티스는 거래량을 동반해 올랐고, RS 90 이상·200일선 위 조건을 유일하게 충족했다. 이달 초에도 회사 고유 재료 없이 급등한 바 있으며, 이날 상승의 직접 사유는 확인되지 않았다(원인 미확인). 섹터가 4단계인 상황에서의 개별 강세는 지속성 확인이 필요하다.",
      "tags": [
-      "항공",
-      "개별재료",
-      "반복포착"
-     ],
-     "kind": "news"
-    },
-    {
-     "title": "RS 선두는 헬스케어 1건 — 방어 섹터 강세와 일치",
-     "body": "유일한 RS 90↑ 종목인 Alkermes는 3개월간 10% 넘게 오른 제약주로, 헬스케어 섹터가 주·월 추세 위에 있는 것과 같은 방향이다. 수도 유틸리티(AWR) 신고가도 배당 방어주 선호와 맞닿아 있다. 공격적 성장주가 아닌 방어주에서만 리더가 나오는 것은 위험회피 국면의 전형적 패턴이다.",
-     "tags": [
-      "헬스케어",
-      "방어주"
+      "LSCC",
+      "RS 선두"
      ],
      "kind": "mixed"
+    },
+    {
+     "title": "브라이트하우스 — 급락 뒤 갭 반등, 추세 신호는 아님",
+     "body": "52주 고점 대비 절반 이하에서 나온 갭상승으로, 지난주 생명보험주 동반 급락 이후의 기술적 반등 성격이 짙다. 이날 반등의 개별 사유는 확인되지 않았다(원인 미확인). RS가 최하위권이어서 바닥 반등형으로만 분류된다.",
+     "tags": [
+      "BHF",
+      "바닥 반등"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "아메리칸 스테이츠 워터 — 방어주 신고가 반복 등장",
+     "body": "최근 5회 스캔 중 2회 등장한 지속 신호다. 수도 유틸리티의 신고가는 us 섹션의 방어 섹터 선호와 같은 맥락이며, 개별 재료보다 피난처 수급으로 읽힌다.",
+     "tags": [
+      "AWR",
+      "방어주"
+     ],
+     "kind": "data"
     }
    ],
    "watch": [
-    "신고가 종목 수가 다시 늘어나는지 — 바닥 확인 신호",
-    "항공주 200일선 돌파가 유가 반등에도 유지되는지",
-    "Owens Corning 매각 절차 진행"
+    "포착 건수가 두 자릿수로 회복되는지 — 시장 폭 개선의 선행 신호",
+    "래티스가 반도체 약세 속에서도 200일선 위·RS를 유지하는지",
+    "방어주(유틸리티·필수소비재) 신고가가 계속 스캔에 잡히는지"
    ],
    "sources": [
     {
-     "title": "Delta Stock And Other Airlines to Watch as Oil Prices Ease",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/delta-stock-other-airlines-watch-231105687.html",
-     "date": "2026-12-11"
+     "title": "MetLife Sinks 8%, Brighthouse Down 12% as Life Insurers Sell Off Together",
+     "url": "https://www.tikr.com/blog/metlife-sinks-8-brighthouse-down-12-as-life-insurers-sell-off-together?ref=yahoofinance&tlnk=yf-261210-p4pf35cg",
+     "date": "2026-12-10"
     },
     {
-     "title": "Owens Corning Stock Pops 9.5% as an Activist Pushes a Sale",
-     "url": "https://247wallst.com/investing/2026/12/09/owens-corning-stock-pops-9-5-as-an-activist-pushes-a-sale/",
-     "date": "2026-12-09"
-    },
-    {
-     "title": "Why Chewy Stock Surged This Week",
-     "url": "https://www.fool.com/coverage/market-movers/2026/12/11/why-chewy-stock-surged-this-week/",
-     "date": "2026-12-11"
-    },
-    {
-     "title": "ALKS Stock Up More Than 10% in 3 Months: Here's What You Should Know",
-     "url": "https://finance.yahoo.com/healthcare/articles/alks-stock-more-10-3-143000537.html",
-     "date": "2026-12-11"
+     "title": "Lattice Semiconductor stock jumps 18.0%, biggest one-day gain in at least a year",
+     "url": "https://unusualwhales.com/news/lattice-semiconductor-stock-jumps-biggest-gain-2026-12-03",
+     "date": "2026-12-03"
     }
    ]
   },
@@ -469,5 +453,5 @@
    ]
   }
  },
- "generated_at": "2026-12-14T18:23:42+09:00"
+ "generated_at": "2026-12-15T06:37:20+09:00"
 }
