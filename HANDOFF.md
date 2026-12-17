@@ -137,4 +137,5 @@ python3 -I advice_gen.py write weekly /tmp/x.json  # 검증 후 push (같은 기
 - 실행: `price-update` 릴레이가 장중 10분마다 시세 갱신 직후 호출. 바로 확인하려면 Actions → `price-alert` → Run workflow.
 - Secrets(stock-valuation 저장소): `TG_BOT_TOKEN`(BotFather 가 준 봇 토큰) 하나면 된다. 받는 대화방은 첫 실행 때 봇에게 가장 최근에 1:1 로 말 건 사람으로 잡아 `sv/alert_state.json` 의 chat_id 에 고정(`TG_CHAT_ID` Secret 을 넣으면 그쪽이 우선). 값은 코드·로그에 넣지 않는다.
 - 규칙: 도달(<=안전 / >=매도)·근접(3% 이내) 구간에 '들어온 순간' 1회. 벗어났다(1% 여유) 다시 들어오면 재알림, 같은 종목·종류는 하루 1번. 상태는 invest-private `sv/alert_state.json`(지우면 첫 실행처럼 현재 구간 종목을 한 번에 다시 보냄).
-- 시험: `python3 price_alert.py --dry diary.json stocks.json [state.json]` (전송·저장 없음).
+- 추가 알림(2026-12-17): 도달 구간에 머무는 동안 기준가에서 10%·20%·30%… 더 벌어질 때마다 단계별 1회(구간 이탈 시 초기화, 상태의 step). 매주 월요일 KST 08시 이후 첫 실행에 구간 안 종목 전체 요약 1회(상태의 weekly).
+- 시험: `python3 price_alert.py --dry diary.json stocks.json [state.json]` (전송·저장 없음). 주간 요약 미리보기는 끝에 `--weekly`.

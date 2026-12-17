@@ -13,6 +13,8 @@ price_alert.py — Diary 탭 「종목 시나리오」의 안전마진가·매�
   매수가 근접 : 안전마진가의 +3% 이내          매도가 근접 : 매도 주가의 -3% 이내
   - 구간에 '들어온 순간' 한 번만 보낸다. 구간 안에 머무는 동안은 다시 보내지 않는다.
   - 구간을 벗어났다가(기준가에서 1% 넘게 멀어짐) 다시 들어오면 다시 보낸다. 단 같은 종목·같은 종류는 하루 1번까지.
+  - 도달 구간에 머무는 동안 기준가에서 10%·20%·30%… 더 벌어지면 단계마다 한 번씩 추가 알림(구간을 벗어나면 초기화).
+  - 매주 월요일 첫 실행(한국장 개장 직후)에 구간 안에 있는 종목 전체를 한 메시지로 요약한다.
   - 맨 처음 실행(상태 파일 없음)에는 지금 구간 안에 있는 종목을 한 메시지로 묶어 보낸다.
   - 텔레그램 설정이 없거나 전송이 실패하면 상태를 저장하지 않는다(다음 실행에서 다시 시도).
 
@@ -40,6 +42,7 @@ TOKEN_FILE = BASE_DIR / ".github_token"
 
 NEAR = 0.03   # 기준가 3% 이내면 '근접'
 HYST = 0.01   # 구간 이탈 판정 여유 1% (기준가 바로 위아래에서 깜빡이는 것 방지)
+STEP = 0.10   # 도달 뒤 기준가에서 10% 더 벌어질 때마다(10%·20%·30%…) 한 번씩 추가 알림
 KST = datetime.timezone(datetime.timedelta(hours=9))
 
 
@@ -119,12 +122,47 @@ def line(z, name, px, safe, sell, cur):
     return s
 
 
+def depth(z, px, safe, sell):
+    """도달 구간에서 기준가로부터 얼마나 더 벌어졌는지 (0.12 = 12%). 도달 구간이 아니면 0."""
+    if z == "buy":
+        return max(0.0, 1 - px / safe)
+    if z == "sell":
+        return max(0.0, px / sell - 1)
+    return 0.0
+
+
+def step_line(z, name, px, safe, sell, cur, k):
+    if z == "buy":
+        return (f"<b>⏬ 안전마진가보다 {k * 10}% 넘게 하락 · {name}</b>\n현재 {money(px, cur)} · 안전마진가 {money(safe, cur)} (현재가가 {pct(px, safe)})"
+                + (f"\n매도 주가 {money(sell, cur)}까지 {pct(sell, px)}" if sell else ""))
+    return (f"<b>⏫ 매도 주가보다 {k * 10}% 넘게 상승 · {name}</b>\n현재 {money(px, cur)} · 매도 주가 {money(sell, cur)} (현재가가 {pct(px, sell)})")
+
+
+def weekly(rows, total):
+    """구간 안에 있는 종목 전체 요약 (월요일 아침)."""
+    out = ["📅 <b>주간 요약 — 지금 기준가 구간에 있는 종목</b>"]
+    groups = [("buy", "🟢 안전마진가 이하", lambda r: r["px"] / r["safe"]), ("nearbuy", "🟡 안전마진가 3% 이내", lambda r: r["px"] / r["safe"]),
+              ("sell", "🔴 매도 주가 이상", lambda r: -r["px"] / r["sell"]), ("nearsell", "🟠 매도 주가 3% 이내", lambda r: -r["px"] / r["sell"])]
+    n = 0
+    for z, title, key in groups:
+        g = sorted([r for r in rows if r["z"] == z], key=key)
+        if not g:
+            continue
+        n += len(g)
+        base = "safe" if "buy" in z else "sell"
+        out.append(f"<b>{title} {len(g)}</b>\n" + "\n".join(f"· {r['name']} {money(r['px'], r['cur'])} ({pct(r['px'], r[base])})" for r in g))
+    if not n:
+        out.append("기준가에 닿았거나 3% 이내인 종목이 없습니다.")
+    out.append(f"대상 {total}종목 중 {n}종목 · 괄호는 기준가 대비 현재가")
+    return "\n\n".join(out)
+
+
 def evaluate(diary, stocks, state, today):
-    """(보낼 메시지 목록, 새 상태, 요약) 을 돌려준다."""
+    """(보낼 메시지 목록, 새 상태, 첫 실행 여부, 시세 없는 종목, 요약용 행) 을 돌려준다."""
     by_name = {norm(s.get("name")): s for s in stocks.get("stocks", [])}
     first = not state.get("items")
     old = state.get("items", {})
-    new, out, skipped = {}, [], []
+    new, out, skipped, rows = {}, [], [], []
     for sc in diary.get("scenario", []):
         if sc.get("archived") or norm(sc.get("name")) == "현금":
             continue
@@ -144,11 +182,21 @@ def evaluate(diary, stocks, state, today):
         sent = dict(prev.get("sent", {}))
         # 근접→도달은 새 알림, 도달→근접(되돌아옴)은 알리지 않는다
         entered = z and z != prev.get("z", "") and not (prev.get("z") in ("buy", "sell") and z.startswith("near"))
+        cur = stk.get("currency") or "KRW"
+        k = int(depth(z, px, safe, sell) / STEP + 1e-9)          # 지금 몇 단계(10% 단위)까지 벌어졌나
+        same = z in ("buy", "sell") and z == prev.get("z", "")
+        done = prev.get("step") if same else None                  # 이미 알린 단계 (없으면 조용히 현재 단계로 맞춤)
         if entered and sent.get(z) != today:
-            out.append(line(z, sc.get("name"), px, safe, sell, (stk.get("currency") or "KRW")))
+            out.append(line(z, sc.get("name"), px, safe, sell, cur))
             sent[z] = today
-        new[sid] = {"name": sc.get("name"), "z": z, "sent": sent}
-    return out, {"v": 1, "updated": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "items": new}, first, skipped
+        elif same and done is not None and k > done:
+            out.append(step_line(z, sc.get("name"), px, safe, sell, cur, k))
+        item = {"name": sc.get("name"), "z": z, "sent": sent}
+        if z in ("buy", "sell"):
+            item["step"] = max(k, done or 0) if same else k
+        new[sid] = item
+        rows.append({"name": sc.get("name"), "z": z, "px": px, "safe": safe, "sell": sell, "cur": cur})
+    return out, {"v": 1, "updated": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "items": new}, first, skipped, rows
 
 
 def tg_find_chat():
@@ -209,8 +257,10 @@ def main():
         diary = json.loads(Path(sys.argv[2]).read_text())
         stocks = json.loads(Path(sys.argv[3]).read_text())
         state = json.loads(Path(sys.argv[4]).read_text()) if len(sys.argv) > 4 and Path(sys.argv[4]).exists() else {}
-        out, new, first, skipped = evaluate(diary, stocks, state, today)
+        out, new, first, skipped, rows = evaluate(diary, stocks, state, today)
         print(f"[dry] 첫 실행={first} 알림 {len(out)}건 시세 없음 {skipped}")
+        if "--weekly" in sys.argv:
+            print("-----\n" + weekly(rows, len(rows)))
         for m in chunks(out, "📋 <b>다이어리 가격 알림 시작</b> — 지금 기준가 구간에 있는 종목" if first and out else ""):
             print("-----\n" + m)
         if len(sys.argv) > 4:
@@ -227,7 +277,7 @@ def main():
     except urllib.error.HTTPError as e:
         if e.code != 404:
             raise
-    out, new, first, skipped = evaluate(diary, stocks, state, today)
+    out, new, first, skipped, rows = evaluate(diary, stocks, state, today)
     if not os.environ.get("TG_BOT_TOKEN", "").strip():
         print(f"price_alert: 텔레그램 설정(TG_BOT_TOKEN) 없음 — 보낼 알림 {len(out)}건, 전송·저장 건너뜀")
         return
@@ -242,11 +292,19 @@ def main():
     head = "📋 <b>다이어리 가격 알림 시작</b> — 지금 기준가 구간에 있는 종목" if first and out else ""
     if first and not out:
         out, head = ["📋 <b>다이어리 가격 알림 연결됨</b>\n지금 기준가에 닿은 종목은 없습니다. 닿으면 여기로 알려드립니다."], ""
+    # 주간 요약: 월요일(KST) 08시 이후 첫 실행에 한 번. 첫 실행 날은 시작 메시지가 같은 내용이라 건너뛴다.
+    new["weekly"] = state.get("weekly", "")
+    wk = now.weekday() == 0 and now.hour >= 8 and state.get("weekly") != today
+    if wk:
+        if not first:
+            out = [weekly(rows, len(rows))] + out
+        new["weekly"] = today
     for m in chunks(out, head):
         if not tg_send(m, chat):
             print("price_alert: 전송 실패 — 상태 저장 안 함")
             return
-    changed = {k: (v.get("z"), v.get("sent")) for k, v in new["items"].items()} != {k: (v.get("z"), v.get("sent")) for k, v in state.get("items", {}).items()}
+    sig = lambda d: {k: (v.get("z"), v.get("sent"), v.get("step")) for k, v in d.get("items", {}).items()}  # noqa: E731
+    changed = sig(new) != sig(state) or wk
     if changed or first or state.get("chat_id") != chat:
         body = {"message": f"가격 알림 상태 {today}", "branch": BRANCH,
                 "content": base64.b64encode(json.dumps(new, ensure_ascii=False, indent=1).encode()).decode()}
