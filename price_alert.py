@@ -97,6 +97,11 @@ def pct(a, b):
     return f"{(a / b - 1) * 100:+.1f}%"
 
 
+def tag(name, chg):
+    """알림 제목에 쓰는 이름 — 종목명 옆에 오늘 등락률을 붙인다."""
+    return f"{name} {chg:+.1f}%" if chg is not None else str(name)
+
+
 def zone(px, safe, sell, prev):
     """현재 구간. prev 가 같은 쪽 구간이면 1% 여유를 둬서 쉽게 벗어나지 않게 한다."""
     if safe:
@@ -156,10 +161,10 @@ def weekly(rows, total):
             continue
         n += len(g)
         base = "safe" if "buy" in z else "sell"
-        out.append(f"<b>{title} {len(g)}</b>\n" + "\n".join(f"· {r['name']} {money(r['px'], r['cur'])} ({pct(r['px'], r[base])})" for r in g))
+        out.append(f"<b>{title} {len(g)}</b>\n" + "\n".join(f"· {r['name']} · {money(r['px'], r['cur'])} (기준가 대비 {pct(r['px'], r[base])})" for r in g))
     if not n:
         out.append("기준가에 닿았거나 3% 이내인 종목이 없습니다.")
-    out.append(f"대상 {total}종목 중 {n}종목 · 괄호는 기준가 대비 현재가")
+    out.append(f"대상 {total}종목 중 {n}종목 · 종목명 옆은 오늘 등락률")
     return "\n\n".join(out)
 
 
@@ -173,7 +178,7 @@ def in_session(cur, now):
 
 def move_line(name, px, cur, chg, k, safe, sell):
     up = chg > 0
-    s = f"<b>{'🚀 급등' if up else '📉 급락'} {'+' if up else '-'}{k * MOVE:.0f}% 넘음 · {name}</b>\n현재 {money(px, cur)} (오늘 {chg:+.1f}%)"
+    s = f"<b>{'🚀 급등' if up else '📉 급락'} {'+' if up else '-'}{k * MOVE:.0f}% 넘음 · {tag(name, chg)}</b>\n현재 {money(px, cur)}"
     tail = []
     if safe:
         tail.append(f"안전마진가 {money(safe, cur)} 대비 {pct(px, safe)}")
@@ -225,11 +230,11 @@ def evaluate(diary, stocks, state, today, now=None):
                 val = stk.get("val") or {}
                 hi, lo = num(val.get("hi52")), num(val.get("lo52"))
                 if hi and px > hi and not mv.get("hi"):
-                    out.append(f"<b>🔺 52주 신고가 · {sc.get('name')}</b>\n현재 {money(px, cur)} (오늘 {chg:+.1f}%) · 종전 52주 최고 {money(hi, cur)}"
+                    out.append(f"<b>🔺 52주 신고가 · {tag(sc.get('name'), chg)}</b>\n현재 {money(px, cur)} · 종전 52주 최고 {money(hi, cur)}"
                                + (f"\n매도 주가 {money(sell, cur)}까지 {pct(sell, px)}" if sell else ""))
                     mv["hi"] = 1
                 if lo and px < lo and not mv.get("lo"):
-                    out.append(f"<b>🔻 52주 신저가 · {sc.get('name')}</b>\n현재 {money(px, cur)} (오늘 {chg:+.1f}%) · 종전 52주 최저 {money(lo, cur)}"
+                    out.append(f"<b>🔻 52주 신저가 · {tag(sc.get('name'), chg)}</b>\n현재 {money(px, cur)} · 종전 52주 최저 {money(lo, cur)}"
                                + (f"\n안전마진가 {money(safe, cur)} 대비 {pct(px, safe)}" if safe else ""))
                     mv["lo"] = 1
         if not safe and not sell:
@@ -243,15 +248,15 @@ def evaluate(diary, stocks, state, today, now=None):
         same = z in ("buy", "sell") and z == prev.get("z", "")
         done = prev.get("step") if same else None                  # 이미 알린 단계 (없으면 조용히 현재 단계로 맞춤)
         if entered and sent.get(z) != today:
-            out.append(line(z, sc.get("name"), px, safe, sell, cur))
+            out.append(line(z, tag(sc.get("name"), chg), px, safe, sell, cur))
             sent[z] = today
         elif same and done is not None and k > done:
-            out.append(step_line(z, sc.get("name"), px, safe, sell, cur, k))
+            out.append(step_line(z, tag(sc.get("name"), chg), px, safe, sell, cur, k))
         item = {"name": sc.get("name"), "z": z, "sent": sent, "mv": mv}
         if z in ("buy", "sell"):
             item["step"] = max(k, done or 0) if same else k
         new[sid] = item
-        rows.append({"name": sc.get("name"), "z": z, "px": px, "safe": safe, "sell": sell, "cur": cur})
+        rows.append({"name": tag(sc.get("name"), chg), "z": z, "px": px, "safe": safe, "sell": sell, "cur": cur})
     return out, {"v": 1, "updated": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "items": new}, first, skipped, rows
 
 
