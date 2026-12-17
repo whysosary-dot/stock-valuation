@@ -143,4 +143,5 @@ python3 -I advice_gen.py write weekly /tmp/x.json  # 검증 후 push (같은 기
 - 시험 발송: Actions → price-alert → Run workflow 에서 「시험 발송」 체크 → 종류별 예시 메시지만 보내고 상태는 그대로(ALERT_SAMPLE=true).
 - 실제 신호 다시 보내기: Run workflow 에서 「실제 신호 다시 보내기」 체크 → 구간 기록을 비우고 지금 구간 안 종목 전체를 한 번 더 전송(ALERT_RESEND=true, 받는 대화방 유지).
 - 매도가 이탈(2026-12-17): 매도 주가 이상이던 종목이 매도 주가의 -1% 아래로 내려오면 「매도가 아래로 내려옴」 1회(하루 1번, sent.sellout).
+- 매수가 이탈(2026-12-17): 안전마진가 이하이던 종목이 안전마진가의 +1% 위로 올라오면 「안전마진가 위로 올라옴」 1회(하루 1번, sent.buyout).
 - 시험: `python3 price_alert.py --dry diary.json stocks.json [state.json]` (전송·저장 없음). 주간 요약 미리보기는 끝에 `--weekly`.
