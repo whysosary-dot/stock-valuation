@@ -100,6 +100,8 @@ def main():
             new = [r["code"] for r in d["kr"] if not (LOC(S) / f"{r['code']}.json").exists()]
             print(f"── {S}: 한국 대상 {len(d['kr'])} · 신규 {len(new)}")
             if new: build(S, set(new)); push(S, f"earnboard: 한국 리포트 {S} 신규 {len(new)}")
+            todo = [f.stem for f in sorted(LOC(S).glob("[0-9]*.json")) if not json.load(open(f)).get("notes")]
+            print(f"메모 필요 {S}: {','.join(todo) if todo else '없음'}")
         return
     S = sys.argv[2]
     if cmd == "build":
