@@ -13,6 +13,7 @@ price_alert.py — Diary 탭 「종목 시나리오」의 안전마진가·매�
   매수가 근접 : 안전마진가의 +3% 이내          매도가 근접 : 매도 주가의 -3% 이내
   - 구간에 '들어온 순간' 한 번만 보낸다. 구간 안에 머무는 동안은 다시 보내지 않는다.
   - 구간을 벗어났다가(기준가에서 1% 넘게 멀어짐) 다시 들어오면 다시 보낸다. 단 같은 종목·같은 종류는 하루 1번까지.
+  - 매도 주가 위에 있던 종목이 다시 매도 주가 아래로(1% 넘게) 내려오면 한 번 알린다(하루 1번).
   - 도달 구간에 머무는 동안 기준가에서 10%·20%·30%… 더 벌어지면 단계마다 한 번씩 추가 알림(구간을 벗어나면 초기화).
   - 매주 월요일 첫 실행(한국장 개장 직후)에 구간 안에 있는 종목 전체를 한 메시지로 요약한다.
   - 급등락: 시나리오 종목(기준가가 없어도, 보관·현금 제외)의 당일 등락률이 ±5%·±10%·±15%… 를 넘을 때마다 한 번씩.
@@ -256,6 +257,11 @@ def evaluate(diary, stocks, state, today, now=None):
         k = int(depth(z, px, safe, sell) / STEP + 1e-9)          # 지금 몇 단계(10% 단위)까지 벌어졌나
         same = z in ("buy", "sell") and z == prev.get("z", "")
         done = prev.get("step") if same else None                  # 이미 알린 단계 (없으면 조용히 현재 단계로 맞춤)
+        if prev.get("z") == "sell" and z != "sell" and sent.get("sellout") != today:
+            # 매도 주가 위에 있다가 다시 아래로 내려옴 (1% 여유를 지나야 '내려옴'으로 본다)
+            out.append(f"<b>🔽 매도가 아래로 내려옴 · {tag(sc.get('name'), chg)}</b>\n현재 {money(px, cur)} · {room(px, sell, cur)}"
+                       + (f"\n{under(px, safe, cur)}" if safe else ""))
+            sent["sellout"] = today
         if entered and sent.get(z) != today:
             out.append(line(z, tag(sc.get("name"), chg), px, safe, sell, cur))
             sent[z] = today
