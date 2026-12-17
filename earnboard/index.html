@@ -148,10 +148,10 @@ function rows() {
   return rs;
 }
 function cell(m, k, r) {
-  const v = r[k];
+  const v = r[k], why = DATA.why || {};
   if (k === 'name') {
     const rd = `<input type="checkbox" class="rd" data-rd="${esc(r.key)}" title="읽음 표시"${READ[DATA.season + '|' + r.key] ? ' checked' : ''}>`;
-    if (m === 'kr') return `<td class="l">${rd}${newTag(r.key)}<a class="nm" href="https://m.stock.naver.com/domestic/stock/${r.code}/total" target="_blank" rel="noopener">${esc(r.name)}</a><span class="sub">${r.code} ${r.mkt === 'KOSDAQ' ? 'Q' : r.mkt === 'KOSPI' ? 'P' : ''}</span>${r.og === '흑전' ? '<span class="tag turn">흑전</span>' : ''}${r.rcp ? `<a class="lk" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${r.rcp}" target="_blank" rel="noopener">DART↗</a>` : ''}</td>`;
+    if (m === 'kr') return `<td class="l">${rd}${newTag(r.key)}<a class="nm" href="https://m.stock.naver.com/domestic/stock/${r.code}/total" target="_blank" rel="noopener">${esc(r.name)}</a><span class="sub">${r.code} ${r.mkt === 'KOSDAQ' ? 'Q' : r.mkt === 'KOSPI' ? 'P' : ''}</span>${r.og === '흑전' ? '<span class="tag turn">흑전</span>' : ''}${hasRepK(r.code) ? `<button class="rb${why[r.key] ? ' n' : ''}" data-rep="KR:${r.code}" title="실적·주가 차트·같은 업종 비교·증권사 리포트 목록">📘 리포트</button>` : ''}${r.rcp ? `<a class="lk" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${r.rcp}" target="_blank" rel="noopener">DART↗</a>` : ''}</td>`;
     return `<td class="l">${rd}${newTag(r.key)}<a class="nm" href="https://m.stock.naver.com/worldstock/stock/${esc(r.nv || r.tk)}/total" target="_blank" rel="noopener">${esc(r.kname || r.name)}</a><span class="sub">${esc(r.tk)} · ${esc(r.ind || '')}</span>${r.og === '흑전' ? '<span class="tag turn">흑전</span>' : ''}${hasRep(r.tk) ? `<button class="rb${(RIDX.list.find(x => x.tk === r.tk) || {}).n ? ' n' : ''}" data-rep="${esc(r.tk)}" title="섹터·사업·실적발표 요약·차트·국내 비교">📘 리포트</button>` : ''}<a class="lk" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${r.cik}&type=10-Q" target="_blank" rel="noopener">SEC↗</a></td>`;
   }
   if (k === 'd') return `<td class="l">${esc((v || '').slice(5, 16).replace('T', ' '))} <span class="sub">${r.src === 'P' ? '잠정' : r.src === 'R' ? '정기' : ''}</span></td>`;
@@ -177,6 +177,7 @@ function render() {
   $('#note').innerHTML = m === 'kr'
     ? `<b>기준</b> — 흑자 · 영업이익 YoY ≥ +${cr.og_min}%(흑자전환 포함) · 영업이익 QoQ 증가 · 매출 YoY 증가 · 시총 ≥ ${eok(cr.kr_mc)}. 컨센서스 하회 여부로는 거르지 않고 「컨센 대비」 열로만 보여줍니다. ${DATA.season} 시즌 발표 <b>${n0(mt.n_season)}</b>개사 중 <b>${all.length}</b>개 통과.<br><b>출처</b> — 실적: 공시(AWAKE 실시간 공시 채널의 잠정실적·정기보고서) · 컨센서스: 공시 메시지의 예상치 · 시총·주가·PER·PBR: 네이버(${esc(mt.asof_px || '')}). <b>성장률·이익률·컨센 대비·발표 후 주가는 계산값</b>입니다. 발표 후 주가 = 첫 공시 시점의 종가(장중 공시는 전일, 장 마감 후 공시는 당일) 대비 ${esc(mt.asof_px || '')} 종가.`
     : `<b>기준</b> — 흑자 · 영업이익 YoY ≥ +${cr.og_min}%(흑자전환 포함) · 영업이익 QoQ 증가 · 매출 YoY 증가 · NYSE·나스닥 상장 · 시총 ≥ ${cr.us_mc}억 달러(화면 기본 100억 달러). ${esc(mt.per || '')} 분기 영업이익을 공시한 <b>${n0(mt.n_frames)}</b>개사 중 <b>${all.length}</b>개 통과.<br><b>출처</b> — 실적: SEC 공시(10-Q/10-K XBRL 수치, 달력 분기 기준이라 회계 분기가 다른 회사는 가장 가까운 분기) · 시총·주가·PER: 네이버 해외주식(생성 시점). <b>성장률·이익률은 계산값</b>입니다. 미국은 컨센서스 대비와 발표 후 주가가 없습니다. 영업이익을 따로 공시하지 않는 회사(은행·보험 등 다수)는 빠집니다.`;
+  if (m === 'kr') $('#note').innerHTML += `<br><b>📘 리포트</b> — 이름 옆 「📘 리포트」를 누르면 9분기 실적 차트·주가·밸류에이션·같은 업종 비교·증권사 리포트 목록이 열립니다(초록 버튼 = 「왜 좋았나」 요약 있음).`;
   if (m === 'us') $('#note').innerHTML += `<br><b>📘 리포트</b> — 시총 100억 달러 이상 종목은 이름 옆 「📘 리포트」를 누르면 사업 내용·실적 발표 요약·8분기 차트·주가·국내 같은 업종 비교가 열립니다(초록 버튼 = 요약까지 작성됨). 상단 「🏭 산업 흐름」은 업종 전체 합산입니다.`;
   $('#note').innerHTML += `<br><b>요약</b> — 종목 아래 「왜 좋았나」는 Claude가 자료를 읽고 쓴 해석입니다(공시 아님). 현재 ${all.length}개 중 ${nwhy}개에 있습니다. 생성 ${esc((DATA.generated || '').slice(0, 16).replace('T', ' '))}`;
   $('#th').innerHTML = '<tr>' + cols.map(c => `<th class="${c[2] || ''}${ST.sort[m] === c[0] ? ' on' : ''}" data-s="${c[0]}">${c[1]}${ST.sort[m] === c[0] ? (ST.asc ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr>';
@@ -193,9 +194,11 @@ async function load(season) {
 }
 /* ───────── 🇺🇸 미국 종목 리포트 · 산업 흐름 (2026-12-10 추가) ─────────
    데이터: data/us/<시즌>/index.json(목록·산업 흐름) · data/us/<시즌>/<티커>.json(종목 리포트) — usreport.py 로 생성 */
-let RIDX = null, RIDX_S = '', RCH = [];
+let RIDX = null, KIDX = null, RIDX_S = '', RCH = [];
+const hasRepK = c => !!(KIDX && KIDX.list && KIDX.list.includes(c));
 async function loadRIDX(season) {
   if (RIDX_S === season) return RIDX; RIDX_S = season; RIDX = null;
+  KIDX = null; try { KIDX = await fetch('data/kr/' + season + '/index.json?t=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : null); } catch (_) { KIDX = null; }
   try { RIDX = await fetch('data/us/' + season + '/index.json?t=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : null); } catch (_) { RIDX = null; }
   return RIDX;
 }
@@ -207,6 +210,7 @@ function rcClear() { RCH.forEach(c => { try { c.destroy(); } catch (_) {} }); RC
 function rClose() { rcClear(); $('#rep').style.display = 'none'; document.body.style.overflow = ''; }
 async function openRep(tk) {
   const S = DATA.season; await loadRIDX(S);
+  if (tk.startsWith('KR:')) return openRepK(tk.slice(3));
   $('#rep').style.display = 'block'; document.body.style.overflow = 'hidden';
   $('#repin').innerHTML = '<div class="empty">불러오는 중…</div>';
   let r; try { r = await fetch('data/us/' + S + '/' + tk + '.json?t=' + Math.floor(Date.now() / 60000)).then(x => { if (!x.ok) throw new Error(x.status); return x.json(); }); }
@@ -264,6 +268,76 @@ function repCharts(r) {
     { type: 'bar', label: '영업이익($M)', data: q.map(x => x.op), backgroundColor: '#0f766e', order: 2 }] },
     options: { maintainAspectRatio: false, scales: { y: { title: { display: true, text: '$M' } }, y2: { position: 'right', grid: { display: false }, title: { display: true, text: '%' } }, y3: { position: 'right', grid: { display: false }, title: { display: true, text: '주가 $' }, ticks: { color: '#7c3aed' } } } } }));
   RCH.push(new Chart($('#rc2'), { type: 'line', data: { labels: wk.map(w => w[0].slice(2, 4) + '.' + w[0].slice(4, 6) + '.' + w[0].slice(6)), datasets: [{ label: '주간 종가($)', data: wk.map(w => w[1]), borderColor: '#111827', borderWidth: 1.6, pointRadius: 0 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { maxTicksLimit: 12 } } } } }));
+}
+
+/* ───────── 🇰🇷 한국 종목 리포트 (2026-12-17 추가) — data/kr/<시즌>/<코드>.json, krreport.py 로 생성 ───────── */
+async function openRepK(code) {
+  const S = DATA.season;
+  $('#rep').style.display = 'block'; document.body.style.overflow = 'hidden';
+  $('#repin').innerHTML = '<div class="empty">불러오는 중…</div>';
+  let r; try { r = await fetch('data/kr/' + S + '/' + code + '.json?t=' + Math.floor(Date.now() / 60000)).then(x => { if (!x.ok) throw new Error(x.status); return x.json(); }); }
+  catch (e) { $('#repin').innerHTML = `<div class="empty">리포트를 불러오지 못했습니다 (${esc(e.message)})</div>`; return; }
+  rcClear(); $('#repin').innerHTML = repHtmlK(r); repChartsK(r); $('#rep').scrollTop = 0;
+}
+function repHtmlK(r) {
+  const q = r.q || [], N = r.notes || {}, W = (DATA.why || {})['KR:' + r.code], B = (DATA.kr || []).find(x => x.code === r.code) || {}, R = r.row || {};
+  const l4 = q.slice(-4), tr = l4.reduce((a, x) => a + (x.rev || 0), 0), to = l4.reduce((a, x) => a + (x.op || 0), 0);
+  const pos = (r.hi && r.lo && r.px) ? Math.round((r.px - r.lo) / (r.hi - r.lo) * 100) : null;
+  const up = (r.tp && r.px) ? (r.tp / r.px - 1) * 100 : null;
+  const x1 = v => v == null ? '-' : v.toFixed(1) + '배';
+  const kpi = [
+    ['시가총액', eok(r.mc), r.mkt || ''],
+    ['주가', n0(r.px) + '원', '52주 ' + n0(r.lo) + ' ~ ' + n0(r.hi) + (pos == null ? '' : ' · 위치 ' + pos + '%')],
+    ['PER', x1(r.per), '추정 ' + x1(r.cper) + ' · TTM 계산 ' + (r.tper ? x1(r.tper) : '산출불가')],
+    ['PBR · 배당', (r.pbr ? r.pbr.toFixed(2) + '배' : '-') + ' · ' + (r.dy ? r.dy.toFixed(2) + '%' : '없음'), '외국인 ' + (r.frate == null ? '-' : r.frate.toFixed(1) + '%')],
+    ['최근 4분기 매출 · 영업이익', eok(tr) + ' · ' + eok(to), '영업이익률 ' + (tr ? (to / tr * 100).toFixed(1) + '%' : '-') + ' (합산 = 계산)'],
+    ['목표주가 평균', r.tp ? n0(r.tp) + '원' : '-', r.tp ? '현재가 대비 ' + (up > 0 ? '+' : '') + up.toFixed(1) + '% (계산) · 증권사 평균' : '커버리지 없음']];
+  const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
+  const sl = { R: '정기', P: '잠정', H: '추이' };
+  const hdr = '<tr><th class="l">억원</th>' + q.map(x => `<th>${x.p.slice(2)}</th>`).join('') + '</tr><tr><th class="l m">출처</th>' + q.map(x => `<th class="m">${sl[x.s] || '-'}</th>`).join('') + '</tr>';
+  const amt = (lab, k) => `<tr><td class="l">${lab}</td>` + q.map(x => `<td class="b">${x[k] == null ? '-' : n0(x[k])}</td>`).join('') + '</tr>';
+  const rat = (lab, k) => `<tr class="g"><td class="l">   └ ${lab}</td>` + q.map(x => `<td>${x[k] != null && x.rev ? (x[k] / x.rev * 100).toFixed(1) + '%' : '-'}</td>`).join('') + '</tr>';
+  const yo = (k, lag, cls, lab) => `<tr class="${cls}"><td class="l">   └ ${lab}</td>` + q.map((x, i) => `<td>${i - lag >= 0 ? pct(gp(x[k], q[i - lag][k])) : '-'}</td>`).join('') + '</tr>';
+  const tbl = '<table class="rt">' + hdr + amt('매출', 'rev') + yo('rev', 4, 'y', 'YoY') + yo('rev', 1, 'qq', 'QoQ') + amt('영업이익', 'op') + rat('영업이익률', 'op') + yo('op', 4, 'y', 'YoY') + yo('op', 1, 'qq', 'QoQ') + amt('순이익', 'ni') + rat('순이익률', 'ni') + yo('ni', 4, 'y', 'YoY') + '</table>';
+  const M = r.me || {};
+  const prow = (k, me) => `<tr${me ? ' class="me"' : ''}><td class="l">${me ? `<b>${esc(k.name)}</b>` : `<a href="https://m.stock.naver.com/domestic/stock/${k.code}/total" target="_blank" rel="noopener">${esc(k.name)}</a>`} <span class="sub">${k.code}</span></td><td>${k.mc ? eok(k.mc) : '-'}</td><td>${k.per ? k.per.toFixed(1) : '-'}</td><td>${k.pbr ? k.pbr.toFixed(2) : '-'}</td><td>${k.opm == null ? '-' : k.opm.toFixed(1) + '%'}</td><td>${pct(k.og)}</td></tr>`;
+  const pT = `<table class="rt"><tr><th class="l">네이버 동일업종 (시총 순)</th><th>시총</th><th>PER</th><th>PBR</th><th>TTM 영업이익률</th><th>TTM 영업익 YoY</th></tr>${prow({ code: r.code, name: r.name, mc: r.mc, per: r.per, pbr: r.pbr, opm: M.opm, og: M.og }, 1)}${(r.peers || []).map(k => prow(k)).join('') || '<tr><td class="l dim" colspan="6">동일업종 정보 없음</td></tr>'}</table>`;
+  const res = (r.res || []).map(x => `<li><a href="https://m.stock.naver.com/research/company/${x.id}" target="_blank" rel="noopener">${esc(x.t)}</a> <span class="sub">${esc(x.b)} · ${esc((x.d || '').slice(2, 4) + '.' + (x.d || '').slice(4, 6) + '.' + (x.d || '').slice(6))}</span></li>`).join('');
+  const ev = [`첫 공시 ${esc((R.d || '').slice(0, 16).replace('T', ' '))} (${R.src === 'P' ? '잠정실적' : '정기보고서'})`,
+    B.rev != null ? `매출 ${eok(B.rev)} (YoY ${pct(B.rg)}) · 영업이익 ${eok(B.op)} (YoY ${pct(B.og)}, QoQ ${pct(B.oq)}) · 영업이익률 ${B.opm == null ? '-' : B.opm.toFixed(1) + '%'}` : '',
+    R.cop ? `컨센서스 영업이익 ${eok(R.cop)} 대비 ${pct(R.sur)}` : '컨센서스 없음',
+    R.rx != null ? `발표 후 주가 ${pct(R.rx)} <span class="sub">(기준 종가 ${esc(R.bd || '')} → 목록 갱신 시점, 계산)</span>` : ''].filter(Boolean);
+  return `<div class="rh"><div><h2>${esc(r.name)} <span class="sub">${esc(r.code)} · ${esc(r.mkt || '')}</span></h2>
+    <div class="sub" style="margin:2px 0 0">${esc(r.season)} 시즌 · 주가 ${esc(((r.wk || []).slice(-1)[0] || [''])[0])} 종가</div></div>
+    <div><a class="lk" href="https://m.stock.naver.com/domestic/stock/${r.code}/total" target="_blank" rel="noopener">네이버↗</a>${R.rcp ? `<a class="lk" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${R.rcp}" target="_blank" rel="noopener">DART 공시↗</a>` : ''}<a class="lk" href="https://m.stock.naver.com/domestic/stock/${r.code}/research" target="_blank" rel="noopener">리서치↗</a><button class="x" onclick="rClose()">✕ 닫기</button></div></div>
+  <div class="kp">${kpi.map(k => `<div><span>${k[0]}</span><b>${k[1]}</b><i>${esc(k[2])}</i></div>`).join('')}</div>
+  ${N.biz ? `<div class="bx"><h3>🏢 무슨 회사인가</h3><p>${esc(N.biz)}</p></div>` : ''}
+  <div class="bx"><h3>🧾 이번 분기 (${esc(r.p)}) 한눈에</h3><ul>${ev.map(x => `<li>${x}</li>`).join('')}</ul></div>
+  ${W ? `<div class="bx"><h3>📈 왜 좋았나 <span class="sub">(증권사 리포트 발췌를 읽고 Claude가 요약 — 원문이 아님)</span></h3><ul>${li(W)}</ul></div>` : '<div class="bx dim">「왜 좋았나」 요약 없음 — 증권사 리포트가 없거나 이 분기 실적 설명이 없었습니다.</div>'}
+  ${N.ins ? `<div class="bx ins"><h3>★ 투자 관점 (Claude 판단 — 공시 아님)</h3><ul>${li(N.ins)}</ul></div>` : ''}
+  <div class="bx"><h3>📊 분기 실적 · 주가 <span class="sub">막대 = 매출·영업이익(같은 축) · 선 = 영업이익률 · ◆ = 분기말 주가</span></h3><div class="cw"><canvas id="rc1"></canvas></div></div>
+  <div class="bx"><h3>📉 주가 (주간 종가, 2년)</h3><div class="cw s"><canvas id="rc2"></canvas></div></div>
+  <div class="bx"><h3>🏭 같은 업종과 비교</h3><div class="tw2">${pT}</div>
+    <div class="sub" style="margin-top:6px">업종 묶음 = 네이버 동일업종(시총 상위) · 시총 = 네이버 · PER·PBR = 스크리너 수집값(목록에 없는 종목은 빈칸) · TTM 영업이익률·YoY = 공시 파싱 실적의 최근 4분기 합산(계산)</div></div>
+  <div class="bx"><h3>📑 최근 증권사 리포트 <span class="sub">제목을 누르면 네이버 리서치로 이동</span></h3>${res ? `<ul>${res}</ul>` : '<p class="dim">최근 리포트 없음</p>'}
+    ${r.tp ? `<div class="sub" style="margin-top:6px">목표주가 평균 ${n0(r.tp)}원 · 투자의견 평균 ${r.rec == null ? '-' : r.rec.toFixed(2)} / 5 (네이버 집계, 증권사 의견이지 사실이 아님)</div>` : ''}</div>
+  <div class="bx"><h3>🧾 분기 실적 표</h3><div class="tw2">${tbl}</div>
+    <div class="sub" style="margin-top:6px"><span class="b">파랑</span> = 공시 수치(AWAKE 공시 채널 파싱, 억원 반올림 · 정기 = 분기/반기/사업보고서, 잠정 = 잠정실적 공시, 추이 = 공시에 함께 실린 과거 분기 값) · 비율·YoY·QoQ = 계산값 · 잠정 공시 분기는 순이익이 비어 있을 수 있음 · 실적 데이터 갱신 ${esc((KIDX && KIDX.earn_updated || '').slice(0, 10))}</div></div>
+  <div class="bx dim" style="font-size:12px">투자 권유가 아니라 공시·시세 정리입니다. 정확한 수치는 DART 원문을 확인하세요.</div>`;
+}
+function repChartsK(r) {
+  if (!window.Chart) return;
+  const q = r.q || [], wk = r.wk || [];
+  const qend = p => { const y = +p.slice(0, 4), k = +p[5]; return `${y}${String(k * 3).padStart(2, '0')}${k === 1 || k === 4 ? 31 : 30}`; };
+  const qpx = q.map(x => { const e = qend(x.p); let p = null; for (const w of wk) { if (w[0] <= e) p = w[1]; else break; } return p; });
+  RCH.push(new Chart($('#rc1'), { data: { labels: q.map(x => x.p.slice(2)), datasets: [
+    { type: 'line', label: '분기말 주가(원, 우2)', data: qpx, borderColor: '#7c3aed', backgroundColor: '#7c3aed', borderWidth: 2.4, pointStyle: 'rectRot', pointRadius: 4, yAxisID: 'y3', order: 0 },
+    { type: 'line', label: '영업이익률(%, 우)', data: q.map(x => x.rev && x.op != null ? +(x.op / x.rev * 100).toFixed(1) : null), borderColor: '#111827', backgroundColor: '#111827', yAxisID: 'y2', order: 0 },
+    { type: 'bar', label: '매출(억원)', data: q.map(x => x.rev), backgroundColor: '#f4b6c2', order: 2 },
+    { type: 'bar', label: '영업이익(억원)', data: q.map(x => x.op), backgroundColor: '#0f766e', order: 2 }] },
+    options: { maintainAspectRatio: false, scales: { y: { title: { display: true, text: '억원' } }, y2: { position: 'right', grid: { display: false }, title: { display: true, text: '%' } }, y3: { position: 'right', grid: { display: false }, title: { display: true, text: '주가 원' }, ticks: { color: '#7c3aed' } } } } }));
+  RCH.push(new Chart($('#rc2'), { type: 'line', data: { labels: wk.map(w => w[0].slice(2, 4) + '.' + w[0].slice(4, 6) + '.' + w[0].slice(6)), datasets: [{ label: '주간 종가(원)', data: wk.map(w => w[1]), borderColor: '#111827', borderWidth: 1.6, pointRadius: 0 }] },
     options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { maxTicksLimit: 12 } } } } }));
 }
 /* 산업 흐름 */
