@@ -1,0 +1,26 @@
+name: price-alert
+# 다이어리 탭 안전마진가·매도 주가 도달 알림을 한 번 실행 (연결 확인용 · Claude 없이 GitHub 서버에서 실행 — 토큰 0)
+# 평소 알림은 price-update 릴레이가 장중 10분마다 시세 갱신 직후에 price_alert.py 를 부른다.
+# 이 워크플로는 텔레그램 Secrets(TG_BOT_TOKEN, TG_CHAT_ID)를 넣은 뒤 Actions → price-alert → Run workflow 로 바로 확인할 때 쓴다.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['price_alert.py', '.github/workflows/price-alert.yml']
+concurrency:
+  group: price-alert
+  cancel-in-progress: false
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: price alert
+        env:
+          GITHUB_TOKEN: ${{ secrets.SV_PAT }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python3 price_alert.py

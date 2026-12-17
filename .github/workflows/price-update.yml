@@ -27,6 +27,8 @@ jobs:
       - name: relay loop (장중 10분마다 갱신, 약 335분)
         env:
           GITHUB_TOKEN: ${{ secrets.SV_PAT }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}   # 다이어리 가격 알림용 텔레그램 봇 (없으면 알림만 건너뜀)
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: |
           DEADLINE=$(( $(date +%s) + 335*60 ))
           inwin() {   # 평일(UTC 월~금) KR 00:00~06:45 UTC, US 13:30~22:15 UTC
@@ -36,7 +38,7 @@ jobs:
           }
           n=0
           while [ $(date +%s) -lt $DEADLINE ]; do
-            if inwin; then python3 hourly_price_update.py 2>&1 | tail -4 || true; python3 quotes_update.py 2>&1 | tail -1 || true; n=$((n+1)); fi
+            if inwin; then python3 hourly_price_update.py 2>&1 | tail -4 || true; python3 quotes_update.py 2>&1 | tail -1 || true; python3 price_alert.py 2>&1 | tail -2 || true; n=$((n+1)); fi
             sleep $(( 600 - $(date -u +%s) % 600 ))
           done
           echo "갱신 ${n}회 — 다음 run 으로 넘김"

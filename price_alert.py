@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""
+price_alert.py — Diary 탭 「종목 시나리오」의 안전마진가·매도 주가에 현재가가 닿으면 텔레그램으로 알린다.
+
+  읽는 것 : invest-private sv/diary.json (scenario[].safePx / sellPx, 보관·현금 제외)
+            invest-private sv/stocks.json (price_native — price-update 가 장중 10분마다 갱신)
+  쓰는 것 : invest-private sv/alert_state.json (어떤 종목이 지금 어느 구간에 있는지 — 중복 알림 방지용)
+  보내는 곳: 텔레그램 봇 (환경변수 TG_BOT_TOKEN, TG_CHAT_ID — GitHub Secrets)
+
+알림 규칙
+  매수가 도달 : 현재가 <= 안전마진가          매도가 도달 : 현재가 >= 매도 주가
+  매수가 근접 : 안전마진가의 +3% 이내          매도가 근접 : 매도 주가의 -3% 이내
+  - 구간에 '들어온 순간' 한 번만 보낸다. 구간 안에 머무는 동안은 다시 보내지 않는다.
+  - 구간을 벗어났다가(기준가에서 1% 넘게 멀어짐) 다시 들어오면 다시 보낸다. 단 같은 종목·같은 종류는 하루 1번까지.
+  - 맨 처음 실행(상태 파일 없음)에는 지금 구간 안에 있는 종목을 한 메시지로 묶어 보낸다.
+  - 텔레그램 설정이 없거나 전송이 실패하면 상태를 저장하지 않는다(다음 실행에서 다시 시도).
+
+수동 실행
+  python3 price_alert.py                       # GitHub 에서 읽고, 보내고, 상태 저장
+  python3 price_alert.py --dry DIARY STOCKS [STATE]   # 로컬 파일로 계산만 해서 출력(전송·저장 없음)
+"""
+import base64
+import datetime
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+BASE_DIR = Path(__file__).parent.resolve()
+REPO = "whysosary-dot/invest-private"
+BRANCH = "main"
+DIARY = "sv/diary.json"
+STOCKS = "sv/stocks.json"
+STATE = "sv/alert_state.json"
+TOKEN_FILE = BASE_DIR / ".github_token"
+
+NEAR = 0.03   # 기준가 3% 이내면 '근접'
+HYST = 0.01   # 구간 이탈 판정 여유 1% (기준가 바로 위아래에서 깜빡이는 것 방지)
+KST = datetime.timezone(datetime.timedelta(hours=9))
+
+
+def gh_token():
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if tok:
+        return tok.strip()
+    if TOKEN_FILE.exists():
+        return TOKEN_FILE.read_text().strip()
+    raise SystemExit("GitHub 토큰 없음 (GITHUB_TOKEN 또는 .github_token)")
+
+
+def gh(path, token, raw=True, method="GET", body=None):
+    url = f"https://api.github.com/repos/{REPO}/contents/{path}"
+    if method == "GET":
+        url += f"?ref={BRANCH}"
+    req = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body else None, headers={
+        "Authorization": f"token {token}",
+        "Accept": "application/vnd.github.raw" if raw else "application/vnd.github+json",
+        "User-Agent": "stock-valuation-price-alert",
+    })
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def norm(s):
+    return "".join(str(s or "").lower().split())
+
+
+def num(v):
+    try:
+        f = float(str(v).replace(",", ""))
+        return f if f > 0 else None
+    except (TypeError, ValueError):
+        return None
+
+
+def money(v, cur):
+    if cur == "KRW":
+        return f"{v:,.0f}원"
+    sym = {"USD": "$", "JPY": "¥", "HKD": "HK$", "CNY": "¥", "EUR": "€"}.get(cur, "")
+    return f"{sym}{v:,.2f}" if sym else f"{v:,.2f} {cur}"
+
+
+def pct(a, b):
+    return f"{(a / b - 1) * 100:+.1f}%"
+
+
+def zone(px, safe, sell, prev):
+    """현재 구간. prev 가 같은 쪽 구간이면 1% 여유를 둬서 쉽게 벗어나지 않게 한다."""
+    if safe:
+        if px <= safe or (prev == "buy" and px <= safe * (1 + HYST)):
+            return "buy"
+    if sell:
+        if px >= sell or (prev == "sell" and px >= sell * (1 - HYST)):
+            return "sell"
+    if safe and px <= safe * (1 + NEAR + (HYST if prev == "nearbuy" else 0)):
+        return "nearbuy"
+    if sell and px >= sell * (1 - NEAR - (HYST if prev == "nearsell" else 0)):
+        return "nearsell"
+    return ""
+
+
+LABEL = {"buy": "🟢 매수가 도달", "sell": "🔴 매도가 도달", "nearbuy": "🟡 매수가 근접", "nearsell": "🟠 매도가 근접"}
+
+
+def line(z, name, px, safe, sell, cur):
+    head = f"<b>{LABEL[z]} · {name}</b>\n현재 {money(px, cur)}"
+    if z in ("buy", "nearbuy"):
+        s = f"{head} · 안전마진가 {money(safe, cur)} (현재가가 {pct(px, safe)})"
+        if sell:
+            s += f"\n매도 주가 {money(sell, cur)}까지 {pct(sell, px)}"
+    else:
+        s = f"{head} · 매도 주가 {money(sell, cur)} (현재가가 {pct(px, sell)})"
+        if safe:
+            s += f"\n안전마진가 {money(safe, cur)}까지 {pct(safe, px)}"
+    return s
+
+
+def evaluate(diary, stocks, state, today):
+    """(보낼 메시지 목록, 새 상태, 요약) 을 돌려준다."""
+    by_name = {norm(s.get("name")): s for s in stocks.get("stocks", [])}
+    first = not state.get("items")
+    old = state.get("items", {})
+    new, out, skipped = {}, [], []
+    for sc in diary.get("scenario", []):
+        if sc.get("archived") or norm(sc.get("name")) == "현금":
+            continue
+        safe, sell = num(sc.get("safePx")), num(sc.get("sellPx"))
+        if not safe and not sell:
+            continue
+        stk = by_name.get(norm(sc.get("name")))
+        px = num(stk.get("price_native")) if stk else None
+        sid = sc.get("id") or norm(sc.get("name"))
+        prev = old.get(sid, {})
+        if not px:
+            skipped.append(sc.get("name"))
+            if prev:
+                new[sid] = prev
+            continue
+        z = zone(px, safe, sell, prev.get("z", ""))
+        sent = dict(prev.get("sent", {}))
+        # 근접→도달은 새 알림, 도달→근접(되돌아옴)은 알리지 않는다
+        entered = z and z != prev.get("z", "") and not (prev.get("z") in ("buy", "sell") and z.startswith("near"))
+        if entered and sent.get(z) != today:
+            out.append(line(z, sc.get("name"), px, safe, sell, (stk.get("currency") or "KRW")))
+            sent[z] = today
+        new[sid] = {"name": sc.get("name"), "z": z, "sent": sent}
+    return out, {"v": 1, "updated": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "items": new}, first, skipped
+
+
+def tg_send(text):
+    tok, chat = os.environ.get("TG_BOT_TOKEN", "").strip(), os.environ.get("TG_CHAT_ID", "").strip()
+    if not tok or not chat:
+        return None
+    data = urllib.parse.urlencode({"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"}).encode()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data), timeout=30) as r:
+            return json.loads(r.read()).get("ok") is True
+    except urllib.error.HTTPError as e:
+        # 토큰이 URL 에 들어 있으므로 URL 은 절대 출력하지 않는다
+        print(f"텔레그램 전송 실패: HTTP {e.code} {e.read().decode(errors='replace')[:200]}")
+        return False
+    except Exception as e:  # noqa: BLE001
+        print(f"텔레그램 전송 실패: {type(e).__name__}")
+        return False
+
+
+def chunks(lines, head):
+    """텔레그램 한 메시지 4096자 제한 — 넉넉히 3500자 단위로 나눈다."""
+    buf, size = [head] if head else [], len(head)
+    for ln in lines:
+        if size + len(ln) > 3500 and buf:
+            yield "\n\n".join(buf)
+            buf, size = [], 0
+        buf.append(ln)
+        size += len(ln) + 2
+    if buf:
+        yield "\n\n".join(buf)
+
+
+def main():
+    now = datetime.datetime.now(KST)
+    today = now.strftime("%Y-%m-%d")
+    if len(sys.argv) >= 4 and sys.argv[1] == "--dry":
+        diary = json.loads(Path(sys.argv[2]).read_text())
+        stocks = json.loads(Path(sys.argv[3]).read_text())
+        state = json.loads(Path(sys.argv[4]).read_text()) if len(sys.argv) > 4 and Path(sys.argv[4]).exists() else {}
+        out, new, first, skipped = evaluate(diary, stocks, state, today)
+        print(f"[dry] 첫 실행={first} 알림 {len(out)}건 시세 없음 {skipped}")
+        for m in chunks(out, "📋 <b>다이어리 가격 알림 시작</b> — 지금 기준가 구간에 있는 종목" if first and out else ""):
+            print("-----\n" + m)
+        if len(sys.argv) > 4:
+            Path(sys.argv[4]).write_text(json.dumps(new, ensure_ascii=False, indent=1))
+        return
+    token = gh_token()
+    diary = json.loads(gh(DIARY, token))
+    stocks = json.loads(gh(STOCKS, token))
+    sha, state = None, {}
+    try:
+        meta = json.loads(gh(STATE, token, raw=False))
+        sha = meta.get("sha")
+        state = json.loads(base64.b64decode(meta.get("content", "")).decode() or "{}")
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+    out, new, first, skipped = evaluate(diary, stocks, state, today)
+    if not os.environ.get("TG_BOT_TOKEN", "").strip() or not os.environ.get("TG_CHAT_ID", "").strip():
+        print(f"price_alert: 텔레그램 설정(TG_BOT_TOKEN·TG_CHAT_ID) 없음 — 보낼 알림 {len(out)}건, 전송·저장 건너뜀")
+        return
+    head = "📋 <b>다이어리 가격 알림 시작</b> — 지금 기준가 구간에 있는 종목" if first and out else ""
+    if first and not out:
+        out, head = ["📋 <b>다이어리 가격 알림 연결됨</b>\n지금 기준가에 닿은 종목은 없습니다. 닿으면 여기로 알려드립니다."], ""
+    for m in chunks(out, head):
+        if not tg_send(m):
+            print("price_alert: 전송 실패 — 상태 저장 안 함")
+            return
+    changed = {k: (v.get("z"), v.get("sent")) for k, v in new["items"].items()} != {k: (v.get("z"), v.get("sent")) for k, v in state.get("items", {}).items()}
+    if changed or first:
+        body = {"message": f"가격 알림 상태 {today}", "branch": BRANCH,
+                "content": base64.b64encode(json.dumps(new, ensure_ascii=False, indent=1).encode()).decode()}
+        if sha:
+            body["sha"] = sha
+        gh(STATE, token, raw=False, method="PUT", body=body)
+    print(f"price_alert: 알림 {len(out)}건 전송{' (첫 실행)' if first else ''}{' · 시세 없음 ' + ','.join(map(str, skipped)) if skipped else ''}")
+
+
+if __name__ == "__main__":
+    main()
