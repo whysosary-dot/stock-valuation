@@ -18,6 +18,8 @@ price_alert.py — Diary 탭 「종목 시나리오」의 안전마진가·매�
   - 급등락: 시나리오 종목(기준가가 없어도, 보관·현금 제외)의 당일 등락률이 ±5%·±10%·±15%… 를 넘을 때마다 한 번씩.
     그 종목의 시장이 열려 있을 때만 본다(한국·일본 09:00~15:50, 미국 22:30~07:20 KST). 거래일 첫 확인 때의 값은 기준으로만 적고
     그 뒤 시세가 바뀐 다음부터 판정한다 — 휴장일·개장 직후에 전날 등락률이 남아 있어도 다시 울리지 않게(개장 갭은 최대 10분 늦게 옴).
+  - 52주 신고가·신저가: 전일까지의 52주 최고·최저(stocks.json val.hi52 / lo52, 매일 저녁 갱신)를 장중에 넘는 순간, 방향마다 거래일당 1번.
+    다음 날 또 넘으면 다시 알린다(연속 신고가·신저가). 급등락과 같은 장중·시세 변동 확인 조건을 쓴다.
   - 맨 처음 실행(상태 파일 없음)에는 지금 구간 안에 있는 종목을 한 메시지로 묶어 보낸다.
   - 텔레그램 설정이 없거나 전송이 실패하면 상태를 저장하지 않는다(다음 실행에서 다시 시도).
 
@@ -219,6 +221,17 @@ def evaluate(diary, stocks, state, today, now=None):
                 if k > mv.get(side, 0):
                     out.append(move_line(sc.get("name"), px, cur, chg, k, safe, sell))
                     mv[side] = k
+                # 52주 신고가·신저가 — 전일까지의 52주 최고·최저(val.hi52 / lo52)를 넘는 순간, 방향마다 거래일당 1번
+                val = stk.get("val") or {}
+                hi, lo = num(val.get("hi52")), num(val.get("lo52"))
+                if hi and px > hi and not mv.get("hi"):
+                    out.append(f"<b>🔺 52주 신고가 · {sc.get('name')}</b>\n현재 {money(px, cur)} (오늘 {chg:+.1f}%) · 종전 52주 최고 {money(hi, cur)}"
+                               + (f"\n매도 주가 {money(sell, cur)}까지 {pct(sell, px)}" if sell else ""))
+                    mv["hi"] = 1
+                if lo and px < lo and not mv.get("lo"):
+                    out.append(f"<b>🔻 52주 신저가 · {sc.get('name')}</b>\n현재 {money(px, cur)} (오늘 {chg:+.1f}%) · 종전 52주 최저 {money(lo, cur)}"
+                               + (f"\n안전마진가 {money(safe, cur)} 대비 {pct(px, safe)}" if safe else ""))
+                    mv["lo"] = 1
         if not safe and not sell:
             new[sid] = {"name": sc.get("name"), "z": "", "sent": dict(prev.get("sent", {})), "mv": mv}
             continue
