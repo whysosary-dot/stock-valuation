@@ -102,6 +102,21 @@ def tag(name, chg):
     return f"{name} {chg:+.1f}%" if chg is not None else str(name)
 
 
+def gap(px, base):
+    """현재가가 기준가보다 얼마나 높고 낮은지 말로: '10.0% 낮음'."""
+    d = (px / base - 1) * 100
+    return "같음" if abs(d) < 0.05 else f"{abs(d):.1f}% {'높음' if d > 0 else '낮음'}"
+
+
+def under(px, safe, cur):
+    return f"안전마진가 {money(safe, cur)}보다 {gap(px, safe)}"
+
+
+def room(px, sell, cur):
+    """매도 주가까지 남은 폭 (이미 넘었으면 얼마나 넘었는지)."""
+    return f"매도 주가 {money(sell, cur)}까지 {pct(sell, px)} 남음" if sell > px else f"매도 주가 {money(sell, cur)}보다 {gap(px, sell)}"
+
+
 def zone(px, safe, sell, prev):
     """현재 구간. prev 가 같은 쪽 구간이면 1% 여유를 둬서 쉽게 벗어나지 않게 한다."""
     if safe:
@@ -123,14 +138,8 @@ LABEL = {"buy": "🟢 매수가 도달", "sell": "🔴 매도가 도달", "nearb
 def line(z, name, px, safe, sell, cur):
     head = f"<b>{LABEL[z]} · {name}</b>\n현재 {money(px, cur)}"
     if z in ("buy", "nearbuy"):
-        s = f"{head} · 안전마진가 {money(safe, cur)} (현재가가 {pct(px, safe)})"
-        if sell:
-            s += f"\n매도 주가 {money(sell, cur)}까지 {pct(sell, px)}"
-    else:
-        s = f"{head} · 매도 주가 {money(sell, cur)} (현재가가 {pct(px, sell)})"
-        if safe:
-            s += f"\n안전마진가 {money(safe, cur)}까지 {pct(safe, px)}"
-    return s
+        return f"{head} · {under(px, safe, cur)}" + (f"\n{room(px, sell, cur)}" if sell else "")
+    return f"{head} · {room(px, sell, cur)}" + (f"\n{under(px, safe, cur)}" if safe else "")
 
 
 def depth(z, px, safe, sell):
@@ -144,9 +153,9 @@ def depth(z, px, safe, sell):
 
 def step_line(z, name, px, safe, sell, cur, k):
     if z == "buy":
-        return (f"<b>⏬ 안전마진가보다 {k * 10}% 넘게 하락 · {name}</b>\n현재 {money(px, cur)} · 안전마진가 {money(safe, cur)} (현재가가 {pct(px, safe)})"
-                + (f"\n매도 주가 {money(sell, cur)}까지 {pct(sell, px)}" if sell else ""))
-    return (f"<b>⏫ 매도 주가보다 {k * 10}% 넘게 상승 · {name}</b>\n현재 {money(px, cur)} · 매도 주가 {money(sell, cur)} (현재가가 {pct(px, sell)})")
+        return (f"<b>⏬ 안전마진가보다 {k * 10}% 넘게 하락 · {name}</b>\n현재 {money(px, cur)} · {under(px, safe, cur)}"
+                + (f"\n{room(px, sell, cur)}" if sell else ""))
+    return f"<b>⏫ 매도 주가보다 {k * 10}% 넘게 상승 · {name}</b>\n현재 {money(px, cur)} · {room(px, sell, cur)}"
 
 
 def weekly(rows, total):
@@ -161,7 +170,7 @@ def weekly(rows, total):
             continue
         n += len(g)
         base = "safe" if "buy" in z else "sell"
-        out.append(f"<b>{title} {len(g)}</b>\n" + "\n".join(f"· {r['name']} · {money(r['px'], r['cur'])} (기준가 대비 {pct(r['px'], r[base])})" for r in g))
+        out.append(f"<b>{title} {len(g)}</b>\n" + "\n".join(f"· {r['name']} · {money(r['px'], r['cur'])} ({'안전마진가' if base == 'safe' else '매도 주가'}보다 {gap(r['px'], r[base])})" for r in g))
     if not n:
         out.append("기준가에 닿았거나 3% 이내인 종목이 없습니다.")
     out.append(f"대상 {total}종목 중 {n}종목 · 종목명 옆은 오늘 등락률")
@@ -181,10 +190,10 @@ def move_line(name, px, cur, chg, k, safe, sell):
     s = f"<b>{'🚀 급등' if up else '📉 급락'} {'+' if up else '-'}{k * MOVE:.0f}% 넘음 · {tag(name, chg)}</b>\n현재 {money(px, cur)}"
     tail = []
     if safe:
-        tail.append(f"안전마진가 {money(safe, cur)} 대비 {pct(px, safe)}")
+        tail.append(under(px, safe, cur))
     if sell:
-        tail.append(f"매도 주가 {money(sell, cur)}까지 {pct(sell, px)}")
-    return s + ("\n" + " · ".join(tail) if tail else "")
+        tail.append(room(px, sell, cur))
+    return s + ("\n" + "\n".join(tail) if tail else "")
 
 
 def evaluate(diary, stocks, state, today, now=None):
@@ -231,11 +240,11 @@ def evaluate(diary, stocks, state, today, now=None):
                 hi, lo = num(val.get("hi52")), num(val.get("lo52"))
                 if hi and px > hi and not mv.get("hi"):
                     out.append(f"<b>🔺 52주 신고가 · {tag(sc.get('name'), chg)}</b>\n현재 {money(px, cur)} · 종전 52주 최고 {money(hi, cur)}"
-                               + (f"\n매도 주가 {money(sell, cur)}까지 {pct(sell, px)}" if sell else ""))
+                               + (f"\n{room(px, sell, cur)}" if sell else ""))
                     mv["hi"] = 1
                 if lo and px < lo and not mv.get("lo"):
                     out.append(f"<b>🔻 52주 신저가 · {tag(sc.get('name'), chg)}</b>\n현재 {money(px, cur)} · 종전 52주 최저 {money(lo, cur)}"
-                               + (f"\n안전마진가 {money(safe, cur)} 대비 {pct(px, safe)}" if safe else ""))
+                               + (f"\n{under(px, safe, cur)}" if safe else ""))
                     mv["lo"] = 1
         if not safe and not sell:
             new[sid] = {"name": sc.get("name"), "z": "", "sent": dict(prev.get("sent", {})), "mv": mv}
@@ -282,7 +291,7 @@ def samples(diary, stocks, rows):
     hi = num((stk.get("val") or {}).get("hi52")) or px
     return [line("buy", t, px, safe, sell, cur), line("nearsell", t, px, safe, sell, cur), step_line("buy", t, px, safe, sell, cur, 1),
             move_line(name, px, cur, chg, 1, safe, sell),
-            f"<b>🔺 52주 신고가 · {t}</b>\n현재 {money(px, cur)} · 종전 52주 최고 {money(hi, cur)}\n매도 주가 {money(sell, cur)}까지 {pct(sell, px)}",
+            f"<b>🔺 52주 신고가 · {t}</b>\n현재 {money(px, cur)} · 종전 52주 최고 {money(hi, cur)}\n{room(px, sell, cur)}",
             weekly(rows, len(rows))]
 
 
