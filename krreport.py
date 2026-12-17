@@ -74,7 +74,7 @@ def build(S, only=None):
     json.dump(idx, open(od / "index.json", "w"), ensure_ascii=False, separators=(",", ":"))
     bad = [r["code"] for r in reps if len(r["q"]) < 5 or not r["wk"]]
     print(f"한국 리포트 생성 {len(reps)} · 누적 {len(idx['list'])} · 자료 부족(분기 5개 미만 또는 주가 없음) {len(bad)}: {','.join(bad[:20])}")
-def push(S, msg):
+def push(S, msg, loc=None, outd=None):
     """폴더 전체를 커밋 1개로 올린다(트리 API에 내용을 직접 실어 요청 4번 — 파일마다 올리면 150개에 2분 넘게 걸림)."""
     import urllib.request
     def api(m, p, body=None):
@@ -83,7 +83,8 @@ def push(S, msg):
         with urllib.request.urlopen(rq, timeout=120) as r: return json.loads(r.read())
     try:
         head = api("GET", "ref/heads/main")["object"]["sha"]; base = api("GET", f"commits/{head}")["tree"]["sha"]
-        tree = [{"path": f"{OUTD(S)}/{f.name}", "mode": "100644", "type": "blob", "content": f.read_text(encoding="utf-8")} for f in sorted(LOC(S).glob("*.json"))]
+        loc = loc or LOC(S); outd = outd or OUTD(S)
+        tree = [{"path": f"{outd}/{f.name}", "mode": "100644", "type": "blob", "content": f.read_text(encoding="utf-8")} for f in sorted(loc.glob("*.json"))]
         t = api("POST", "trees", {"base_tree": base, "tree": tree})["sha"]
         if t == base: print("변동 없음"); return
         c = api("POST", "commits", {"message": msg, "tree": t, "parents": [head]})["sha"]
