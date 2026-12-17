@@ -135,6 +135,6 @@ python3 -I advice_gen.py write weekly /tmp/x.json  # 검증 후 push (같은 기
 ## 🔔 다이어리 가격 알림 — price_alert.py (2026-12-17)
 - Diary 「종목 시나리오」의 안전마진가(safePx)·매도 주가(sellPx)에 현재가(`sv/stocks.json` price_native)가 닿으면 텔레그램 봇으로 알림. 보관·현금 제외. Claude 토큰 0.
 - 실행: `price-update` 릴레이가 장중 10분마다 시세 갱신 직후 호출. 바로 확인하려면 Actions → `price-alert` → Run workflow.
-- Secrets(stock-valuation 저장소): `TG_BOT_TOKEN`(BotFather 가 준 봇 토큰), `TG_CHAT_ID`(받는 사람 숫자 ID). 없으면 조용히 건너뜀. 값은 코드·로그에 넣지 않는다.
+- Secrets(stock-valuation 저장소): `TG_BOT_TOKEN`(BotFather 가 준 봇 토큰) 하나면 된다. 받는 대화방은 첫 실행 때 봇에게 가장 최근에 1:1 로 말 건 사람으로 잡아 `sv/alert_state.json` 의 chat_id 에 고정(`TG_CHAT_ID` Secret 을 넣으면 그쪽이 우선). 값은 코드·로그에 넣지 않는다.
 - 규칙: 도달(<=안전 / >=매도)·근접(3% 이내) 구간에 '들어온 순간' 1회. 벗어났다(1% 여유) 다시 들어오면 재알림, 같은 종목·종류는 하루 1번. 상태는 invest-private `sv/alert_state.json`(지우면 첫 실행처럼 현재 구간 종목을 한 번에 다시 보냄).
 - 시험: `python3 price_alert.py --dry diary.json stocks.json [state.json]` (전송·저장 없음).

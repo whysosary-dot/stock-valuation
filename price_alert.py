@@ -5,7 +5,8 @@ price_alert.py — Diary 탭 「종목 시나리오」의 안전마진가·매�
   읽는 것 : invest-private sv/diary.json (scenario[].safePx / sellPx, 보관·현금 제외)
             invest-private sv/stocks.json (price_native — price-update 가 장중 10분마다 갱신)
   쓰는 것 : invest-private sv/alert_state.json (어떤 종목이 지금 어느 구간에 있는지 — 중복 알림 방지용)
-  보내는 곳: 텔레그램 봇 (환경변수 TG_BOT_TOKEN, TG_CHAT_ID — GitHub Secrets)
+  보내는 곳: 텔레그램 봇 (환경변수 TG_BOT_TOKEN — GitHub Secrets). 받는 대화방은 TG_CHAT_ID 가 있으면 그것,
+            없으면 처음 실행 때 봇에게 가장 최근에 1:1 로 말을 건 사람으로 잡아 상태 파일(chat_id)에 고정한다.
 
 알림 규칙
   매수가 도달 : 현재가 <= 안전마진가          매도가 도달 : 현재가 >= 매도 주가
@@ -150,8 +151,29 @@ def evaluate(diary, stocks, state, today):
     return out, {"v": 1, "updated": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "items": new}, first, skipped
 
 
-def tg_send(text):
-    tok, chat = os.environ.get("TG_BOT_TOKEN", "").strip(), os.environ.get("TG_CHAT_ID", "").strip()
+def tg_find_chat():
+    """TG_CHAT_ID 를 따로 넣지 않았을 때: 봇에게 가장 최근에 1:1 로 말을 건 사람의 대화방 번호를 찾는다.
+    처음 한 번만 쓰고, 찾은 번호는 비공개 저장소의 상태 파일에 적어 이후에는 그 번호로만 보낸다. 번호는 로그에 찍지 않는다."""
+    tok = os.environ.get("TG_BOT_TOKEN", "").strip()
+    try:
+        with urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/getUpdates?limit=100&allowed_updates=%5B%22message%22%5D", timeout=30) as r:
+            ups = json.loads(r.read()).get("result", [])
+    except urllib.error.HTTPError as e:
+        print(f"텔레그램 대화방 찾기 실패: HTTP {e.code} {e.read().decode(errors='replace')[:160]}")
+        return None
+    except Exception as e:  # noqa: BLE001
+        print(f"텔레그램 대화방 찾기 실패: {type(e).__name__}")
+        return None
+    for u in reversed(ups):
+        ch = (u.get("message") or {}).get("chat") or {}
+        if ch.get("type") == "private" and ch.get("id"):
+            return str(ch["id"])
+    return None
+
+
+def tg_send(text, chat=None):
+    tok = os.environ.get("TG_BOT_TOKEN", "").strip()
+    chat = (chat or os.environ.get("TG_CHAT_ID", "")).strip()
     if not tok or not chat:
         return None
     data = urllib.parse.urlencode({"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": "true"}).encode()
@@ -206,18 +228,26 @@ def main():
         if e.code != 404:
             raise
     out, new, first, skipped = evaluate(diary, stocks, state, today)
-    if not os.environ.get("TG_BOT_TOKEN", "").strip() or not os.environ.get("TG_CHAT_ID", "").strip():
-        print(f"price_alert: 텔레그램 설정(TG_BOT_TOKEN·TG_CHAT_ID) 없음 — 보낼 알림 {len(out)}건, 전송·저장 건너뜀")
+    if not os.environ.get("TG_BOT_TOKEN", "").strip():
+        print(f"price_alert: 텔레그램 설정(TG_BOT_TOKEN) 없음 — 보낼 알림 {len(out)}건, 전송·저장 건너뜀")
         return
+    chat = os.environ.get("TG_CHAT_ID", "").strip() or str(state.get("chat_id") or "")
+    if not chat:
+        chat = tg_find_chat() or ""
+        if not chat:
+            print("price_alert: 받을 대화방을 못 찾음 — 텔레그램에서 봇에게 아무 말이나 보낸 뒤 다시 실행")
+            return
+        first = True   # 대화방을 처음 잡은 실행은 연결 확인 메시지를 반드시 보낸다
+    new["chat_id"] = chat
     head = "📋 <b>다이어리 가격 알림 시작</b> — 지금 기준가 구간에 있는 종목" if first and out else ""
     if first and not out:
         out, head = ["📋 <b>다이어리 가격 알림 연결됨</b>\n지금 기준가에 닿은 종목은 없습니다. 닿으면 여기로 알려드립니다."], ""
     for m in chunks(out, head):
-        if not tg_send(m):
+        if not tg_send(m, chat):
             print("price_alert: 전송 실패 — 상태 저장 안 함")
             return
     changed = {k: (v.get("z"), v.get("sent")) for k, v in new["items"].items()} != {k: (v.get("z"), v.get("sent")) for k, v in state.get("items", {}).items()}
-    if changed or first:
+    if changed or first or state.get("chat_id") != chat:
         body = {"message": f"가격 알림 상태 {today}", "branch": BRANCH,
                 "content": base64.b64encode(json.dumps(new, ensure_ascii=False, indent=1).encode()).decode()}
         if sha:
