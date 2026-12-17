@@ -367,6 +367,9 @@ def main():
     except urllib.error.HTTPError as e:
         if e.code != 404:
             raise
+    if os.environ.get("ALERT_RESEND", "").strip().lower() == "true":
+        # 다시 보내기: 구간 기록을 비우고 평가 → 지금 기준가 구간에 있는 종목(실제 신호)을 한 번에 다시 보낸다. 받는 대화방은 유지.
+        state = {"chat_id": state.get("chat_id"), "weekly": state.get("weekly", "")}
     out, new, first, skipped, rows = evaluate(diary, stocks, state, today, now)
     if not os.environ.get("TG_BOT_TOKEN", "").strip():
         print(f"price_alert: 텔레그램 설정(TG_BOT_TOKEN) 없음 — 보낼 알림 {len(out)}건, 전송·저장 건너뜀")
@@ -387,7 +390,7 @@ def main():
                 return
         print("price_alert: 시험 발송 완료")
         return
-    head = "📋 <b>다이어리 가격 알림 시작</b> — 지금 기준가 구간에 있는 종목" if first and out else ""
+    head = f"📋 <b>지금 기준가 구간에 있는 종목</b> — {now.strftime('%m/%d %H:%M')} 시세 기준" if first and out else ""
     if first and not out:
         out, head = ["📋 <b>다이어리 가격 알림 연결됨</b>\n지금 기준가에 닿은 종목은 없습니다. 닿으면 여기로 알려드립니다."], ""
     # 주간 요약: 월요일(KST) 08시 이후 첫 실행에 한 번. 첫 실행 날은 시작 메시지가 같은 내용이라 건너뛴다.

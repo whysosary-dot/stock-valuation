@@ -9,6 +9,10 @@ on:
         description: '시험 발송 (알림 종류별 예시만 보내고 상태는 그대로)'
         type: boolean
         default: false
+      resend:
+        description: '실제 신호 다시 보내기 (지금 기준가 구간에 있는 종목 전체를 한 번 더)'
+        type: boolean
+        default: false
   push:
     paths: ['price_alert.py', '.github/workflows/price-alert.yml']
 concurrency:
@@ -29,4 +33,5 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           ALERT_SAMPLE: ${{ inputs.sample }}
+          ALERT_RESEND: ${{ inputs.resend }}
         run: python3 price_alert.py
