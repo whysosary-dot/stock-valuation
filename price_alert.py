@@ -260,6 +260,32 @@ def evaluate(diary, stocks, state, today, now=None):
     return out, {"v": 1, "updated": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "items": new}, first, skipped, rows
 
 
+def samples(diary, stocks, rows):
+    """형식 확인용 예시 메시지 — 실제 종목·현재가에 알림 종류별 문구를 입힌 것(실제 신호 아님)."""
+    by_name = {norm(x.get("name")): x for x in stocks.get("stocks", [])}
+    pick = None
+    for sc in diary.get("scenario", []):
+        stk = by_name.get(norm(sc.get("name")))
+        safe, sell = num(sc.get("safePx")), num(sc.get("sellPx"))
+        if sc.get("archived") or not stk or not safe or not sell or not num(stk.get("price_native")):
+            continue
+        pick = (sc.get("name"), num(stk.get("price_native")), safe, sell, stk.get("currency") or "KRW", stk)
+        break
+    if not pick:
+        return ["예시로 쓸 종목이 없습니다."]
+    name, px, safe, sell, cur, stk = pick
+    try:
+        chg = float(stk.get("price_change_pct"))
+    except (TypeError, ValueError):
+        chg = 0.0
+    t = tag(name, chg)
+    hi = num((stk.get("val") or {}).get("hi52")) or px
+    return [line("buy", t, px, safe, sell, cur), line("nearsell", t, px, safe, sell, cur), step_line("buy", t, px, safe, sell, cur, 1),
+            move_line(name, px, cur, chg, 1, safe, sell),
+            f"<b>🔺 52주 신고가 · {t}</b>\n현재 {money(px, cur)} · 종전 52주 최고 {money(hi, cur)}\n매도 주가 {money(sell, cur)}까지 {pct(sell, px)}",
+            weekly(rows, len(rows))]
+
+
 def tg_find_chat():
     """TG_CHAT_ID 를 따로 넣지 않았을 때: 봇에게 가장 최근에 1:1 로 말을 건 사람의 대화방 번호를 찾는다.
     처음 한 번만 쓰고, 찾은 번호는 비공개 저장소의 상태 파일에 적어 이후에는 그 번호로만 보낸다. 번호는 로그에 찍지 않는다."""
@@ -353,6 +379,14 @@ def main():
             return
         first = True   # 대화방을 처음 잡은 실행은 연결 확인 메시지를 반드시 보낸다
     new["chat_id"] = chat
+    if os.environ.get("ALERT_SAMPLE", "").strip().lower() == "true":
+        # 시험 발송: 종류별 예시를 보내기만 하고 상태는 건드리지 않는다
+        for m in chunks(samples(diary, stocks, rows), "🧪 <b>시험 발송</b> — 아래는 알림 종류별 형식 예시입니다. 실제 신호가 아닙니다."):
+            if not tg_send(m, chat):
+                print("price_alert: 시험 발송 실패")
+                return
+        print("price_alert: 시험 발송 완료")
+        return
     head = "📋 <b>다이어리 가격 알림 시작</b> — 지금 기준가 구간에 있는 종목" if first and out else ""
     if first and not out:
         out, head = ["📋 <b>다이어리 가격 알림 연결됨</b>\n지금 기준가에 닿은 종목은 없습니다. 닿으면 여기로 알려드립니다."], ""

@@ -4,6 +4,11 @@ name: price-alert
 # 이 워크플로는 텔레그램 Secrets(TG_BOT_TOKEN, TG_CHAT_ID)를 넣은 뒤 Actions → price-alert → Run workflow 로 바로 확인할 때 쓴다.
 on:
   workflow_dispatch:
+    inputs:
+      sample:
+        description: '시험 발송 (알림 종류별 예시만 보내고 상태는 그대로)'
+        type: boolean
+        default: false
   push:
     paths: ['price_alert.py', '.github/workflows/price-alert.yml']
 concurrency:
@@ -23,4 +28,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.SV_PAT }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          ALERT_SAMPLE: ${{ inputs.sample }}
         run: python3 price_alert.py
