@@ -304,7 +304,7 @@ function repHtmlK(r) {
   const prow = (k, me) => `<tr${me ? ' class="me"' : ''}><td class="l">${me ? `<b>${esc(k.name)}</b>` : `<a href="https://m.stock.naver.com/domestic/stock/${k.code}/total" target="_blank" rel="noopener">${esc(k.name)}</a>`} <span class="sub">${k.code}</span></td><td>${k.mc ? eok(k.mc) : '-'}</td><td>${k.per ? k.per.toFixed(1) : '-'}</td><td>${k.pbr ? k.pbr.toFixed(2) : '-'}</td><td>${k.opm == null ? '-' : k.opm.toFixed(1) + '%'}</td><td>${pct(k.og)}</td></tr>`;
   const pT = `<table class="rt"><tr><th class="l">네이버 동일업종 (시총 순)</th><th>시총</th><th>PER</th><th>PBR</th><th>TTM 영업이익률</th><th>TTM 영업익 YoY</th></tr>${prow({ code: r.code, name: r.name, mc: r.mc, per: r.per, pbr: r.pbr, opm: M.opm, og: M.og }, 1)}${(r.peers || []).map(k => prow(k)).join('') || '<tr><td class="l dim" colspan="6">동일업종 정보 없음</td></tr>'}</table>`;
   const res = (r.res || []).map(x => `<li><a href="https://m.stock.naver.com/research/company/${x.id}" target="_blank" rel="noopener">${esc(x.t)}</a> <span class="sub">${esc(x.b)} · ${esc((x.d || '').slice(2, 4) + '.' + (x.d || '').slice(4, 6) + '.' + (x.d || '').slice(6))}</span></li>`).join('');
-  const ev = [`첫 공시 ${esc((R.d || '').slice(0, 16).replace('T', ' '))} (${R.src === 'P' ? '잠정실적' : '정기보고서'})`,
+  const ev = [`첫 공시 ${esc((R.d || '').slice(0, 16).replace('T', ' '))} · 현재 수치 = ${R.src === 'P' ? '잠정실적 공시' : '정기보고서'}`,
     B.rev != null ? `매출 ${eok(B.rev)} (YoY ${pct(B.rg)}) · 영업이익 ${eok(B.op)} (YoY ${pct(B.og)}, QoQ ${pct(B.oq)}) · 영업이익률 ${B.opm == null ? '-' : B.opm.toFixed(1) + '%'}` : '',
     R.cop ? `컨센서스 영업이익 ${eok(R.cop)} 대비 ${pct(R.sur)}` : '컨센서스 없음',
     R.rx != null ? `발표 후 주가 ${pct(R.rx)} <span class="sub">(기준 종가 ${esc(R.bd || '')} → 목록 갱신 시점, 계산)</span>` : ''].filter(Boolean);
