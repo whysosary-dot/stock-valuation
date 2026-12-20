@@ -1743,6 +1743,11 @@ td input,td textarea{border-radius:3px}
 #sv-sig .pad{padding:10px 14px 12px}
 #sv-sig .rule{font-size:12px;line-height:1.7;margin-bottom:8px;color:#10151f}
 #sv-sig .rule .dim{color:#667085}
+#sv-sig .perrow{display:flex;align-items:center;gap:8px;font-size:12px;color:#475467;margin-bottom:8px}
+#sv-sig .seg2{display:inline-flex;border:1px solid var(--border,#dfe3ea);border-radius:4px;overflow:hidden}
+#sv-sig .seg2 button{border:0;background:#fff;padding:5px 12px;font-size:12px;font-weight:600;color:#475467;cursor:pointer;border-right:1px solid var(--border,#dfe3ea)}
+#sv-sig .seg2 button:last-child{border-right:0}
+#sv-sig .seg2 button.on{background:#0b1730;color:#fff}
 #sv-sig .sum{font-size:12px;color:#475467;margin-bottom:8px}
 #sv-sig .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:4px}
 #sv-sig .tile{border-radius:3px;padding:6px 8px;cursor:pointer;min-height:56px;line-height:1.3;position:relative}
@@ -1815,7 +1820,8 @@ tr.sig-flash td{animation:sigflash 1.6s ease-out}
       <h3>신호 지도 <small>종목마다 아래 조건 5개를 확인해, 걸린 강세 조건 개수에서 걸린 경고 조건 개수를 뺀 점수로 색을 칠함 · 타일을 누르면 아래 표의 그 종목으로 이동</small>
         <span class="lg"><i style="background:#1543c7"></i>−3 <i style="background:#6f8fe6"></i>−2 <i style="background:#c5d2f6"></i>−1 <i style="background:#eef0f4"></i>0 <i style="background:#f3b9bf"></i>+1 <i style="background:#cf1f2e"></i>+2</span></h3>
       <div class="pad">
-        <div class="rule"><b>경고 조건 3개</b> (하나 걸릴 때마다 −1) : ① 기준가 대비 −20% 이하 <span class="dim">(타일의 "기")</span> · ② 20일선과 60일선을 모두 밑돎 <span class="dim">("선")</span> · ③ 52주 최고가 대비 −40% 이하 <span class="dim">("고")</span><br><b>강세 조건 2개</b> (하나 걸릴 때마다 +1) : ① 주가가 20·60일선 위에 있고 20일선이 60일선 위 <span class="dim">("정")</span> · ② 52주 가격 범위의 위쪽 15% 안 <span class="dim">("신")</span><br><span class="dim">기준가 = Stock 탭에 종목을 추가한 날의 종가(타일에 마우스를 올리면 추가일·기준가 표시). 2026-07-16 이전부터 있던 종목은 기록이 시작된 2026-07-16 종가. 타일의 %는 기준가 대비 현재가(현지 통화, 배당·액면분할 미반영). 모두 계산값입니다.</span></div>
+        <div class="rule"><b>경고 조건 3개</b> (하나 걸릴 때마다 −1) : ① 선택한 기간 수익률 −20% 이하 <span class="dim">(타일의 "기")</span> · ② 20일선과 60일선을 모두 밑돎 <span class="dim">("선")</span> · ③ 52주 최고가 대비 −40% 이하 <span class="dim">("고")</span><br><b>강세 조건 2개</b> (하나 걸릴 때마다 +1) : ① 주가가 20·60일선 위에 있고 20일선이 60일선 위 <span class="dim">("정")</span> · ② 52주 가격 범위의 위쪽 15% 안 <span class="dim">("신")</span><br><span class="dim">타일의 %는 모든 종목을 같은 기간으로 잰 수익률입니다(1·3개월 = 일봉, 6개월·1년 = 주간 종가 기준, 현지 통화). 기간을 바꾸면 "기" 조건과 색도 그 기간으로 다시 계산됩니다. 추가일 이후 수익률은 타일에 마우스를 올리면 나옵니다. 모두 계산값입니다.</span></div>
+        <div class="perrow"><span>수익률 기간</span><span class="seg2" id="sv-sig-per"></span></div>
         <div class="sum" id="sv-sig-sum"></div>
         <div class="tiles" id="sv-sig-tiles"></div>
       </div>
@@ -7916,7 +7922,8 @@ try { localStorage.removeItem('tg_msgs_v1'); } catch(_) {}
 <script id="sv-sig-js">
 /* SV-SIGNAL START — 신호 지도·추세 위치. 데이터: stocks.json 의 price_native · price_history_3m(일봉 약 62개) · val.hi52/lo52 · added/added_px(추가일·그날 종가) */
 (function () {
-  var KEY = 'sv_sig_open', chart = null;
+  var KEY = 'sv_sig_open', chart = null, PER = '3m', PN = { '1m': '1개월', '3m': '3개월', '6m': '6개월', '1y': '1년' };
+  try { var _p = localStorage.getItem('sv_sig_per'); if (PN[_p]) PER = _p; } catch (_) {}
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var pct = function (v) { return v == null ? '–' : (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + '%'; };
   var num = function (v) { return v == null ? '–' : Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 2 }); };
@@ -7929,11 +7936,18 @@ try { localStorage.removeItem('tg_msgs_v1'); } catch(_) {}
     r.a20 = r.ma20 != null ? px >= r.ma20 : null; r.a60 = r.ma60 != null ? px >= r.ma60 : null;
     var hi = Number(v.hi52), lo = Number(v.lo52);
     if (hi > lo && lo > 0) { r.pos = Math.min(1, Math.max(0, (px - lo) / (hi - lo))); r.offHi = px / hi - 1; }
-    var b = Number(s.added_px); if (b > 0) { r.base = b; r.ret = px / b - 1; }
+    var b = Number(s.added_px); if (b > 0) { r.base = b; r.aret = px / b - 1; }
+    // 타일 수익률 = 모든 종목 같은 기간(1M·3M = 일봉, 6M·1Y = 1년 주봉). 데이터가 모자라면 빈칸
+    var wk = (s.price_history || []).map(Number).filter(function (v) { return isFinite(v) && v > 0; }), p0 = null;
+    if (PER === '1m') p0 = c.length > 21 ? c[c.length - 22] : null;
+    else if (PER === '3m') p0 = c.length >= 58 ? c[Math.max(0, c.length - 64)] : null;
+    else if (PER === '6m') p0 = wk.length > 26 ? wk[wk.length - 27] : null;
+    else p0 = wk.length >= 50 ? wk[0] : null;
+    if (p0) r.ret = px / p0 - 1;
     r.bad = []; r.good = []; r.m = [];
     if (r.a20 && r.a60 && r.ma20 > r.ma60) { r.good.push('정배열'); r.m.push('정'); }
     if (r.pos != null && r.pos >= 0.85) { r.good.push('52주 위치 ' + Math.round(r.pos * 100) + '%'); r.m.push('신'); }
-    if (r.ret != null && r.ret <= -0.2) { r.bad.push('기준가 ' + pct(r.ret)); r.m.push('기'); }
+    if (r.ret != null && r.ret <= -0.2) { r.bad.push(PN[PER] + ' ' + pct(r.ret)); r.m.push('기'); }
     if (r.a20 === false && r.a60 === false) { r.bad.push('20·60일선 이탈'); r.m.push('선'); }
     if (r.offHi != null && r.offHi <= -0.4) { r.bad.push('52주 고점 ' + pct(r.offHi)); r.m.push('고'); }
     r.sc = r.good.length - r.bad.length; return r;
@@ -7948,9 +7962,10 @@ try { localStorage.removeItem('tg_msgs_v1'); } catch(_) {}
     var R = (list || []).map(calc).filter(function (r) { return r.px && r.sc != null; });
     var S = R.slice().sort(function (a, b) { return b.sc - a.sc || (b.ret == null ? -9 : b.ret) - (a.ret == null ? -9 : a.ret); });
     var up = R.filter(function (r) { return r.sc > 0; }).length, dn = R.filter(function (r) { return r.sc <= -2; }).length, mid = R.length - up - dn;
+    document.getElementById('sv-sig-per').innerHTML = Object.keys(PN).map(function (k) { return '<button type="button" data-p="' + k + '"' + (k === PER ? ' class="on"' : '') + '>' + PN[k] + '</button>'; }).join('');
     document.getElementById('sv-sig-sum').innerHTML = '표시 중인 <b>' + R.length + '</b>종목 — 강세(+1 이상) <b>' + up + '</b> · 중립(0~−1) <b>' + mid + '</b> · 경고(−2 이하) <b>' + dn + '</b> <span style="color:#98a2b3">· 검색·섹터·매수 리스트 필터를 그대로 따릅니다</span>';
     document.getElementById('sv-sig-tiles').innerHTML = S.map(function (r) {
-      var c = col(r.sc), tip = r.name + ' · ' + (r.s.added ? '추가 ' + r.s.added + ' · 기준가 ' + num(r.base) + ' → 현재 ' + num(r.px) : '추가일 기록 없음') + (r.good.concat(r.bad).length ? ' · ' + r.good.concat(r.bad).join(' · ') : '');
+      var c = col(r.sc), tip = r.name + ' · ' + PN[PER] + ' ' + pct(r.ret) + ' · ' + (r.s.added ? '추가 ' + r.s.added + ' 이후 ' + pct(r.aret) + ' (' + num(r.base) + ' → ' + num(r.px) + ')' : '추가일 기록 없음') + (r.good.concat(r.bad).length ? ' · ' + r.good.concat(r.bad).join(' · ') : '');
       return '<div class="tile' + (r.fav ? ' fav' : '') + '" data-id="' + esc(r.s._id) + '" style="background:' + c[0] + ';color:' + c[1] + '" title="' + esc(tip) + '"><b>' + esc(r.name) + '</b><span>' + pct(r.ret) + '</span><em>' + (r.m.join(' ') || '–') + '</em></div>';
     }).join('') || '<div style="font-size:12px;color:#667085">표시할 종목이 없습니다.</div>';
     if (!window.Chart) return;
@@ -7968,7 +7983,7 @@ try { localStorage.removeItem('tg_msgs_v1'); } catch(_) {}
       plugins: [lbl],
       options: { maintainAspectRatio: false, animation: false,
         onClick: function (e, el) { if (el && el.length) goRow(T[el[0].index].s._id); },
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { var r = T[c.dataIndex]; return r.name + '  60일선 ' + pct(r.px / r.ma60 - 1) + ' · 20일선 ' + pct(r.px / r.ma20 - 1) + ' · 기준가 대비 ' + pct(r.ret); } } } },
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { var r = T[c.dataIndex]; return r.name + '  60일선 ' + pct(r.px / r.ma60 - 1) + ' · 20일선 ' + pct(r.px / r.ma20 - 1) + ' · ' + PN[PER] + ' ' + pct(r.ret); } } } },
         scales: { x: { title: { display: true, text: '60일선 대비 (%, ±45에서 자름)' }, grid: { color: '#eceff4' } }, y: { title: { display: true, text: '20일선 대비 (%)' }, grid: { color: '#eceff4' } } } } });
   }
   window.svSigRender = draw;
@@ -7981,6 +7996,7 @@ try { localStorage.removeItem('tg_msgs_v1'); } catch(_) {}
     var btn = document.getElementById('sig-btn'); if (!btn) return;
     btn.addEventListener('click', function () { setOpen(document.getElementById('sv-sig').hidden); });
     document.getElementById('sv-sig-tiles').addEventListener('click', function (e) { var t = e.target.closest('.tile'); if (t) goRow(t.getAttribute('data-id')); });
+    document.getElementById('sv-sig-per').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; PER = b.getAttribute('data-p'); try { localStorage.setItem('sv_sig_per', PER); } catch (_) {} draw(window.__svSigList || []); });
     var v = null; try { v = localStorage.getItem(KEY); } catch (_) {}
     setOpen(v !== '0');
   }
