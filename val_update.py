@@ -153,6 +153,11 @@ def main():
             v["asof"] = asof
             s["val"] = v
             ok += 1
+    # 신호 지도 기준가: 추가일 기록이 없는 새 종목에 오늘(KST) 날짜와 현재가를 한 번만 찍는다 (2026-12-21)
+    _td = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
+    for s in stocks:
+        if not s.get("added") and s.get("price_native"):
+            s["added"], s["added_px"] = _td, s["price_native"]; print("  · 추가일 기록:", s.get("name"), _td, s["price_native"])
     if fb: print(f"  · 52주 고저 대체(1년 주봉 종가) {fb}종목")
     print(f"밸류에이션 {ok}/{len(stocks)} 갱신 ({asof})")
     for s, v in list(zip(stocks, vals))[:5]:
