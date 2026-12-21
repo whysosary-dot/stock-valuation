@@ -1817,7 +1817,7 @@ tr.sig-flash td{animation:sigflash 1.6s ease-out}
 <div class="table-wrap">
   <div id="sv-sig" hidden>
     <div class="sgp">
-      <h3>신호 지도 <small>종목마다 아래 조건 5개를 확인해, 걸린 강세 조건 개수에서 걸린 경고 조건 개수를 뺀 점수로 색을 칠함 · 타일을 누르면 아래 표의 그 종목으로 이동</small>
+      <h3>신호 지도 <small>종목마다 아래 조건 5개를 확인해, 걸린 강세 조건 개수에서 걸린 경고 조건 개수를 뺀 점수로 색을 칠함 · 타일을 누르면 네이버 증권이 새 탭으로 열립니다</small>
         <span class="lg"><i style="background:#1543c7"></i>−3 <i style="background:#6f8fe6"></i>−2 <i style="background:#c5d2f6"></i>−1 <i style="background:#eef0f4"></i>0 <i style="background:#f3b9bf"></i>+1 <i style="background:#cf1f2e"></i>+2</span></h3>
       <div class="pad">
         <div class="rule"><b>경고 조건 3개</b> (하나 걸릴 때마다 −1) : ① 선택한 기간 수익률 −20% 이하 <span class="dim">(타일의 "기")</span> · ② 20일선과 60일선을 모두 밑돎 <span class="dim">("선")</span> · ③ 52주 최고가 대비 −40% 이하 <span class="dim">("고")</span><br><b>강세 조건 2개</b> (하나 걸릴 때마다 +1) : ① 주가가 20·60일선 위에 있고 20일선이 60일선 위 <span class="dim">("정")</span> · ② 52주 가격 범위의 위쪽 15% 안 <span class="dim">("신")</span><br><span class="dim">타일의 %는 모든 종목을 같은 기간으로 잰 수익률입니다(1·3개월 = 일봉, 6개월·1년 = 주간 종가 기준, 현지 통화). 기간을 바꾸면 "기" 조건과 색도 그 기간으로 다시 계산됩니다. 추가일 이후 수익률은 타일에 마우스를 올리면 나옵니다. 모두 계산값입니다.</span></div>
@@ -7982,10 +7982,19 @@ try { localStorage.removeItem('tg_msgs_v1'); } catch(_) {}
         pointRadius: T.map(function (r) { return r.fav ? 7 : 4.5; }), pointHoverRadius: 8, pointStyle: T.map(function (r) { return r.fav ? 'rectRot' : 'circle'; }) }] },
       plugins: [lbl],
       options: { maintainAspectRatio: false, animation: false,
-        onClick: function (e, el) { if (el && el.length) goRow(T[el[0].index].s._id); },
+        onClick: function (e, el) { if (el && el.length) window.open(nvUrl(T[el[0].index].s), '_blank', 'noopener'); },
         plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { var r = T[c.dataIndex]; return r.name + '  60일선 ' + pct(r.px / r.ma60 - 1) + ' · 20일선 ' + pct(r.px / r.ma20 - 1) + ' · ' + PN[PER] + ' ' + pct(r.ret); } } } },
         scales: { x: { title: { display: true, text: '60일선 대비 (%, ±45에서 자름)' }, grid: { color: '#eceff4' } }, y: { title: { display: true, text: '20일선 대비 (%)' }, grid: { color: '#eceff4' } } } } });
   }
+  // 네이버 증권 주소 — 표의 기업명 링크와 같은 규칙(국내 = 6자리 코드, 해외 = naver_code)
+  function nvUrl(s) {
+    var t = String(s.ticker || ''), code = t.split('.')[0];
+    if (/\.(KS|KQ)$/.test(t)) return 'https://m.stock.naver.com/domestic/stock/' + code + '/total';
+    if (/\.TW$/.test(t)) return 'https://www.google.com/finance/quote/' + code + ':TPE';     // 대만은 네이버 해외주식에 없음
+    if (/\.TWO$/.test(t)) return 'https://www.google.com/finance/quote/' + code + ':TPEX';
+    return 'https://m.stock.naver.com/worldstock/stock/' + (s.naver_code || code) + '/total';
+  }
+  function goNv(id) { var st = (typeof state !== 'undefined' ? state.stocks : []).filter(function (x) { return x._id === id; })[0]; if (st) window.open(nvUrl(st), '_blank', 'noopener'); }
   window.svSigRender = draw;
   function setOpen(on) {
     var box = document.getElementById('sv-sig'), btn = document.getElementById('sig-btn'); if (!box || !btn) return;
@@ -7995,7 +8004,7 @@ try { localStorage.removeItem('tg_msgs_v1'); } catch(_) {}
   function init() {
     var btn = document.getElementById('sig-btn'); if (!btn) return;
     btn.addEventListener('click', function () { setOpen(document.getElementById('sv-sig').hidden); });
-    document.getElementById('sv-sig-tiles').addEventListener('click', function (e) { var t = e.target.closest('.tile'); if (t) goRow(t.getAttribute('data-id')); });
+    document.getElementById('sv-sig-tiles').addEventListener('click', function (e) { var t = e.target.closest('.tile'); if (t) goNv(t.getAttribute('data-id')); });
     document.getElementById('sv-sig-per').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; PER = b.getAttribute('data-p'); try { localStorage.setItem('sv_sig_per', PER); } catch (_) {} draw(window.__svSigList || []); });
     var v = null; try { v = localStorage.getItem(KEY); } catch (_) {}
     setOpen(v !== '0');
