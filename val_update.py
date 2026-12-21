@@ -103,6 +103,36 @@ def fin_kr(code):
     return {"y": int(y), "q": q}
 
 
+def flow_kr(code):
+    """국내 종목 투자자별 순매수(네이버 증권 '투자자별 매매동향', 주 단위) — 최근 60거래일에서 연속일수·누적을 계산(계산값).
+    반환 {"asof": "YYYYMMDD", "i_stk": 기관 연속(+순매수/−순매도 일수), "f_stk": 외국인 연속, "i5","i20","f5","f20": 누적 금액(억원, 순매수량×그날 종가 근사), "i": [최근 20일 기관 순매수량, 옛→최근], "f": [...]}"""
+    d = gj(f"https://m.stock.naver.com/api/stock/{code}/trend?pageSize=60")
+    if not isinstance(d, list) or not d: return None
+    rows = sorted(d, key=lambda x: x.get("bizdate") or "", reverse=True)
+    q = lambda r, k: num(r.get(k)) or 0
+    def streak(k):
+        n = 0; sg = 0
+        for r in rows:
+            v = q(r, k)
+            if v == 0: break
+            if sg == 0: sg = 1 if v > 0 else -1
+            if (v > 0) != (sg > 0): break
+            n += 1
+        return n * sg
+    amt = lambda k, n: round(sum(q(r, k) * (num(r.get("closePrice")) or 0) for r in rows[:n]) / 1e8, 1)
+    return {"asof": rows[0].get("bizdate"), "i_stk": streak("organPureBuyQuant"), "f_stk": streak("foreignerPureBuyQuant"),
+            "i5": amt("organPureBuyQuant", 5), "i20": amt("organPureBuyQuant", 20), "f5": amt("foreignerPureBuyQuant", 5), "f20": amt("foreignerPureBuyQuant", 20),
+            "i": [int(q(r, "organPureBuyQuant")) for r in rows[:20]][::-1], "f": [int(q(r, "foreignerPureBuyQuant")) for r in rows[:20]][::-1]}
+
+
+def fetch_flow(s):
+    t = str(s.get("ticker") or ""); code = t.split(".")[0]
+    if re.fullmatch(r"\d{6}", code) and (t.endswith((".KS", ".KQ")) or "." not in t):
+        try: return flow_kr(code)
+        except Exception: return None
+    return None
+
+
 def fetch_fin(s):
     t = str(s.get("ticker") or "")
     code = t.split(".")[0]
@@ -132,6 +162,7 @@ def main():
     with ThreadPoolExecutor(6) as ex:
         vals = list(ex.map(fetch, stocks))
         fins = list(ex.map(fetch_fin, stocks))
+        flows = list(ex.map(fetch_flow, stocks))
     nfin = 0
     for s, f in zip(stocks, fins):
         if f:                      # 조회 실패 시 기존 값 유지
@@ -139,6 +170,10 @@ def main():
             s["fin"] = f
             nfin += 1
     print(f"분기 매출·영업이익 {nfin}/{len(stocks)} 갱신 (국내 종목만)")
+    nfl = 0
+    for s, fl in zip(stocks, flows):
+        if fl: s["flow"] = fl; nfl += 1      # 조회 실패 시 기존 값 유지
+    print(f"투자자별 순매수 {nfl}/{len(stocks)} 갱신 (국내 종목만)")
     ok = fb = 0
     for s, v in zip(stocks, vals):
         v = dict(v or {})

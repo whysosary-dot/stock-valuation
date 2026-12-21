@@ -6758,7 +6758,17 @@ function renderFeedScenarioV2() {
       const d = document.createElement('div'); d.className = 'scn2-val';
       d.innerHTML = cells.map(c => `<span>${c[0]} <b>${c[1] != null ? c[1] : '—'}</b></span>`).join('') + finHtml + (v.asof ? `<span class="asof">${String(v.asof).slice(0, 10)} 기준</span>` : '');
       return d; };
-    const mount = () => { if (!bodyEl.childElementCount) { const vl = valLine(); if (vl) bodyEl.appendChild(vl); const card = makeScenarioCard(item); bodyEl.appendChild(card);
+    /* 수급 한 줄(2026-12-22): 기관·외국인 연속 순매수/순매도 일수와 5·20일 누적(억원), 최근 20일 막대 — val_update.py 가 네이버 투자자별 매매동향에서 계산(국내 종목만) */
+    const flowLine = () => { const stk = scFindStock(item.name), f = stk && stk.flow; if (!f) return null;
+      const eok = x => (x >= 0 ? '+' : '−') + (Math.abs(x) >= 10000 ? (Math.abs(x) / 10000).toFixed(1) + '조' : Math.round(Math.abs(x)).toLocaleString('ko-KR') + '억');
+      const one = (lab, stkN, a5, a20, arr) => { const up = stkN > 0, n = Math.abs(stkN || 0);
+        const mx = Math.max(1, ...(arr || []).map(v => Math.abs(v)));
+        const bars = (arr || []).map(v => `<i style="height:${Math.max(1, Math.round(Math.abs(v) / mx * 11))}px;background:${v > 0 ? '#d3273e' : v < 0 ? '#2f56e8' : '#c5cbd8'};${v < 0 ? 'margin-top:11px;align-self:flex-start' : ''}"></i>`).join('');
+        return `<span title="${lab} 순매수량 최근 20거래일(왼쪽이 과거) · 빨강 = 순매수, 파랑 = 순매도 · 금액은 순매수량 × 그날 종가로 어림한 값">${lab} <b style="color:${n ? (up ? '#d3273e' : '#2f56e8') : 'inherit'}">${n ? n + '일 연속 ' + (up ? '순매수' : '순매도') : '보합'}</b> <span style="font-weight:500;color:var(--text-dim)">5일 ${eok(a5)} · 20일 ${eok(a20)}</span><span class="fbars" style="display:inline-flex;align-items:flex-end;gap:1px;height:22px;margin-left:6px;vertical-align:middle">${bars}</span></span>`; };
+      const d = document.createElement('div'); d.className = 'scn2-val';
+      d.innerHTML = `<span style="color:var(--text-dim)">수급</span>` + one('기관', f.i_stk, f.i5, f.i20, f.i) + one('외국인', f.f_stk, f.f5, f.f20, f.f) + (f.asof ? `<span class="asof">${String(f.asof).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3')} 기준 · 계산값</span>` : '');
+      return d; };
+    const mount = () => { if (!bodyEl.childElementCount) { const vl = valLine(); if (vl) bodyEl.appendChild(vl); const fl = flowLine(); if (fl) bodyEl.appendChild(fl); const card = makeScenarioCard(item); bodyEl.appendChild(card);
       /* 미보유 종목은 카드 맨 아래에 삭제 버튼 — 잘못 추가한 종목을 지울 수 있게 (보유 종목은 잔고 업데이트가 관리하므로 없음) */
       if (!item.held && !item.archived) { const ft = document.createElement('div'); ft.className = 'scn2-foot';
         const del = document.createElement('button'); del.type = 'button'; del.textContent = '🗑 이 종목 삭제';
