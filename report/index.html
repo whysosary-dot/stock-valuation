@@ -297,6 +297,17 @@ $('#q').addEventListener('input', e => { Q = e.target.value.trim().toLowerCase()
     $('#body').innerHTML = `<div class="empty">데이터를 불러오지 못했습니다 (${esc(e.message)})</div>`;
   }
 })();
+
+/* PDF 링크: 네이버 서버가 파일을 '다운로드용(octet-stream)'으로 내려줘서 그냥 열면 저장됨 → 받아서 PDF 로 표시해 새 탭에서 바로 열기 (2026-12-22) */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]'); if (!a || !/\.pdf(\?|$)/i.test(a.href) || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  var w = window.open('about:blank', '_blank');
+  try { if (w) { w.document.title = '리포트 여는 중…'; w.document.body.innerHTML = '<p style="font:14px -apple-system,sans-serif;padding:24px;color:#475467">리포트 여는 중…</p>'; } } catch (_) {}
+  fetch(a.href).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(function (b) { var u = URL.createObjectURL(new Blob([b], { type: 'application/pdf' })); if (w) w.location.href = u; else location.href = u; })
+    .catch(function () { if (w) w.location.href = a.href; else window.open(a.href, '_blank'); });
+});
 </script>
 </body>
 </html>
