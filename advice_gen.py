@@ -94,7 +94,7 @@ def portfolio_review(d, a, b):
         nm = x.get("name"); amt = float(x.get("amt") or 0); t = tg.get(str(nm or "").replace(" ", "").lower()) or {}
         line = f"- {nm} | 비중 {amt/tot*100:.1f}%" + (f" (목표 {t.get('pct')}% · 리서치 {t.get('entry')}/메인 {t.get('core')}/추가 {t.get('alpha')})" if t.get("pct") else " (목표 없음)")
         if nm != "현금":
-            line += f" | 수량 {x.get('qty')} · 평단 {x.get('avgPx')} | 안전 {x.get('safePx')} / 매도 {x.get('sellPx')} / 시기 {x.get('sellWhen')}"
+            line += f" | 수량 {x.get('qty')} · 평단 {x.get('avgPx')} | 안전 {x.get('safePx')} / 매도 {x.get('sellPx')}{('~' + str(x.get('sellPx2'))) if x.get('sellPx2') else ''} / 시기 {x.get('sellWhen')}"
             line += f"\n    매수: {strip(x.get('buy'))[:400] or '(비어 있음)'}\n    매도: {strip(x.get('sell'))[:400] or '(비어 있음)'}"
             g = g6_line(x.get("grid6")); line += f"\n    6격자: {g or '(미작성)'}"
         print(line)

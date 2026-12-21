@@ -1058,6 +1058,8 @@
   .scn2-bar .tr { position:relative; height:8px; border-radius:4px; background:linear-gradient(90deg,#8298f5,#dde1ec 50%,#f28e9a); border:1px solid #b9c1d2; }
   .scn2-bar .tr i { position:absolute; top:-4px; width:14px; height:14px; border-radius:50%; background:var(--text); border:2px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.3); transform:translateX(-50%); }
   /* 점은 위치와 상관없이 항상 검정 (양 끝에서 파랑·빨강으로 바뀌던 것 제거, 2026-12-01) */
+  .scn2-bar .tr .zone { position:absolute; top:-1px; bottom:-1px; right:-1px; border-radius:0 4px 4px 0; border-left:2px solid #d3273e; background:repeating-linear-gradient(135deg, rgba(211,39,62,.60) 0 3px, rgba(211,39,62,.22) 3px 6px); }
+  .scn2-bar .tr .zone.in { box-shadow:0 0 0 2px rgba(211,39,62,.25); }
   .scn2-bar .none { font-size:11.5px; color:var(--text-dim); }
   .scn2-rr { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .scn2-rr .v { font-weight:800; font-size:14px; }
@@ -3969,9 +3971,9 @@ function autoSnapshotDiary() {
     if (!probeText((item.buy || '') + (item.sell || '') + (item.cmt || '')) && !g6now) return;
     if (!Array.isArray(item.hist)) item.hist = [];
     const snap = { d: today, buy: item.buy || '', sell: item.sell || '', cmt: item.cmt || '',
-                   safePx: item.safePx || '', sellPx: item.sellPx || '', sellWhen: item.sellWhen || '', g6: g6now };
+                   safePx: item.safePx || '', sellPx: item.sellPx || '', sellPx2: item.sellPx2 || '', sellWhen: item.sellWhen || '', g6: g6now };
     const last = item.hist[0];
-    if (last && ['buy','sell','cmt','safePx','sellPx','sellWhen'].every(k => (last[k] || '') === (snap[k] || '')) && g6Sig(last.g6) === g6Sig(g6now)) return;
+    if (last && ['buy','sell','cmt','safePx','sellPx','sellPx2','sellWhen'].every(k => (last[k] || '') === (snap[k] || '')) && g6Sig(last.g6) === g6Sig(g6now)) return;
     item.hist = item.hist.filter(h => h.d !== today); item.hist.unshift(snap);
     if (item.hist.length > 30) item.hist.length = 30;
     done.push('🗂 ' + (item.name || '(이름 없음)'));
@@ -4532,7 +4534,7 @@ function scList() {
 /* 이력 비교용 키 — 서식·공백·문장 끝 마침표 차이는 같은 내용으로 본다 */
 function scHistKey(h) {
   const txt = v => { const p = document.createElement('div'); p.innerHTML = v || ''; return (p.innerText || p.textContent || '').replace(/\s+/g, ' ').trim().replace(/[.。]+$/, ''); };
-  return JSON.stringify([txt(h.buy), txt(h.sell), txt(h.cmt), String(h.safePx || '').trim(), String(h.sellPx || '').trim(), String(h.sellWhen || '').trim(), g6Sig(h.g6 !== undefined ? h.g6 : g6Snap(h.grid6))]);
+  return JSON.stringify([txt(h.buy), txt(h.sell), txt(h.cmt), String(h.safePx || '').trim(), String(h.sellPx || '').trim() + (h.sellPx2 ? '~' + String(h.sellPx2).trim() : ''), String(h.sellWhen || '').trim(), g6Sig(h.g6 !== undefined ? h.g6 : g6Snap(h.grid6))]);
 }
 /* 내용이 같은 이력이 연달아 있으면 과거 것 하나만 남김 (hist 는 최신순) */
 function scDedupeHist(item) {
@@ -4624,7 +4626,7 @@ function scSave(item, field, value) {
       if ((probe.innerText || '').trim() || g6b) {
         item.hist.unshift({ d: item.updated, buy: item.buy || '', sell: item.sell || '', cmt: item.cmt || '',
                             safePx: item.safePx || '',
-                            sellPx: item.sellPx || '', sellWhen: item.sellWhen || '', g6: g6b });
+                            sellPx: item.sellPx || '', sellPx2: item.sellPx2 || '', sellWhen: item.sellWhen || '', g6: g6b });
         if (item.hist.length > 20) item.hist.length = 20;
       }
     }
@@ -4829,6 +4831,20 @@ function makeScenarioCard(item) {
     whenInp.className = 'sc-when'; whenInp.type = 'text'; whenInp.placeholder = whenPh;
     whenInp.value = item[whenKey] || '';
     whenInp.addEventListener('input', () => scSave(item, whenKey, whenInp.value));
+    if (pxKey === 'sellPx') {   // 매도 레인지(2026-12-22): 하단(이상) ~ 상단(이하). 상단은 비워도 됨 — 손익비는 하단 기준, 상단 기준 값은 옆에 함께 표시
+      pxLab.textContent = '매도 주가'; pxInp.placeholder = '하단 (이상)'; pxInp.title = '매도 레인지 하단 — 이 가격 이상이면 매도 검토';
+      const brk = document.createElement('span'); brk.style.cssText = 'flex-basis:100%;height:0';
+      const lab2 = document.createElement('label'); lab2.textContent = '~ 상단'; lab2.style.cssText = 'min-width:52px;text-align:right';
+      const px2 = document.createElement('input'); px2.className = 'sc-px'; px2.type = 'text'; px2.inputMode = 'numeric'; px2.placeholder = '상단 (이하)'; px2.title = '매도 레인지 상단 — 비워 두면 한 가격으로 표시';
+      px2.value = item.sellPx2 ? Number(item.sellPx2).toLocaleString('ko-KR') : '';
+      const updn2 = document.createElement('span'); updn2.className = 'sc-updn';
+      const refresh2 = () => { const v = Number(item.sellPx2) || 0; if (!v || !nowPx) { updn2.textContent = ''; return; }
+        const pct = (v / nowPx - 1) * 100, lo = Number(item.sellPx) || 0;
+        updn2.textContent = `현재가 대비 ${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%` + (lo && v <= lo ? ' · 하단보다 높아야 합니다' : ''); updn2.className = 'sc-updn ' + (pct >= 0 ? 'up' : 'dn'); };
+      px2.addEventListener('input', () => { const v = Number(String(px2.value).replace(/[^\d]/g, '')) || 0; px2.value = v ? v.toLocaleString('ko-KR') : ''; scSave(item, 'sellPx2', v || ''); refresh2(); });
+      pxInp.addEventListener('input', refresh2); refresh2();
+      sub.append(pxLab, pxInp, ...mkCapInp(pxInp, 'sellPx', 'sellCap', refresh), updn, brk, lab2, px2, ...mkCapInp(px2, 'sellPx2', 'sellCap2', refresh2), updn2, whenLab, whenInp);
+    } else
     sub.append(pxLab, pxInp, ...mkCapInp(pxInp, pxKey, pxKey === 'sellPx' ? 'sellCap' : pxKey + 'Cap', refresh), updn, whenLab, whenInp);
     if (whenKey === 'sellWhen') {   // 시기 시각화 — 줄 전체 폭으로 아래에
       const viz = document.createElement('div'); viz.className = 'sc-when-viz';
@@ -4904,7 +4920,7 @@ function makeScenarioCard(item) {
       if (!px && !when && !safe) return;
       const meta = [];
       if (safe) meta.push('안전마진 ' + Number(safe).toLocaleString('ko-KR') + '원');
-      if (px) meta.push(`${pxLab} ` + Number(px).toLocaleString('ko-KR') + '원');
+      if (px) meta.push(`${pxLab} ` + Number(px).toLocaleString('ko-KR') + (lab === '매도 계획' && h.sellPx2 ? '~' + Number(h.sellPx2).toLocaleString('ko-KR') : '') + '원');
       if (when) meta.push(String(when));
       const line = document.createElement('div');
       line.innerHTML = `<span style="opacity:.75;">${lab} · </span>` + meta.join(' · ').replace(/</g, '&lt;');
@@ -6617,9 +6633,12 @@ function scnPriceInfo(item) {
     up = (sell / px - 1) * 100; dn = Math.max(0, (1 - safe / px) * 100);
     if (px <= safe) { rr = Infinity; state = up > 0 ? 'best' : 'none'; } else { rr = up / dn; state = up <= 0 ? 'none' : rr >= 3 ? 'go' : 'no'; }
   }
+  // 매도 레인지 상단(sellPx2 > sellPx 일 때만 유효). 손익비·상태는 하단 기준 그대로, rr2 = 상단 기준 손익비
+  const sell2 = Number(item.sellPx2) > sell && sell > 0 ? Number(item.sellPx2) : 0; let rr2 = null;
+  if (sell2 && px > 0 && safe > 0 && px > safe && dn > 0) rr2 = (sell2 / px - 1) * 100 / dn;
   const ret = (src === '현재가' && px > 0 && avg > 0) ? (px / avg - 1) * 100 : null;   // 평단 대체 시에는 수익률 표시 안 함
   const cur = stk ? (stk.currency || 'KRW') : 'KRW';
-  return { stk, px, src, sell, safe, avg, rr, state, up, dn, ret, cur };
+  return { stk, px, src, sell, sell2, rr2, safe, avg, rr, state, up, dn, ret, cur };
 }
 function renderFeedScenarioV2() {
   try { let ch = false; scList().forEach(it => { if (scDedupeHist(it)) ch = true; }); if (ch) saveDiaryData(diary.data); } catch (_) {}
@@ -6751,19 +6770,21 @@ function renderFeedScenarioV2() {
     // 위 행(가격 막대·손익비·수정일)은 paint() 로 그린다 — 카드 안에서 안전마진·매도 주가·시총을 고치면 바로 다시 그려 손익비가 즉시 바뀐다
     const paint = () => {
     const p = scnPriceInfo(item);
-    const rrTxt = p.rr == null ? '—' : p.rr === Infinity ? '∞' : p.rr.toFixed(1);
+    const rrTxt = p.rr == null ? '—' : p.rr === Infinity ? '∞' : p.rr.toFixed(1) + (p.rr2 != null && p.rr2 > p.rr ? `<small style="font-size:.62em;font-weight:700;opacity:.8">~${p.rr2.toFixed(1)}</small>` : '');
     const rrLab = { best: '안전가 이하', go: '', no: '', none: '상방 없음', miss: '가격 미설정' }[p.state];   // '접근 가능/금지' 문구는 2026-12-01 삭제 (기준: 손익비 3)
     let barHtml;
     if (p.px > 0 && p.safe > 0 && p.sell > 0 && p.sell > p.safe) {
-      const pos = Math.max(0, Math.min(100, (p.px - p.safe) / (p.sell - p.safe) * 100));
+      const end = p.sell2 || p.sell;   // 막대 오른쪽 끝 = 매도 레인지 상단(없으면 매도가)
+      const pos = Math.max(0, Math.min(100, (p.px - p.safe) / (end - p.safe) * 100));
+      const zoneL = p.sell2 ? (p.sell - p.safe) / (end - p.safe) * 100 : null;
       /* 안전·매도 가격에 해당하는 시총을 막대 아래 양 끝에 작게(절대 위치 — 행 높이는 그대로) — 카드에 시총을 직접 넣었으면 그 값, 아니면 현재 시총 × 가격 ÷ 현재가 */
       const mcN = p.stk ? Number(p.stk.market_cap_oku) || 0 : 0, pxN = p.stk ? Number(p.stk.price_native) || 0 : 0;
       const capFmt = v => v >= 1000000 ? Math.round(v / 10000).toLocaleString() + '조' : v >= 10000 ? (v / 10000).toFixed(1) + '조' : Math.round(v).toLocaleString() + '억';
       const capTxt = (px, stored, side) => { const v = Number(stored) > 0 ? Number(stored) : (mcN > 0 && pxN > 0 ? px * mcN / pxN : 0);
         return v > 0 ? `<em class="cap ${side}">${capFmt(v)}</em>` : ''; };
       const capNow = mcN > 0 ? `<em class="cap c" title="현재 시가총액">${capFmt(mcN)}</em>` : '';   // 2026-12-04: 현재가처럼 현재 시총도 막대 아래 가운데
-      barHtml = `<div class="lab"><span>안전 ${fmtPx(p.safe, p.cur)}</span><span><b>${p.src} ${fmtPx(p.px, p.cur)}</b>${p.ret != null ? ` <span class="${p.ret >= 0 ? 'up' : 'dn'}" style="color:${p.ret >= 0 ? '#d3273e' : '#2f56e8'}">${p.ret >= 0 ? '+' : ''}${p.ret.toFixed(1)}%</span>` : ''}</span><span>매도 ${fmtPx(p.sell, p.cur)}</span></div>
-        <div class="tr"><i class="${pos <= 0 ? 'lo' : pos >= 100 ? 'hi' : ''}" style="left:${pos}%"></i>${capTxt(p.safe, item.safeCap, 'l')}${capNow}${capTxt(p.sell, item.sellCap, 'r')}</div>`;
+      barHtml = `<div class="lab"><span>안전 ${fmtPx(p.safe, p.cur)}</span><span><b>${p.src} ${fmtPx(p.px, p.cur)}</b>${p.ret != null ? ` <span class="${p.ret >= 0 ? 'up' : 'dn'}" style="color:${p.ret >= 0 ? '#d3273e' : '#2f56e8'}">${p.ret >= 0 ? '+' : ''}${p.ret.toFixed(1)}%</span>` : ''}</span><span>매도 ${fmtPx(p.sell, p.cur)}${p.sell2 ? '~' + fmtPx(p.sell2, p.cur) : ''}</span></div>
+        <div class="tr"${p.sell2 ? ` title="매도 레인지 ${fmtPx(p.sell, p.cur)} 이상 ~ ${fmtPx(p.sell2, p.cur)} 이하 (빗금 구간)"` : ''}>${zoneL != null ? `<b class="zone${p.px >= p.sell ? ' in' : ''}" style="left:${zoneL}%"></b>` : ''}<i class="${pos <= 0 ? 'lo' : pos >= 100 ? 'hi' : ''}" style="left:${pos}%"></i>${capTxt(p.safe, item.safeCap, 'l')}${capNow}${p.sell2 ? capTxt(p.sell, item.sellCap, 'r').replace('</em>', '~' + (capTxt(p.sell2, item.sellCap2, 'r').replace(/<[^>]+>/g, '')) + '</em>') : capTxt(p.sell, item.sellCap, 'r')}</div>`;
     } else if (scIsCash(item)) barHtml = '';
     else barHtml = `<div class="none">${p.px > 0 ? `${p.src} ${fmtPx(p.px, p.cur)}${p.ret != null ? ` · 수익률 ${p.ret >= 0 ? '+' : ''}${p.ret.toFixed(1)}%` : ''} · ` : ''}안전마진가·매도주가를 넣으면 위치와 손익비가 표시됩니다</div>`;
     const whenHtml = scIsCash(item) ? '' : scWhenRow(item);
