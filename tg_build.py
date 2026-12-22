@@ -149,6 +149,11 @@ def main():
     if not sp.exists() and (_FB / sp.name).exists():
         sp = _FB / sp.name
     summ = json.loads(sp.read_text()) if sp.exists() else {}
+    # 중요도 점수(1~5, Claude 작성) — scores_<date>.json {"KR:005930": 4, ...}. 없으면 점수 없이 진행
+    scp = WORK / f"scores_{DATE}.json"
+    if not scp.exists() and (_FB / scp.name).exists():
+        scp = _FB / scp.name
+    scores = json.loads(scp.read_text()) if scp.exists() else {}
     if not summ:
         print("⚠ 요약 파일 없음 — 요약 없이 진행")
 
@@ -191,6 +196,7 @@ def main():
             "key": s["key"], "mkt": s["mkt"], "code": s["code"], "name": s["name"], "market": s.get("market") or v.get("exchange"),
             "mentions": s["mentions"], "channels": s["channels"],
             "summary": (summ.get(s["key"]) or "").strip(),
+            **({"score": max(1, min(5, int(scores[s["key"]])))} if str(scores.get(s["key"], "")).strip().isdigit() else {}),
             "last_seen": seen.get(s["key"]), "new": s["key"] not in seen,
             "val": {**v, "pos52": pos52},
         })
@@ -199,7 +205,8 @@ def main():
            "total_msgs": m.get("total_msgs"), "channels": m.get("channels"),
            "counts": {"stocks": len(items), "kr": sum(1 for i in items if i["mkt"] == "KR"),
                       "us": sum(1 for i in items if i["mkt"] == "US"), "new": sum(1 for i in items if i["new"]),
-                      "summarized": sum(1 for i in items if i["summary"])},
+                      "summarized": sum(1 for i in items if i["summary"]),
+                      "scored": sum(1 for i in items if "score" in i), "top": sum(1 for i in items if i.get("score", 0) >= 4)},
            "items": items}
     print(f"  신규 {out['counts']['new']} · 밸류 확보 {sum(1 for i in items if i['val'].get('price'))}/{len(items)}")
 

@@ -46,6 +46,7 @@
   .nm a{color:inherit;text-decoration:none}
   .code{font-size:11px;color:var(--dim)}
   .tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;color:#fff;background:#94a3b8}
+  .tag.sc{background:#94a3b8} .tag.sc.hi{background:#dc2626} .stat.top-stat b{color:#dc2626}
   .tag.new{background:var(--green)} .tag.kr{background:#b91c1c} .tag.us{background:#1d4ed8} .tag.watch{background:#7c3aed} .tag.held{background:var(--gold)}
   .cnt{margin-left:auto;font-size:11.5px;color:var(--dim);white-space:nowrap}
   .cnt b{color:var(--tg);font-size:13px}
@@ -95,6 +96,7 @@
 </div>
 <script>
 const DATA_BASE = './data/';
+let HAS_SCORE = false, USER_FILTER = false;
 let INDEX = null, CUR = null, FILTER = 'all', Q = '', SORT = 'ch', CH = '', CHS_OPEN = false;
 /* 즐겨찾기 — 날짜별로 이 브라우저(localStorage)에 저장 */
 const FAV_KEY = 'tg_favs_v1';
@@ -127,6 +129,9 @@ async function loadIndex() { const r = await fetch(DATA_BASE + 'index.json?cb=' 
 async function loadDate(d) { const r = await fetch(DATA_BASE + d + '.json?cb=' + Date.now()); if (!r.ok) throw new Error(d + ' ' + r.status); CUR = await r.json(); CH = '';
   // 오탐(종목명이 다른 뜻으로 매칭)은 카드에서 제외 — 과거 파일 호환용. 새 파일은 tg_build.py 가 미리 뺀다
   if (CUR.items) { CUR.items = CUR.items.filter(i => !String(i.summary || '').trim().startsWith('오탐')); const c = CUR.counts || {}; c.stocks = CUR.items.length; c.kr = CUR.items.filter(i => i.mkt === 'KR').length; c.us = CUR.items.filter(i => i.mkt === 'US').length; c.new = CUR.items.filter(i => i.new).length; CUR.counts = c; }
+  // 중요도 점수(2026-12-23~): 점수가 있는 날은 4점 이상만 먼저 보여준다. 점수가 없는 옛 날짜는 전체
+  HAS_SCORE = (CUR.items || []).some(i => i.score != null);
+  if (HAS_SCORE && !USER_FILTER) FILTER = 'top'; else if (!HAS_SCORE && FILTER === 'top') FILTER = 'all';
   render(); }
 
 function renderDates() {
@@ -142,12 +147,13 @@ function renderDates() {
   $('#dprev').onclick = () => { if (k < ds.length - 1) loadDate(ds[k + 1].date); };
   $('#dnext').onclick = () => { if (k > 0) loadDate(ds[k - 1].date); };
 }
-function setFilter(f) { FILTER = (FILTER === f && f !== 'all') ? 'all' : f; render(); }
+function setFilter(f) { USER_FILTER = true; FILTER = (FILTER === f && f !== 'all') ? 'all' : f; render(); }
 
 function matches(it) {
   if (Q) { const hay = [it.name, it.code, it.summary, ...(it.channels || [])].join(' ').toLowerCase(); if (!hay.includes(Q)) return false; }
   if (CH && !(it.channels || []).includes(CH)) return false;
   const w = WATCH.get(it.key);
+  if (FILTER === 'top') return (it.score || 0) >= 4;
   if (FILTER === 'new') return !!it.new;
   if (FILTER === 'kr') return it.mkt === 'KR';
   if (FILTER === 'us') return it.mkt === 'US';
@@ -167,13 +173,14 @@ function sortItems(a) {
     case 'pbr': return a.sort((x, y) => cmpNum(v(x, 'pbr') > 0 ? v(x, 'pbr') : null, v(y, 'pbr') > 0 ? v(y, 'pbr') : null, true));
     case 'pos52': return a.sort((x, y) => cmpNum(v(x, 'pos52'), v(y, 'pos52'), true));
     case 'chg': return a.sort((x, y) => cmpNum(v(x, 'chg'), v(y, 'chg'), false));
-    default: return a.sort((x, y) => (y.channels.length - x.channels.length) || (y.mentions - x.mentions) || x.name.localeCompare(y.name, 'ko'));
+    default: return a.sort((x, y) => ((y.score || 0) - (x.score || 0)) || (y.channels.length - x.channels.length) || (y.mentions - x.mentions) || x.name.localeCompare(y.name, 'ko'));
   }
 }
 
 function card(it) {
   const v = it.val || {}, w = WATCH.get(it.key);
   const tags = [`<span class="tag ${it.mkt.toLowerCase()}">${it.mkt === 'KR' ? (it.market || 'KR') : (v.exchange || 'US')}</span>`];
+  if (it.score != null) tags.push(`<span class="tag sc${it.score >= 4 ? ' hi' : ''}" title="중요도 ${it.score}점 (5점 만점) — Claude 가 매긴 점수">${it.score}점</span>`);
   if (it.new) tags.push('<span class="tag new">신규</span>');
   if (w && w.held) tags.push('<span class="tag held">보유</span>'); else if (w) tags.push('<span class="tag watch">관심</span>');
   const link = it.mkt === 'KR' ? `https://m.stock.naver.com/domestic/stock/${it.code}/total` : `https://m.stock.naver.com/worldstock/stock/${it.code}${v.exchange === 'NASDAQ' ? '.O' : ''}/total`;
@@ -205,7 +212,8 @@ function render() {
   const multi = items.filter(i => (i.channels || []).length >= 2).length;
   const favN = items.filter(i => isFav(CUR.date, i.key)).length;
   const st = (f, cls, n, label) => `<div class="stat ${cls} ${FILTER === f ? 'on' : ''}" data-f="${f}"><b>${n}</b><span>${label}</span></div>`;
-  $('#stats').innerHTML = st('all', '', items.length, '언급 종목') + st('new', 'new', k.new || 0, '신규 (30일 내 첫 등장)')
+  const topN = items.filter(i => (i.score || 0) >= 4).length;
+  $('#stats').innerHTML = (HAS_SCORE ? st('top', 'top-stat', topN, '중요 (4점 이상)') : '') + st('all', '', items.length, '언급 종목 전체') + st('new', 'new', k.new || 0, '신규 (30일 내 첫 등장)')
     + st('kr', 'kr', k.kr || 0, '한국') + st('us', 'us', k.us || 0, '미국') + st('multi', '', multi, '2개 채널 이상')
     + (WATCH.size ? st('watch', 'watch', watchN, '관심·보유') : '')
     + st('fav', 'fav-stat', favN, '즐겨찾기')
@@ -225,7 +233,7 @@ function render() {
   const list = sortItems(items.filter(matches));
   $('#body').innerHTML = list.length ? `<div class="grid">${list.map(card).join('')}</div>` : (FILTER === 'fav' ? '<div class="empty">이 날짜에 즐겨찾기한 종목이 없습니다. 카드의 ★ 를 눌러 추가하세요.</div>' : '<div class="empty">조건에 맞는 종목이 없습니다</div>');
   $('#body').querySelectorAll('.favbtn').forEach(b => b.onclick = e => { e.preventDefault(); toggleFav(CUR.date, b.dataset.k); });
-  $('#foot').innerHTML = `수집 ${CUR.date} · 빌드 ${(CUR.built_at || '').replace('T', ' ').slice(0, 16)} · 요약은 Claude 가 채널 메시지를 읽고 한 줄로 정리한 것(원문은 공개 저장소에 올리지 않음) · 밸류에이션은 네이버 증권 기준 · 종목명 클릭 시 네이버 종목 페이지. 관심·보유 표시는 대시보드에 GitHub PAT 가 설정된 기기에서만. ★ 즐겨찾기는 날짜별로 이 브라우저에 저장(기기 간 동기화 안 됨).`;
+  $('#foot').innerHTML = `수집 ${CUR.date} · 빌드 ${(CUR.built_at || '').replace('T', ' ').slice(0, 16)} · 중요도 점수(1~5)는 Claude 판단 — 4점 = 종목 고유의 새 사실에 숫자가 붙은 것(수주·계약·실적 추정·목표가 변경·임상·정책 영향), 5점 = 그중 규모가 큰 사건, 3점 이하 = 테마 목록·단순 등락·곁다리 언급 · 요약은 Claude 가 채널 메시지를 읽고 한 줄로 정리한 것(원문은 공개 저장소에 올리지 않음) · 밸류에이션은 네이버 증권 기준 · 종목명 클릭 시 네이버 종목 페이지. 관심·보유 표시는 대시보드에 GitHub PAT 가 설정된 기기에서만. ★ 즐겨찾기는 날짜별로 이 브라우저에 저장(기기 간 동기화 안 됨).`;
 }
 
 $('#q').addEventListener('input', e => { Q = e.target.value.trim().toLowerCase(); render(); });
