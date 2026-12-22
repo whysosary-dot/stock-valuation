@@ -1776,7 +1776,6 @@ tr.sig-flash td{animation:sigflash 1.6s ease-out}
   <button class="page-tab-btn" data-page="interest"><span class="ic">👀</span> Interest</button>
   <button class="page-tab-btn" data-page="report"><span class="ic">📑</span> Report</button>
   <button class="page-tab-btn" data-page="telegram"><span class="ic">📨</span> Telegram</button>
-  <button class="page-tab-btn" data-page="x"><span class="ic">𝕏</span> X</button>
   <button class="page-tab-btn" data-page="chart"><span class="ic">📉</span> Chart</button>
   <button class="page-tab-btn" data-page="index"><span class="ic">📈</span> Index</button>
   <button class="page-tab-btn" data-page="dart"><span class="ic">📋</span> Dart</button>
@@ -1913,11 +1912,6 @@ tr.sig-flash td{animation:sigflash 1.6s ease-out}
   <!-- 텔레그램 채널 언급 종목 — same-origin ./telegram/ , 데이터는 telegram/data/*.json (매일 23:50 자동 수집) -->
   <iframe id="telegram-frame" style="width:100%;height:calc(100vh - 48px);border:none;display:block;" loading="lazy" title="Telegram"></iframe>
 </div><!-- /page-telegram -->
-
-<div id="page-x" class="page">
-  <!-- X 팔로우 계정 데일리 — same-origin ./x/ , 데이터는 x/data/*.json (매일 05:30 자동 수집) -->
-  <iframe id="x-frame" style="width:100%;height:calc(100vh - 48px);border:none;display:block;" loading="lazy" title="X"></iframe>
-</div><!-- /page-x -->
 
 <div id="page-earnboard" class="page">
   <!-- 실적 서프라이즈 보드 — same-origin ./earnboard/ , 데이터는 earnboard/data/<시즌>.json (실적 시즌 종료 후 earnboard.py 로 생성) -->
@@ -3331,7 +3325,6 @@ const IFRAME_TAB_SRC = {
   earnboard: './earnboard/index.html?v=' + Math.floor(Date.now()/60000),  // 🎯 실적 서프라이즈 보드 (same-origin)
   report:    './report/index.html?v=' + Date.now(),  // 증권사 리포트 정리 (same-origin)
   telegram:  './telegram/index.html?v=' + Date.now(),
-  x:         './x/index.html?v=' + Date.now(),  // X 팔로우 계정 데일리 (same-origin)  // 텔레그램 채널 언급 종목 (same-origin)
   chart:     './chart/index.html?v=' + Math.floor(Date.now()/60000),
   schedule:  './schedule/index.html?v=' + Math.floor(Date.now()/60000),  // 🗓 Schedule 탭 (same-origin)  // Chart 탭 (same-origin, 1분 단위 캐시 무효화 — Pages CDN·사파리 iframe 캐시 대응)
   // sheet 은 X-Frame-Options 로 iframe 차단되어 안내 페이지로 대체 (IFRAME_TAB_SRC 등록 X)
@@ -3558,7 +3551,6 @@ const TAB_REPOS = {
   // 2026-12-11 추가 — 같은 저장소 안의 탭은 폴더(path)·브랜치(sha)로 구분
   report:    { repo: 'whysosary-dot/stock-valuation', path: 'report/data' },
   telegram:  { repo: 'whysosary-dot/stock-valuation', path: 'telegram/data' },
-  x:         { repo: 'whysosary-dot/stock-valuation', path: 'x/data' },
   earnboard: { repo: 'whysosary-dot/stock-valuation', path: 'earnboard/data' },
   chart:     { srcs: [{ repo: 'whysosary-dot/stock-valuation', sha: 'data' }, { repo: 'whysosary-dot/stock-valuation', path: 'insights/chart.json' }] },  // 차트 데이터(data 브랜치) + AI 인사이트
   sheet:     { srcs: [{ repo: 'whysosary-dot/invest-private', path: 'sv/sheets' }, { repo: 'whysosary-dot/invest-private', path: 'sv/research' }] },
