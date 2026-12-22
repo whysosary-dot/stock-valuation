@@ -4805,6 +4805,26 @@ function makeScenarioCard(item) {
     pxInp.addEventListener('input', () => { delete item[capKey]; show(); });
     show(); return [lab, inp, unit];
   };
+  // 영업이익(억) × 멀티플(배) → 시총 자동 계산 (2026-12-23). 둘 다 적으면 곱한 값이 시총 칸에 들어가고, 시총 칸이 주가까지 계산한다
+  const mkOpInp = (capEls, pxInp, opKey, mulKey) => {
+    const capInp = capEls[1];
+    const mk = (ph, w, mode) => { const i = document.createElement('input'); i.className = 'sc-px sc-opm'; i.type = 'text'; i.inputMode = mode; i.placeholder = ph; i.style.cssText = `width:${w}px;min-width:0`; i.disabled = capInp.disabled; return i; };
+    const sp = t => { const e = document.createElement('span'); e.className = 'sc-cap-unit'; e.textContent = t; return e; };
+    const lab = document.createElement('label'); lab.textContent = '영업이익'; lab.className = 'sc-cap-lab';
+    const op = mk('영업이익', 78, 'numeric'), mul = mk('멀티플', 58, 'decimal');
+    op.title = mul.title = capInp.disabled ? 'Stock 탭에 이 종목의 주가·시총이 없어 계산할 수 없어요' : '영업이익(억)과 멀티플(배)을 적으면 둘을 곱한 값이 시총에 들어가고 주가가 자동 계산돼요';
+    op.value = Number(item[opKey]) ? Number(item[opKey]).toLocaleString('ko-KR') : ''; mul.value = Number(item[mulKey]) ? String(item[mulKey]) : '';
+    const mark = () => { const o = Number(item[opKey]) || 0, m = Number(item[mulKey]) || 0, c = Number(String(capInp.value).replace(/[^\d]/g, '')) || 0;
+      const off = o > 0 && m > 0 && c > 0 && Math.abs(o * m / c - 1) > 0.006; op.style.opacity = mul.style.opacity = off ? '.45' : '';
+      op.title = mul.title = off ? `영업이익 × 멀티플 = ${Math.round(o * m).toLocaleString('ko-KR')}억인데 시총 칸은 ${c.toLocaleString('ko-KR')}억이에요 (주가나 시총을 따로 고친 경우). 여기 숫자를 다시 적으면 시총이 맞춰져요` : op.title; };
+    const apply = () => { const o = Number(item[opKey]) || 0, m = Number(item[mulKey]) || 0;
+      if (o > 0 && m > 0 && !capInp.disabled) { capInp.value = String(Math.round(o * m)); capInp.dispatchEvent(new Event('input')); }
+      mark(); };
+    op.addEventListener('input', () => { const v = Number(String(op.value).replace(/[^\d]/g, '')) || 0; op.value = v ? v.toLocaleString('ko-KR') : ''; scSave(item, opKey, v || ''); apply(); });
+    mul.addEventListener('input', () => { const t = String(mul.value).replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1'); mul.value = t; const v = Number(t) || 0; scSave(item, mulKey, v || ''); apply(); });
+    capInp.addEventListener('input', () => setTimeout(mark, 0)); pxInp.addEventListener('input', () => setTimeout(mark, 0));
+    mark(); return [...capEls, lab, op, sp('억 ×'), mul, sp('배')];
+  };
   const mkSub = (label, pxKey, whenKey, pxPh, whenPh) => {
     const sub = document.createElement('div'); sub.className = 'sc-sub';
     const pxLab = document.createElement('label'); pxLab.textContent = label;
@@ -4843,7 +4863,7 @@ function makeScenarioCard(item) {
         updn2.textContent = `현재가 대비 ${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%` + (lo && v <= lo ? ' · 하단보다 높아야 합니다' : ''); updn2.className = 'sc-updn ' + (pct >= 0 ? 'up' : 'dn'); };
       px2.addEventListener('input', () => { const v = Number(String(px2.value).replace(/[^\d]/g, '')) || 0; px2.value = v ? v.toLocaleString('ko-KR') : ''; scSave(item, 'sellPx2', v || ''); refresh2(); });
       pxInp.addEventListener('input', refresh2); refresh2();
-      sub.append(pxLab, pxInp, ...mkCapInp(pxInp, 'sellPx', 'sellCap', refresh), updn, brk, lab2, px2, ...mkCapInp(px2, 'sellPx2', 'sellCap2', refresh2), updn2, whenLab, whenInp);
+      sub.append(pxLab, pxInp, ...mkOpInp(mkCapInp(pxInp, 'sellPx', 'sellCap', refresh), pxInp, 'sellOp', 'sellMul'), updn, brk, lab2, px2, ...mkOpInp(mkCapInp(px2, 'sellPx2', 'sellCap2', refresh2), px2, 'sellOp2', 'sellMul2'), updn2, whenLab, whenInp);
     } else
     sub.append(pxLab, pxInp, ...mkCapInp(pxInp, pxKey, pxKey === 'sellPx' ? 'sellCap' : pxKey + 'Cap', refresh), updn, whenLab, whenInp);
     if (whenKey === 'sellWhen') {   // 시기 시각화 — 줄 전체 폭으로 아래에
