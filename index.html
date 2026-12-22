@@ -8130,7 +8130,7 @@ try { localStorage.removeItem('tg_msgs_v1'); } catch(_) {}
       if(!inds || !inds.length) throw new Error('no data');
       box.innerHTML = '<div class="ixn-grid">' + inds.map((ind,i)=>`
         ${ind.category && ind.category!==(inds[i-1]||{}).category && ind.id && String(ind.id).startsWith('dk_') && !String((inds[i-1]||{}).id||'').startsWith('dk_') ? '<div class="ixn-cat">💊 '+ind.category+' 트래커</div>' : ''}
-        <div class="ixn-card${ind.chartLines&&ind.products?' wide':''}"><h4 class="ixn-t" data-i="${i}">${ind.name} <span style="font-weight:400;font-size:11px;color:var(--text-dim)">${ind.unit||''}</span><span class="ixn-toggle">데이터 ▸</span></h4>
+        <div class="ixn-card${ind.chartLines&&ind.products?' wide':''}"><h4 class="ixn-t" data-i="${i}">${ind.name} <span style="font-weight:400;font-size:11px;color:var(--text-dim)">${ind.unit||''}</span>${ind.listOnly?'':'<span class="ixn-toggle">데이터 ▸</span>'}</h4>
         <div class="src">${ind.source||''}${ind.category?' · '+ind.category:''}</div>
         ${ind.warn?`<div class="ixn-warn">⚠ ${ind.warn}</div>`:''}${ind.desc?`<div class="ixn-desc">${ind.desc}</div>`:''}
         <div class="ixn-box"><canvas id="ixn-${i}"></canvas></div>
@@ -8138,6 +8138,17 @@ try { localStorage.removeItem('tg_msgs_v1'); } catch(_) {}
       inds.forEach((ind,i)=>{
         const data = (ind.data||[]).filter(d=>d&&d.value!=null);
         const cv = document.getElementById('ixn-'+i); if(!cv||!data.length) return;
+        /* listOnly(2026-12-23): 가로축이 날짜가 아닌 목록형 지표(예: 오늘의 한국 브랜드 관찰 목록)는 선으로 이으면 의미가 없어 차트 없이 표만 보여준다 */
+        if (ind.listOnly) {
+          const dv = document.getElementById('ixnd-'+i), cb = cv.closest('.ixn-box'); cb.style.display = 'none'; dv.hidden = false;
+          const rk = v => v >= 999 ? '<span style="color:#9aa3b8">100위 밖</span>' : '#' + v;
+          dv.innerHTML = '<table class="ixn-tbl"><thead><tr><th style="text-align:left">이름</th><th>'+(ind.mainName||'값')+'</th><th>7일 전</th><th style="text-align:left">비고</th></tr></thead><tbody>'
+            + data.map(d => { const up = d.prev7 != null && d.value < 999 ? d.prev7 - d.value : null;
+                return `<tr><td style="text-align:left;font-weight:700;color:${d.listed?'#2563eb':'inherit'}">${d.label}${d.isNew?' <span style="font-size:9.5px;color:#fff;background:#d3273e;border-radius:3px;padding:0 4px">NEW</span>':''}</td><td style="font-weight:700">${rk(d.value)}</td>
+                  <td style="color:${up==null||up===0?'#9aa3b8':(up>0?'#d3273e':'#2f56e8')};font-weight:600">${d.prev7==null?'–':'#'+d.prev7+(up?(up>0?' ▲':' ▼')+Math.abs(up):'')}</td><td style="text-align:left;font-size:10.5px;color:var(--text-dim);white-space:normal">${d.note||''}</td></tr>`; }).join('')
+            + '</tbody></table>';
+          return;
+        }
         /* chartLines + products → 보조 선 (invest-index 엔진과 같은 규약) */
         const extra = (ind.chartLines && ind.products) ? ind.chartLines.map(n=>ind.products.find(p=>p.name===n)).filter(Boolean) : [];
         let labels = data.map(d=>d.label);
@@ -8160,7 +8171,7 @@ try { localStorage.removeItem('tg_msgs_v1'); } catch(_) {}
       });
       /* 지표 이름 클릭 → 차트 ↔ raw 데이터 테이블 토글 */
       box.querySelectorAll('.ixn-t').forEach(t=>t.addEventListener('click', ()=>{
-        const i = +t.dataset.i, ind = inds[i];
+        const i = +t.dataset.i, ind = inds[i]; if (ind.listOnly) return;
         const dv = document.getElementById('ixnd-'+i);
         const cb = t.closest('.ixn-card').querySelector('.ixn-box');
         const tg = t.querySelector('.ixn-toggle');
