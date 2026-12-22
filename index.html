@@ -6787,7 +6787,8 @@ function renderFeedScenarioV2() {
       const end = p.sell2 || p.sell;   // 막대 오른쪽 끝 = 매도 레인지 상단(없으면 매도가)
       /* 현재가 옆 숫자 = 매도가까지 남은 상방(2026-12-22, 예전엔 평단 대비 수익률). 레인지면 하단~상단. 수익률은 마우스를 올리면 나온다 */
       const u1 = (p.sell / p.px - 1) * 100, u2 = p.sell2 ? (p.sell2 / p.px - 1) * 100 : null, sg = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(0);
-      const upTxt = ` <span title="현재가에서 매도가까지 남은 상방${p.sell2 ? ' (하단~상단)' : ''}${p.ret != null ? ' · 평단 대비 수익률 ' + (p.ret >= 0 ? '+' : '') + p.ret.toFixed(1) + '%' : ''}" style="color:${u1 >= 0 ? '#d3273e' : '#2f56e8'}">${sg(u1)}${u2 != null ? '~' + sg(u2).replace(u1 >= 0 && u2 >= 0 ? '+' : '\u0000', '') : ''}%</span>`;
+      const uc = v => `<span style="color:${v >= 0 ? '#d3273e' : '#2f56e8'}">`;   // 하단·상단을 따로 색칠: +는 빨강, −는 파랑
+      const upTxt = ` <span title="현재가에서 매도가까지 남은 상방${p.sell2 ? ' (하단~상단)' : ''}${p.ret != null ? ' · 평단 대비 수익률 ' + (p.ret >= 0 ? '+' : '') + p.ret.toFixed(1) + '%' : ''}">${uc(u1)}${sg(u1)}${u2 == null ? '%' : ''}</span>${u2 != null ? `<span style="color:#8a93a6">~</span>${uc(u2)}${u1 >= 0 && u2 >= 0 ? sg(u2).slice(1) : sg(u2)}%</span>` : ''}</span>`;
       const pos = Math.max(0, Math.min(100, (p.px - p.safe) / (end - p.safe) * 100));
       const zoneL = p.sell2 ? (p.sell - p.safe) / (end - p.safe) * 100 : null;
       /* 안전·매도 가격에 해당하는 시총을 막대 아래 양 끝에 작게(절대 위치 — 행 높이는 그대로) — 카드에 시총을 직접 넣었으면 그 값, 아니면 현재 시총 × 가격 ÷ 현재가 */
