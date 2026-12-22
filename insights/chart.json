@@ -1,7 +1,7 @@
 {
  "tab": "chart",
- "date": "2026-12-22",
- "as_of": "한국 2026-12-22 · 미국 2026-12-21 종가 기준",
+ "date": "2026-12-23",
+ "as_of": "한국 2026-12-22 · 미국 2026-12-22 종가 기준",
  "sections": {
   "kr": {
    "headline": "반도체발 하루 급락, 주·월은 반등, 3개월은 하락 — 조정장 속 순환매 국면이다",
@@ -95,180 +95,169 @@
    ]
   },
   "us": {
-   "headline": "4일 연속 상승에도 동일가중은 제자리 — 주간 반등을 빅테크·보안주가 끌었다",
+   "headline": "반도체발 하루 조정 — 월간 반등은 살아 있으나 3개월 하락 추세는 못 돌렸다",
    "insights": [
     {
-     "title": "지수는 올랐는데 동일가중은 내렸다",
-     "body": "S&P 500은 4거래일 연속 올랐지만 동일가중 지수는 소폭 하락했다. 알파벳·메타 같은 초대형주가 지수를 밀었고 필수소비재·소매·주택건설은 뒤처졌다. 주간 반등이 넓어지기보다 좁아지고 있다는 신호로, 지수가 50일선과 30주선 아래인 상태와 합치면 추세 전환보다 조정 속 반등에 가깝다. SPY의 월간 수익률이 업종 카드에서는 +6%, ETF 표에서는 +0.2%로 갈리는 만큼 월간 강세는 기준일에 민감한 수치로 봐야 한다.",
+     "title": "지수 하락의 대부분은 반도체 한 곳에서 나왔다",
+     "body": "미 의회가 대중 첨단 AI 반도체 수출통제 강화 법안을 통과시켰고, S&P글로벌레이팅스는 같은 날 엔비디아 신용등급을 AA에서 AA-로 낮췄다. 두 악재가 겹치며 나스닥의 4거래일 연속 상승이 끊겼다. 반면 S&P 500 구성 종목의 다수는 올랐고 동일가중 지수는 거의 보합이었다. 시장 전반의 투매보다 특정 업종의 정책 충격으로 읽힌다.",
      "tags": [
-      "동일가중",
-      "빅테크"
+      "반도체",
+      "수출통제",
+      "동일가중"
      ],
      "kind": "mixed"
     },
     {
-     "title": "반등 뒤에서 4단계 종목은 오히려 늘었다",
-     "body": "4주 사이 4단계 종목 비중이 38%에서 48%로 늘고 2단계는 40%에서 33%로 줄었다. 운송·소재·주택건설이 이번 주 나란히 3단계에서 4단계로 내려간 것도 경기민감 업종의 이탈을 보여준다. 한국은 4단계 비중이 줄고 미국은 느는 엇갈림이어서, 미국 지수 반등을 시장 폭의 회복으로 읽기 어렵다.",
+     "title": "일·주·월을 겹치면 '하락 추세 속 반등'이다",
+     "body": "S&P 500·나스닥100·러셀2000은 1개월로는 올랐지만 3개월로는 모두 내렸고, 50일선·30주선·10개월선을 한 곳도 되찾지 못했다. 세 지수 모두 와인스타인 4단계다. 동일가중만 3단계로 30주선 바로 아래에 있어 가장 먼저 전환을 확인할 수 있는 자리다. 대형 지수가 30주선을 주간 종가로 회복해야 반등이 추세 전환으로 바뀐다.",
      "tags": [
       "와인스타인",
-      "시장폭"
+      "30주선"
      ],
      "kind": "data"
     },
     {
-     "title": "10년물 5% 재돌파가 금리 민감 업종을 누른다",
-     "body": "10년물 금리는 약 2주 만에 5%를 다시 넘었고, 연준은 12월에 정책금리를 4.00~4.25%로 올린 뒤 내년 추가 인상까지 거론된다. 1개월 -9%인 주택건설과 -11%인 지역은행은 주간에도 하락해 월·주가 같은 방향인 약세 추세다. 금리에 민감한 리츠가 아직 1단계에서 버티는 점은 예외로, 5% 안착 시 가장 먼저 시험받을 업종이다.",
+     "title": "주도권이 기술에서 방어·내수·보안으로 옮겨 갔다",
+     "body": "3개월 상대강세 상위는 사이버보안·필수소비재·헬스케어·경기소비재·리츠이고, 기술과 반도체는 하위권이다. 같은 기술 계열에서도 사이버보안과 소프트웨어는 2단계, 반도체는 4단계로 갈렸다. 다만 S&P 1500 종목 중 2단계 비중은 4주 전보다 줄고 4단계는 절반 가까이로 늘어, 순환매가 저변 확대로 이어지지는 않았다.",
      "tags": [
-      "금리",
-      "주택건설",
-      "지역은행"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "사이버보안은 세 시간축이 모두 강하지만 쏠림 부담도 크다",
-     "body": "12월 초 미국 국가안보국의 양자내성암호 전환 촉구, 이어진 정부 포털 해킹, AI발 해킹 우려가 겹치며 신고가권을 유지하고 있다. 예산 확대 기대라는 실수요 논리가 있어 테마성 반등과는 구분된다. 다만 마이클 버리가 팔로알토와 크라우드스트라이크 공매도를 공개하며 밸류에이션 과열을 지적한 만큼, 다음 분기 수주로 기대가 확인돼야 한다.",
-     "tags": [
+      "순환매",
       "사이버보안",
-      "양자내성암호"
+      "시장 폭"
+     ],
+     "kind": "data"
+    },
+    {
+     "title": "에너지는 2단계로 올라섰지만 확산은 아직이다",
+     "body": "에너지(XLE)는 호르무즈 해협 선박 피격에 따른 유가 상승을 배경으로 주·월 뱃지가 함께 개선됐다. 그러나 석유·가스 개발(XOP)은 세 시간축이 모두 아래이고 WTI도 30주선 아래다. 대형주 중심의 개선이며 유가 자체의 추세 전환이 뒷받침된 것은 아니다.",
+     "tags": [
+      "에너지",
+      "유가"
      ],
      "kind": "mixed"
     },
     {
-     "title": "반등 초기 구간: 방산·산업재·ARKK와 뒤처진 반도체",
-     "body": "방산·산업재·ARKK는 50일선을 회복했지만 30주선 아래에 있다. 방산은 월간 뱃지까지 상승으로 바뀌었고, 드론 대응 계약을 딴 온다스 등 소형 방산주가 강했으나 업종 전체를 움직인 단일 원인은 미확인이다. 반도체는 1개월 반등에도 이날 하락했는데, 오픈AI가 칩 설계 모델로 AI 하드웨어 비용을 크게 낮출 수 있다는 보도와 수출통제 표결 부담이 겹쳤다.",
+     "title": "반등 초기 구간은 방산·산업재, ARKK는 탈락했다",
+     "body": "방산과 산업재는 50일선 위·30주선 아래로 단기 회복만 확인된 상태다. 방산은 이날 월간 뱃지가 약해져 30주선 돌파 전까지는 추세 속 반등으로 봐야 한다. ARKK는 1개월 반등 폭이 컸지만 50일선을 다시 내줬다. 한국·대만 ETF도 반도체 비중 탓에 3개월 상대수익 최하위권에 머물렀다.",
      "tags": [
       "방산",
       "산업재",
-      "반도체"
+      "ARKK"
      ],
-     "kind": "mixed"
+     "kind": "data"
     }
    ],
    "watch": [
-    "수요일 11월 PCE — 10년물 5% 안착 여부를 가를 지표",
+    "23일 발표되는 11월 PCE 물가와 금리 민감 업종의 반응",
+    "수출통제 법안의 대통령 서명 여부와 중국의 대응 조치",
     "S&P 500 동일가중의 30주선 회복 여부",
-    "수출통제 법안 서명과 반도체 지수의 50일선 재탈환",
-    "방산·산업재의 30주선 돌파"
+    "방산·산업재의 30주선 돌파와 반도체의 50일선 회복"
    ],
    "sources": [
     {
-     "title": "U.S. Stocks Rise as AI Risks, Fed Rates and Oil Weigh",
-     "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/",
+     "title": "Stock market news for Dec. 22, 2026 (CNBC)",
+     "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
      "date": "2026-12-22"
     },
     {
-     "title": "Market Review: December 21, 2026 (Investrade)",
-     "url": "https://investrade.com/market-review-december-21-2026/",
-     "date": "2026-12-21"
+     "title": "How major US stock indexes fared Tuesday 12/22/2026",
+     "url": "https://www.seattletimes.com/business/how-major-us-stock-indexes-fared-tuesday-12-22-2026/",
+     "date": "2026-12-22"
     },
     {
-     "title": "S&P 500 rises 0.60% Dec. 21",
-     "url": "https://thedailyscout.com/s/gcv2XMsVilw",
-     "date": "2026-12-21"
-    },
-    {
-     "title": "Breach Headlines Put CrowdStrike Back in Demand (Kalkine)",
-     "url": "https://kalkine.com/news/technology/breach-headlines-put-crowdstrike-nasdaqcrwd-back-in-demand",
-     "date": "2026-12-18"
-    },
-    {
-     "title": "Michael Burry Is Shorting 2 Cybersecurity Giants (Yahoo Finance)",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-shorting-2-cybersecurity-144936906.html",
-     "date": "2026-12"
+     "title": "[뉴욕증시 마감] 미 PCE 앞두고 칩 수출 규제 부담…나스닥 1.08%↓",
+     "url": "https://www.blockmedia.co.kr/archives/1182532",
+     "date": "2026-12-23"
     }
    ]
   },
   "macro": {
-   "headline": "금리·달러는 전 구간 상승, 금·코인은 하락 — 주식만 반등한 선별적 위험선호다",
+   "headline": "금리·달러는 세 축 모두 상승 추세, 유가·코인 급등은 하락 추세 속 반등이다",
    "insights": [
     {
-     "title": "긴축 재가격이 매크로의 중심축이다",
-     "body": "미 10년물과 달러는 일·주·월 추세가 모두 위다. 연준의 12월 인상과 내년 추가 인상 기대가 2년물까지 함께 끌어올렸다. 장기채 ETF가 주간으로 밀린 것도 같은 이유여서, 지금의 금리 상승은 경기 낙관보다 긴축 부담의 성격이 짙다.",
+     "title": "유가는 해상 위험으로 튀었지만 3개월 추세는 아래다",
+     "body": "호르무즈 해협과 오만 소하르 인근에서 선박이 피격된 뒤 공급 차질 우려가 유가를 밀어 올렸다. 사우디 원유 수출 급증이 이를 일부 상쇄한다는 보도도 있다. WTI는 3개월로 하락했고 30주선도 아래여서 아직 추세 속 반등이다. 브렌트 상승률은 패널 데이터(+0.9%)와 보도(약 3%)가 달라 해석에 주의가 필요하다.",
+     "tags": [
+      "유가",
+      "호르무즈",
+      "데이터 주의"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "10년물 5%대가 금과 채권을 함께 누른다",
+     "body": "10년물 금리는 21일 5%를 다시 넘은 뒤 22일에는 보합권이었다. 뉴욕 연은 총재의 긴축 지지 발언 이후 1월 인상 확률은 83~85%로 거론됐다. 이자가 없는 금은 보유 비용이 커지며 약 3주 만의 최저 수준으로 밀렸다. 금리와 달러는 일·주·월이 같은 방향인 '추세'이고, 금은 1개월 소폭 반등에도 3개월 하락 추세다.",
      "tags": [
       "금리",
       "연준",
-      "달러"
+      "금"
      ],
      "kind": "mixed"
     },
     {
-     "title": "금은 1개월 반등에도 3개월 하락 추세를 못 벗어났다",
-     "body": "이자가 없는 금은 10년물 5% 재돌파에 다시 눌렸고, 키트코는 연준의 추가 긴축 기대가 수요를 제한한다고 전했다. 중동 긴장이 남아 있는데도 금이 내린 것은 지정학보다 실질금리가 가격을 지배한다는 뜻이다. PCE가 낮게 나와 금리가 5% 아래로 돌아서야 반등이 이어질 명분이 생긴다.",
+     "title": "비트코인 급등은 추세 전환의 근거가 약하다",
+     "body": "비트코인은 4만4,500달러 부근 지지선에서 반등했고, 나스닥이 내린 날 홀로 올랐다. 하지만 전날 미국 현물 ETF에서 2억1,660만 달러가 순유출됐고 1개월·3개월 수익률은 모두 큰 폭의 마이너스다. 자금 유입이 확인되지 않은 하락 추세 속 반등으로 분류한다.",
      "tags": [
-      "금",
-      "실질금리"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "유가는 공급 과잉 우려와 해상 위험이 맞서 있다",
-     "body": "페르시아만 일대의 선박·에너지 시설 공격이 하루 반등을 만들었지만, 내년 공급 과잉 전망 탓에 주간·월간 추세선은 여전히 아래다. 데이터에서 브렌트유가 하락으로 찍혔으나 기사 기준 브렌트 2월물은 0.66% 상승 정산이어서, 월물 교체 등 집계 기준 차이가 섞였을 수 있다. 이날 브렌트 방향은 데이터보다 정산가로 읽는 편이 안전하다.",
-     "tags": [
-      "유가",
-      "중동",
-      "데이터주의"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "자산 조합이 말하는 것은 '좁은 위험선호'다",
-     "body": "VIX는 한 달 새 절반 아래로 내려왔지만 하이일드 채권은 1개월 제자리이고 비트코인은 -25%다. 주식 변동성만 진정됐을 뿐 신용과 코인으로 위험선호가 번지지 않았다. 구리도 하루 올랐지만 3개월 하락 추세 안이라 경기 회복 신호로 보기 이르다. 코인에는 금리 부담에 더해 양자컴퓨터의 암호 해독 우려가 별도 악재로 작용했다.",
-     "tags": [
-      "VIX",
-      "하이일드",
       "비트코인",
+      "ETF 자금"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "자산 조합은 위험선호 회복보다 긴축 부담을 가리킨다",
+     "body": "달러 강세와 고금리, 구리·신흥국 채권·하이일드의 약세가 3개월 기준으로 함께 나타난다. 한 달 사이 VIX가 절반 이하로 내려 공포는 잦아들었지만 신용시장은 주식 반등을 따라오지 못했다. 이날 알루미늄은 급락하고 구리는 올라 산업금속도 엇갈렸으며, 알루미늄 급락의 직접 원인은 미확인(확인된 보도 없음)이다.",
+     "tags": [
+      "위험선호",
+      "하이일드",
       "구리"
      ],
      "kind": "mixed"
     },
     {
-     "title": "원/달러는 하루 만에 방향이 바뀌었다",
-     "body": "패널의 원/달러는 21일 기준 하락이지만, 22일에는 외국인 주식 매도와 함께 6.9원 올라 1339.3원을 기록했다. 달러가 3개월 6% 오르는 동안 원/달러가 4% 내린 것은 원화가 상대적으로 강했다는 뜻이다. 12월 1~20일 반도체 수출이 237.3% 늘어난 점이 버팀목이지만, 외국인 매도가 길어지면 이 디커플링이 시험받는다.",
+     "title": "원/달러는 단기 상승 신호와 중기 하락 추세가 엇갈린다",
+     "body": "원/달러는 이날 내렸지만 일간 뱃지는 상승 쪽으로 바뀌었고, 주간·월간은 여전히 아래다. 달러 인덱스가 52주 고점권인데도 3개월 기준 원화는 강해져 다른 통화와 다른 흐름을 보인다. 30주선을 넘기 전까지는 하락 추세 속 되돌림이며, 당일 변동의 원인은 미확인이다.",
      "tags": [
-      "원달러",
-      "수출",
-      "외국인"
+      "원/달러",
+      "달러 인덱스"
      ],
-     "kind": "mixed"
+     "kind": "data"
     }
    ],
    "watch": [
-    "수요일 11월 PCE와 10년물 5% 유지 여부",
-    "1월 26~27일 FOMC 추가 인상 기대의 변화",
-    "호르무즈 해협·바브엘만데브 운송 차질",
-    "하이일드가 주식 반등을 따라오는지"
+    "23일 11월 PCE 이후 10년물 5% 안착 여부",
+    "호르무즈 해협 운송 차질의 지속 여부와 WTI의 30주선 회복",
+    "하이일드가 주식 반등을 따라오는지",
+    "원/달러의 30주선 돌파 여부"
    ],
    "sources": [
     {
-     "title": "Gold falls toward $3,600 as Treasury yields breach 5% (Kitco)",
-     "url": "https://www.kitco.com/news/article/2026-12-21/gold-falls-toward-3600-silver-loses-nearly-2-treasury-yields-breach-5-wall",
-     "date": "2026-12-21"
-    },
-    {
-     "title": "Gold and silver prices ease as Treasury yields breach 5%, investors await PCE (Kitco)",
-     "url": "https://www.kitco.com/news/article/2026-12-21/gold-and-silver-prices-ease-treasury-yields-breach-5-investors-await-pce",
-     "date": "2026-12-21"
-    },
-    {
-     "title": "U.S. Stocks Rise as AI Risks, Fed Rates and Oil Weigh",
-     "url": "https://eurasiabusinessnews.com/2026/12/22/stock-market-today-december-21-2026-dow-sp-500-and-nasdaq-extend-rally-to-four-straight-gains/",
+     "title": "Daily Gold Trading Report - Tuesday, December 22, 2026",
+     "url": "https://menafn.com/1112150502/Daily-Gold-Trading-Report-Tuesday-December-22-2026",
      "date": "2026-12-22"
     },
     {
-     "title": "Crypto & Macro-Liquidity (Au79 Macro Research)",
-     "url": "https://martyau79.substack.com/p/21dec2026-crypto-and-macro-liquidity",
-     "date": "2026-12-21"
-    },
-    {
-     "title": "[마감시황]코스피, 외국인 1조1319억원 순매도에 2.21% 하락 마감 (서울신문)",
-     "url": "https://news.nate.com/view/20261222n26297",
+     "title": "Gold Slips Below $3,600 as 10-Year Yields Top 5% and Oil Prices Rally",
+     "url": "https://finscans.com/news/2026/12/22/gold-slips-below-3600-as-10-year-yields-top-5-and-oil",
      "date": "2026-12-22"
     },
     {
-     "title": "현대차 끌고 삼성전자 밀고...코스피 5,300 턱밑 마감 (한국경제TV)",
-     "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612210188",
-     "date": "2026-12-21"
+     "title": "Commodity Corner: Oil prices steady, gold stabilises as investors await US inflation data",
+     "url": "https://squawknews.com/news/1126637-commodity-corner-oil-prices-steady-gold-stabilises-as-investors-await-us-inflation-dat",
+     "date": "2026-12-22"
+    },
+    {
+     "title": "Stock market today: Dow, S&P 500, Nasdaq slip as Nvidia leads chip stocks lower",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html",
+     "date": "2026-12-22"
+    },
+    {
+     "title": "Why Is Bitcoin Up Today? Price Jumps 5.28% to $47,240",
+     "url": "https://aroundprague.cz/en/news/us/why-is-bitcoin-up-today-price-jumps-5-28-to-47-240-as-it-rebounds-from-the-44",
+     "date": "2026-12-22"
+    },
+    {
+     "title": "Bitcoin Price Today, 22 December 2026",
+     "url": "https://admiralmarkets.com/analytics/traders-blog/bitcoin-price-today-22-december-2026",
+     "date": "2026-12-22"
     }
    ]
   },
@@ -364,63 +353,59 @@
    ]
   },
   "scan_us": {
-   "headline": "4일 연속 상승장에 포착은 4건뿐 — 신고가 저변이 좁은 반등이다",
+   "headline": "포착 3건으로 저변은 더 얇아졌다 — 섹터 수급이 아닌 개별 재료 장세다",
    "insights": [
     {
-     "title": "지수 반등에 비해 돌파 종목이 너무 적다",
-     "body": "1497종목 가운데 52주 신고가 포착이 3건에 그쳤다. 주간 반등이 고점 돌파가 아니라 낙폭 회복 단계라는 뜻이며, S&P 1500에서 4단계 비중이 늘어난 흐름과도 맞는다. 유니버스 수는 1500종목에 가까워 데이터 누락 때문에 적게 잡힌 것으로 보기는 어렵다.",
+     "title": "MP Materials는 수출통제의 반사 재료로 움직였다",
+     "body": "미 의회의 반도체 수출통제 법안 통과에 중국 상무부가 대응 조치를 예고하자, 희토류 수출 제한 가능성이 부각되며 미국 희토류주가 함께 올랐다. 중국산 자석의 미 국방 조달 금지가 1월 1일 시행되고 중국의 희토류 통제 유예도 1월 10일 만료돼 일정 재료가 겹쳤다. 다만 희토류 제한은 가능성일 뿐 발표된 조치가 아니다. 52주 고점 대비 낙폭이 크고 상대강도도 낮아 3개월 추세가 아닌 바닥권 반등에 해당한다.",
      "tags": [
-      "신고가",
-      "시장폭"
+      "MP",
+      "희토류",
+      "갭상승"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "KBR은 두 시간축의 돌파가 겹친 유일한 종목이다",
+     "body": "KBR은 200일선과 30주선을 같은 날 넘어 일간·주간 신호가 함께 나왔다. 16일에는 S&P 중소형 지수 구성 변경 소식으로 오른 바 있으나, 22일 상승의 직접 원인은 미확인(확인된 보도 없음)이다. 이번 주 종가까지 30주선 위를 지켜야 주간 돌파가 확정된다.",
+     "tags": [
+      "KBR",
+      "복수조건",
+      "30주선"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "신고가는 헬스케어 리츠 한 종목뿐이다",
+     "body": "American Healthcare REIT의 신고가는 리츠가 1단계에서 2단계로 올라선 흐름과 방향이 같다. 상대강도가 높아 하루짜리 재료보다 기존 추세의 연장에 가깝다. 그러나 1,488개 유니버스에서 신고가가 하나라는 점은 한 달간의 지수 반등이 개별 종목 돌파로 번지지 못했음을 보여 준다. 세 종목의 섹터가 모두 달라 특정 업종 쏠림도 없다.",
+     "tags": [
+      "AHR",
+      "리츠",
+      "시장 폭"
      ],
      "kind": "data"
-    },
-    {
-     "title": "비스트라는 섹터 수급이 아니라 계약 재료다",
-     "body": "아마존이 비버밸리 원전 전력 1872MW를 20년간 사기로 했고, 같은 부지의 소형원전 최대 12기 타당성 조사 비용도 댄다. 공급은 2027년 1월 시작해 2029년 1월까지 단계적으로 늘어난다. 같은 날 유틸리티 섹터는 내려 비스트라만의 움직임이었음이 드러난다. RS는 45로 낮아 200일선 위에 안착해야 추세 회복을 말할 수 있다.",
-     "tags": [
-      "비스트라",
-      "원전",
-      "아마존"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "A10과 랠리언트의 반복 신고가는 지수와 무관한 강세다",
-     "body": "두 종목은 최근 5회 스캔에 두 번씩 등장했고 RS가 90을 넘는다. A10은 강한 보안·네트워크 업종 흐름과 방향이 같지만, 최근 주식 발행 이후 고평가 가능성을 지적한 분석도 나와 있다. 랠리언트와 소노스의 당일 상승은 직접 원인을 확인하지 못했다(원인 미확인).",
-     "tags": [
-      "A10",
-      "랠리언트",
-      "소노스"
-     ],
-     "kind": "mixed"
     }
    ],
    "watch": [
     "하루 신고가 포착 수가 두 자릿수로 늘어나는지",
-    "비스트라의 200일선 안착과 다른 원전 전력주로의 확산",
-    "PCE 이후 A10·랠리언트의 신고가 유지"
+    "중국의 대응 조치에 희토류가 실제로 포함되는지",
+    "KBR의 주간 종가 기준 30주선 유지 여부"
    ],
    "sources": [
     {
-     "title": "Amazon's nuclear deal lights up Vistra and X-Energy stocks (Yahoo Finance)",
-     "url": "https://finance.yahoo.com/markets/stocks/article/amazons-nuclear-deal-lights-up-vistra-and-x-energy-stocks-211624283.html",
-     "date": "2026-12-21"
-    },
-    {
-     "title": "Vistra Announces Amazon Nuclear Energy Supply and Development Agreements (TipRanks)",
-     "url": "https://www.tipranks.com/news/company-announcements/vistra-announces-amazon-nuclear-energy-supply-and-development-agreements",
-     "date": "2026-12-21"
-    },
-    {
-     "title": "Vistra Stock Rose 6.5% On Amazon's Nuclear Power Deal (Trefis)",
-     "url": "https://www.trefis.com/stock/vst/articles/637211/vistra-stock-jumps-6-on-amazon-s-nuclear-deal-talen-rose-52-in-3-months-after-its-own/2026-12-22",
+     "title": "MP Materials (NYSE: MP) Jumps 8% as China Vows Chip Bill Countermeasures",
+     "url": "https://www.investorideas.com/news/2026/mining/12224-mp-materials-nyse-mp-jumps-8-as-china-vows-chip-bill.asp",
      "date": "2026-12-22"
     },
     {
-     "title": "A10 Networks (ATEN) Stock May Be 43% Overvalued After Stock Offering (Yahoo Finance)",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/a10-networks-aten-stock-may-020940650.html",
-     "date": "2026-12-19"
+     "title": "MP Materials stock jumps on U.S. rare earth policy tailwinds",
+     "url": "https://www.streetinsider.com/Investing/MP+Materials+stock+jumps+on+U.S.+rare+earth+policy+tailwinds/27505975.html",
+     "date": "2026-12-22"
+    },
+    {
+     "title": "SS&C, Miami International, KBR rise on S&P MidCap 400 and SmallCap 600 changes",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/ss-c-miami-international-kbr-233846442.html",
+     "date": "2026-12-16"
     }
    ]
   },
@@ -585,5 +570,5 @@
    ]
   }
  },
- "generated_at": "2026-12-22T18:13:55+09:00"
+ "generated_at": "2026-12-23T06:37:06+09:00"
 }
