@@ -1784,6 +1784,7 @@ tr.sig-flash td{animation:sigflash 1.6s ease-out}
   <button class="page-tab-btn" data-page="earnboard"><span class="ic">🎯</span> Earnings</button>
   <button class="page-tab-btn" data-page="sheet"><span class="ic">📁</span> Folder</button>
   <button class="page-tab-btn" data-page="schedule"><span class="ic">🗓</span> Schedule</button>
+  <button class="page-tab-btn" data-page="war"><span class="ic">⚔️</span> War</button>
   <button class="page-tab-btn" data-page="diary"><span class="ic">📔</span> Diary</button>
   <div class="tabs-spacer"></div>
   <button id="gh-settings-btn" class="gh-settings-btn" title="GitHub 토큰 설정">⚙️</button>
@@ -1964,6 +1965,10 @@ tr.sig-flash td{animation:sigflash 1.6s ease-out}
 <div id="page-schedule" class="page">
   <!-- 🗓 Schedule — 일간·주간·월간 루틴 (same-origin schedule/index.html, 데이터 invest-private sv/schedule.json, 저장은 ☁️ 커밋 & 푸시) -->
   <iframe id="schedule-frame" style="width:100%;height:calc(100vh - 48px);border:none;display:block;" loading="lazy" title="Schedule"></iframe>
+</div>
+<div id="page-war" class="page">
+  <!-- ⚔️ War — 포트 전황실 (same-origin invest-index/war, 보유 자료는 invest-private 에서 이 브라우저의 토큰으로 읽음) -->
+  <iframe id="war-frame" style="width:100%;height:calc(100vh - 48px);border:none;display:block;" loading="lazy" title="War — 포트 전황실"></iframe>
 </div>
 <div id="page-diary" class="page">
   <div class="diary-topbar">
@@ -3326,6 +3331,7 @@ const IFRAME_TAB_SRC = {
   report:    './report/index.html?v=' + Date.now(),  // 증권사 리포트 정리 (same-origin)
   telegram:  './telegram/index.html?v=' + Date.now(),
   chart:     './chart/index.html?v=' + Math.floor(Date.now()/60000),
+  war:       '/invest-index/war/?v=' + Math.floor(Date.now()/60000),  // ⚔️ War 탭 — 포트 전황실 (same-origin, 저장소 invest-index)
   schedule:  './schedule/index.html?v=' + Math.floor(Date.now()/60000),  // 🗓 Schedule 탭 (same-origin)  // Chart 탭 (same-origin, 1분 단위 캐시 무효화 — Pages CDN·사파리 iframe 캐시 대응)
   // sheet 은 X-Frame-Options 로 iframe 차단되어 안내 페이지로 대체 (IFRAME_TAB_SRC 등록 X)
 };
