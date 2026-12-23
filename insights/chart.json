@@ -1,7 +1,7 @@
 {
  "tab": "chart",
- "date": "2026-12-23",
- "as_of": "한국 2026-12-23 · 미국 2026-12-22 종가 기준",
+ "date": "2026-12-24",
+ "as_of": "한국 2026-12-23 · 미국 2026-12-23 종가 기준",
  "sections": {
   "kr": {
    "headline": "일·주·월 반등이나 3개월은 하락 — 원전·건설·희토류로 번진 순환매다",
@@ -101,167 +101,171 @@
    ]
   },
   "us": {
-   "headline": "반도체만 무너진 하루 — 주·월은 반등, 3개월 하락 추세는 그대로다",
+   "headline": "일·주는 반등, 3개월은 하락 — 지수보다 동일가중이 먼저 30주선을 넘었다",
    "insights": [
     {
-     "title": "충격은 반도체와 설계 소프트웨어에 갇혔다",
-     "body": "하원이 대중 수출통제 법안을 331대 0으로 통과시키고 S&P가 엔비디아 신용등급을 한 단계 내린 것이 직접 원인이다. 케이던스와 시놉시스가 두 자릿수로 밀렸는데, OpenAI의 새 모델이 CPU 코어를 설계했다는 소식도 겹쳤다. 그런데도 S&P 500 종목은 305개가 오르고 190개가 내렸다. 반도체 지수가 이만큼 빠진 날치고는 전염이 이례적으로 작았다.",
+     "title": "패널의 '일간' 등락은 이틀치다 — 23일 하루는 전 업종 상승",
+     "body": "데이터 원천(야후)에 12월 22일 종가가 비어 있어 미국 ETF의 일간 등락률은 21일 대비 이틀 누적값으로 계산됐다. 기사 기준 23일 하루는 S&P 500 +0.8%, 나스닥100 +1.2%로 11개 업종이 모두 올랐고 기술이 선두권이었다. 패널에서 나스닥100과 기술·반도체가 약해 보이는 것은 22일 낙폭이 섞인 결과다. 오늘 바뀐 일간 뱃지도 이틀 변화로 읽어야 한다.",
      "tags": [
-      "반도체",
-      "수출통제",
-      "엔비디아"
+      "데이터 품질",
+      "S&P 500",
+      "나스닥100"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "높은 물가를 넘긴 것은 무역 휴전 연장과 AI주 반등이다",
+     "body": "11월 근원 PCE가 3.4%로 2023년 이후 가장 높았지만 지수는 장중 상승폭을 키웠다. 마감 10분 전쯤 베선트 재무장관이 미·중 무역 휴전을 2027년 7월 10일까지 6개월 연장한다고 밝히면서 반도체가 상승폭을 늘렸다. 전날 반도체 급락의 원인이던 AI 칩 수출제한 법안은 의회를 통과한 상태로 남아 있다. 악재가 사라진 것이 아니라 보복 확대 우려가 줄어든 반등이다.",
+     "tags": [
+      "PCE",
+      "무역 휴전",
+      "반도체"
      ],
      "kind": "news"
     },
     {
-     "title": "주간 급반등은 새 재료보다 과매도 되돌림에 가깝다",
-     "body": "S&P 500은 15일 11월 저점을 깬 직후 나흘간 6.6% 올랐다. BTIG는 이 반등이 정책 전환이 아니라 신저점 직후에 나왔다는 점을 약점으로 꼽았다. 월간과 주간은 위, 3개월은 아래이고 지수는 여전히 30주선 밑이어서 추세 속 반등이다. 기사 기준 200일선 7,382선 회복이 첫 확인 지점이다.",
-     "tags": [
-      "S&P500",
-      "200일선"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "동일가중이 지수보다 단단하지만 폭은 다시 좁아졌다",
-     "body": "동일가중은 3개월 수익률이 플러스로 시총가중보다 뚜렷하게 낫다. 하지만 3단계로 내려왔고, 한 달 새 2단계 종목 비중은 줄고 4단계는 늘었다. 하루 상승 종목 수는 좋아도 중기 추세에서 버티는 종목은 줄고 있어, 기술주 이탈이 건강한 확산으로 완성됐다고 보기는 이르다.",
+     "title": "추세 속 반등이지만 시장 폭은 지수보다 낫다",
+     "body": "S&P 500·나스닥100·러셀2000은 모두 30주선 아래 4단계여서 일·주 상승은 3개월 하락 추세 속 반등에 해당한다. 반면 동일가중은 30주선과 10개월선을 회복해 2단계를 유지했다. 지수를 누르는 것이 대형 기술·반도체라는 뜻이다. 다만 S&P 1500 종목의 4단계 비중은 4주 전보다 늘어 종목 전반의 회복으로 보기는 이르며, S&P 500의 30주선 회복과 2단계 비중 반등이 전환 조건이다.",
      "tags": [
       "동일가중",
-      "와인스타인"
+      "와인스타인",
+      "추세 속 반등"
      ],
      "kind": "data"
     },
     {
-     "title": "새로 2단계에 든 업종은 에너지와 리츠이고 성격이 다르다",
-     "body": "에너지는 호르무즈 인근 유조선 공격과 한파 예보에 따른 천연가스 강세가 이끌었다. 지정학 재료라 유가가 식으면 되돌려질 수 있고, 개발업체 ETF는 아직 약세라 업종 안에서도 확산이 덜 됐다. 리츠는 10년물이 5%를 넘는 환경에서 오른 것이어서 금리에 가장 먼저 시험받는다. 리츠 강세의 직접 원인은 확인하지 못했다.",
+     "title": "주도권은 경기방어·내수로, 약세는 반도체 공급망에 모였다",
+     "body": "주·월 추세 위에서 상대강세인 섹터는 사이버보안·필수소비재·리츠·헬스케어·경기소비재다. 하위는 반도체·한국·대만으로, 수출규제에 노출된 공급망과 겹친다. 리츠와 에너지는 이번 주 2단계로 올라섰지만 운송·소재·주택건설은 4단계로 내려갔다. 금리 5%대에서 경기민감 업종 안의 차별화가 커지는 구도다.",
      "tags": [
-      "에너지",
-      "리츠"
+      "섹터 로테이션",
+      "사이버보안",
+      "반도체"
      ],
      "kind": "mixed"
     },
     {
-     "title": "반등 초기는 방산·산업재, 이탈은 운송·소재·주택이다",
-     "body": "방산과 산업재는 50일선을 되찾았지만 30주선 아래라 돌파 확인이 남았다. 특히 방산은 월간 뱃지가 내려가 단기와 장기 신호가 엇갈린다. 운송·소재·주택건설은 이번 주 3단계에서 4단계로 밀렸는데, 경기와 금리에 민감한 업종이 함께 꺾였다는 점에서 지수 반등과 배치된다.",
+     "title": "반등 초기 후보는 유틸리티·산업재·혁신성장",
+     "body": "세 섹터는 50일선을 회복했지만 30주선은 아직 넘지 못했다. 유틸리티는 3개월 상대강세가 뚜렷한 반면 혁신성장은 3개월 수익률이 크게 뒤처져 같은 '반등 초기'라도 질이 다르다. 방산은 주·월 추세를 함께 회복해 4단계에서 1단계로 옮겨 한발 앞서 있다. 방산의 이번 전환을 직접 설명하는 보도는 확인하지 못했다(원인 미확인).",
      "tags": [
-      "방산",
+      "유틸리티",
       "산업재",
-      "주택건설"
+      "방산"
      ],
      "kind": "data"
     }
    ],
    "watch": [
-    "11월 PCE(근원 전년비 3.3% 예상)와 1월 금리 인상 확률 85%의 변화",
-    "수출통제 법안의 서명 또는 거부",
-    "S&P 500의 200일선과 동일가중의 30주선 회복",
-    "방산·산업재의 30주선 돌파 여부"
+    "S&P 500과 나스닥100의 30주선 회복 여부",
+    "AI 칩 수출제한 법안의 대통령 서명 여부와 중국의 대응",
+    "동일가중의 30주선 위 안착(2단계 유지)",
+    "12월 22일 종가가 채워진 뒤 일간 뱃지가 바뀌는지"
    ],
    "sources": [
     {
-     "title": "Semiconductors Hold Back the Rally for a Second Day",
-     "url": "https://pro.thestreet.com/market-commentary/semiconductors-hold-back-the-rally-for-a-second-day",
-     "date": "2026-12-22"
+     "title": "Stock Market Today: December 23, 2026 (TheStreet Pro)",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-23",
+     "date": "2026-12-23"
     },
     {
-     "title": "Stock Market Today: December 22, 2026",
-     "url": "https://pro.thestreet.com/stock-market-today/2026-12-22",
-     "date": "2026-12-22"
+     "title": "Stock market today: Dow, S&P 500, Nasdaq gain as tech rebounds (Yahoo Finance)",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html",
+     "date": "2026-12-23"
     },
     {
-     "title": "US Market Wrap 22 December: Chip Stocks Slide and the Nasdaq 100 Gives Up 1.33%",
-     "url": "https://edgeconsultancykw.com/us-market-wrap-22-december-2026/",
-     "date": "2026-12-22"
+     "title": "Stock Market News for Dec 23, 2026 (Yahoo Finance)",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-23-105500626.html",
+     "date": "2026-12-23"
     }
    ]
   },
   "macro": {
-   "headline": "유가는 하락 추세 속 급반등, 금리·달러만 일·주·월 모두 위를 가리킨다",
+   "headline": "유가는 하루 만에 되밀려 하락 추세로 복귀, 달러·금리는 세 축 모두 강세",
    "insights": [
     {
-     "title": "유가 반등은 수요가 아니라 해상 운송 위험이다",
-     "body": "호르무즈 인근 유조선 공격이 주변 해역으로 번지고 연휴 전 거래가 얇아 상승폭이 커졌다. 브렌트는 15일 넉 달 만의 저점 부근에서 5거래일간 약 13% 올랐다. 그래도 WTI는 3개월 마이너스이고 30주선 아래라 추세 속 반등이다. 23일 아시아장에서는 이란 공격 계획이 없다는 트럼프 대통령 발언에 다시 내렸다.",
+     "title": "유가: 지정학 프리미엄이 하루 만에 빠졌다",
+     "body": "22일 유조선 공격 확산으로 3%대 급등했던 유가는 트럼프 대통령이 이란에 대한 즉각적인 군사행동 계획이 없다고 말하자 급락했다. 미국 원유재고의 예상 밖 증가와 달러 강세도 부담이 됐다. WTI는 일·주·월 추세선 아래로, 전날 급등은 하락 추세 속 되돌림에 그쳤다. 다만 호르무즈 인근 유조선 사고 주장이 이어져 위험이 해소된 것은 아니다.",
      "tags": [
       "WTI",
-      "브렌트",
-      "호르무즈"
+      "브렌트유",
+      "이란"
      ],
      "kind": "mixed"
     },
     {
-     "title": "브렌트 등락률은 카드와 기사가 다르다",
-     "body": "카드의 브렌트 일간 상승률은 1%에 못 미치지만, 기사의 2월물 결제가 기준 상승률은 3.6%다. 같은 날 WTI는 양쪽이 비슷하므로 브렌트가 덜 올랐다고 해석하면 안 된다. 집계 시점이나 월물 차이일 수 있으나 정확한 원인은 확인하지 못했다.",
+     "title": "금리·달러: 물가가 추세를 지지한다",
+     "body": "근원 PCE가 3.4%로 2023년 이후 최고를 기록하며 연준의 추가 인상 경로를 뒷받침했다. 10년물은 5%대를 유지했고 달러 인덱스는 52주 고점 부근이다. 두 자산은 일·주·월 추세선 위에 함께 있어 매크로에서 가장 뚜렷한 추세다. 금은 30주선 아래에 머물러 높은 금리의 부담이 이어지고 있다.",
      "tags": [
-      "브렌트",
-      "데이터품질"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "5%대 금리가 금을 누르고 달러를 받친다",
-     "body": "시장은 1월 연준 인상 확률을 85%로 본다. 유가 상승이 물가 우려를 살려, 소비심리가 약하게 나왔는데도 10년물은 5.02%에서 내려오지 않았다. 지정학 불안에도 금이 11월 25일 이후 최저로 밀린 것은 안전자산 수요보다 실질금리 부담이 컸다는 뜻이다.",
-     "tags": [
-      "미 10년물",
-      "금",
+      "PCE",
+      "10년물",
       "달러"
      ],
      "kind": "mixed"
     },
     {
-     "title": "알루미늄 급락은 수요 붕괴보다 공급 기대의 변화다",
-     "body": "UAE 제련소의 알루미나 공장이 전면 재가동되고 인도네시아 신규 물량이 예고되며 공급 과잉 전망이 커졌다. 반면 LME 재고는 수십 년 만의 최저 수준이고 현물 품귀가 이어져 가격 왜곡이 심하다. 하루 급락을 경기 신호로 읽기 어려우며, 같은 날 구리가 카드 기준으로 오른 점도 이를 뒷받침한다.",
+     "title": "위험선호는 주식 변동성에서만 뚜렷하다",
+     "body": "VIX는 23일 15.68로 마감해 10월 중순 이후 처음 16을 밑돌았다. 그러나 달러 강세와 구리 약세가 함께 나타나고, 하이일드는 일·주·월 추세선 아래이며, 비트코인은 1개월·3개월 모두 하락세다. 주식의 안도가 신용·원자재·가상자산으로 번지지 않은 불완전한 위험선호다. 구리와 하이일드의 추세선 회복이 확인 조건이다.",
      "tags": [
-      "알루미늄",
-      "구리"
+      "VIX",
+      "구리",
+      "하이일드"
      ],
      "kind": "mixed"
     },
     {
-     "title": "위험선호는 반쪽이고 원화는 수급으로 버틴다",
-     "body": "VIX는 한 달 새 절반으로 내려왔지만 하이일드·장기국채·비트코인은 월간 마이너스다. 주식 변동성만 가라앉고 신용과 유동성 자산은 따라오지 않은 조합이다. 원/달러는 강달러에도 1,330원대에 머무는데, 반도체 수출업체의 연말 달러 매도와 외국인 주식 매도 완화가 배경이다. 연말 물량이 끝난 뒤에도 유지되는지가 관건이다.",
+     "title": "천연가스·브렌트 등락폭은 그대로 읽으면 안 된다",
+     "body": "천연가스는 101Bcf 재고 감소가 예상 수준에 그치고 재고가 평년을 크게 웃돌아 하락했다. 다만 보도는 '소폭 하락' 정도로 전해 패널의 두 자릿수 낙폭과 차이가 크며, 근월물 교체가 섞였을 가능성이 있다. 브렌트도 WTI보다 낙폭이 커 같은 점검이 필요하다. 알루미늄 급락은 원인 미확인(공시·보도 없음)이다.",
      "tags": [
-      "VIX",
-      "하이일드",
-      "원/달러"
+      "천연가스",
+      "알루미늄",
+      "데이터 품질"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "원/달러: 달러 강세와 따로 움직인다",
+     "body": "원/달러는 달러 인덱스가 고점권인데도 주·월 추세선 아래에 있다. 22일에는 하루 1.22% 내려 1,339원을 기록했다. 최근 반등은 일간 추세선만 되찾은 수준이어서 원화 강세 추세 속 되돌림이며, 30주선을 넘어야 전환으로 볼 수 있다.",
+     "tags": [
+      "원/달러",
+      "환율"
      ],
      "kind": "mixed"
     }
    ],
    "watch": [
-    "11월 PCE 이후 10년물의 5% 유지 여부",
-    "WTI의 30주선 회복과 유조선 공격의 지속 여부",
-    "하이일드가 주식 반등을 따라오는지",
-    "연말 수출업체 매도가 끝난 뒤 원/달러 1,330원대 유지 여부"
+    "호르무즈 유조선 공격과 미국의 이란 대응",
+    "10년물 5% 유지 여부와 추가 인상 기대",
+    "하이일드·구리의 추세선 회복",
+    "원/달러의 30주선 회복 여부"
    ],
    "sources": [
     {
-     "title": "Oil Surges as Tanker Attacks Intensify",
-     "url": "https://rigzone.com/news/oil_surges_as_tanker_attacks_intensify-22-dec-2026-185379-article",
-     "date": "2026-12-22"
-    },
-    {
-     "title": "Brent crude settles at $93.90 as tanker attacks widen",
-     "url": "https://www.oilandgasmiddleeast.com/news/brent-crude-93-90-tanker-attacks",
+     "title": "Oil prices fall after Trump says no immediate plan on Iran (Reuters/Investing.com)",
+     "url": "https://www.investing.com/news/commodities-news/oil-prices-fall-slightly-after-trump-says-no-iran-attack-plan-5101838",
      "date": "2026-12-23"
     },
     {
-     "title": "Oil Prices Dip After Trump Says No Plan to Attack Iran",
-     "url": "https://political.org/2026/12/22/oil-prices-dip-after-trump-says-no-plan-to-attack-iran-day-after-hormuz-tanker-strikes/",
-     "date": "2026-12-22"
-    },
-    {
-     "title": "Semiconductors Hold Back the Rally for a Second Day",
-     "url": "https://pro.thestreet.com/market-commentary/semiconductors-hold-back-the-rally-for-a-second-day",
-     "date": "2026-12-22"
-    },
-    {
-     "title": "Aluminium Falls On Hopes Of Supply Recovery In Middle East And Indonesian Output",
-     "url": "https://in.investing.com/news/commodities-news/aluminium-falls-on-hopes-of-supply-recovery-in-middle-east-and-indonesian-output-5771335",
+     "title": "Oil price today: Trump's Iran remarks pushes brent towards $90 (Invezz)",
+     "url": "https://invezz.com/news/2026/12/23/oil-price-today-brent-holds-near-91-midday-hormuz-mines-eia-trump/",
      "date": "2026-12-23"
     },
     {
-     "title": "달러·원 1338원 '소폭 하락'…외인 코스피 매도 압력 '완화'",
-     "url": "https://www.news1.kr/finance/market-exr/6396818",
+     "title": "Stock Market Today: December 23, 2026 (TheStreet Pro)",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-23",
+     "date": "2026-12-23"
+    },
+    {
+     "title": "Traders Ride Brakes After In-Line Storage Print (NGI)",
+     "url": "https://naturalgasintel.com/news/traders-ride-brakes-after-in-line-storage-print-keep-natural-gas-futures-in-check/",
+     "date": "2026-12-23"
+    },
+    {
+     "title": "[글로벌 마켓 리포트 12월 23일] (뉴스핌)",
+     "url": "https://www.newspim.com/news/view/20261223000265",
+     "date": "2026-12-23"
+    },
+    {
+     "title": "[채권/외환] 유가 급등·증시 약세에 美 국채 금리 혼조 (뉴스핌)",
+     "url": "https://www.newspim.com/news/view/20261223000067",
      "date": "2026-12-23"
     }
    ]
@@ -360,51 +364,56 @@
    ]
   },
   "scan_us": {
-   "headline": "월간 반등에도 포착은 3건 — 새 추세가 아니라 개별 재료만 남았다",
+   "headline": "포착 0건 — 시장 신호로 단정하기 어렵다, 전일 종가 누락부터 확인해야 한다",
    "insights": [
     {
-     "title": "MP Materials는 수출통제의 반대편에서 올랐다",
-     "body": "반도체를 누른 법안이 중국의 희토류 보복 가능성을 키우면서 USA레어어스·크리티컬메탈스와 함께 급등했다. 같은 재료가 하루 뒤 한국 희토류주로 옮겨 왔다. RS가 11에 불과하고 고점에서 절반 가까이 내려온 자리라, 주도주가 아니라 낙폭과대주의 재료 반등이다.",
+     "title": "0건은 데이터 결함의 영향을 받았을 수 있다",
+     "body": "유니버스는 1,474개로 표본 자체는 갖춰졌지만 12월 22일 종가가 원천에서 비어 있다. 갭 상승·200일선 돌파·선두주 급등 조건은 전일 종가를 기준으로 판정하므로, 이번에는 21일 종가와 비교됐다. 23일에 급등한 종목이 빠졌거나 등락률이 달리 계산됐을 수 있다. 22일 종가가 채워지기 전까지 0건을 '재료 부재'로 읽지 않는 것이 맞다.",
      "tags": [
-      "MP Materials",
-      "희토류"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "KBR은 일봉과 주봉이 겹친 유일한 종목이다",
-     "body": "200일선과 30주선을 함께 넘어 신호의 질은 셋 중 가장 낫다. 지난주 S&P 중소형 지수 구성 변경 소식이 있었으나 22일 상승의 직접 사유는 확인하지 못했다. 지수 관련 수급이라면 일회성일 수 있어, 거래량이 줄어든 뒤에도 두 선 위에 머무는지가 중요하다.",
-     "tags": [
-      "KBR",
-      "30주선"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "포착 수가 말하는 것은 얇은 저변이다",
-     "body": "유니버스가 1,488종목으로 정상 규모인데 3건뿐이다. 지수는 주간으로 크게 올랐지만 4단계 종목 비중은 한 달 전보다 늘어, 반등이 신고가나 추세선 돌파로 이어지지 못했다. 신고가가 헬스케어 리츠 한 종목이라는 점도 방어적 성격을 보여준다.",
-     "tags": [
-      "시장폭",
-      "AHR"
+      "데이터 품질",
+      "전일 종가 누락"
      ],
      "kind": "data"
+    },
+    {
+     "title": "연휴 전 거래 감소도 포착을 줄이는 방향이다",
+     "body": "일간 조건은 모두 평소를 웃도는 거래량을 요구한다. 보도는 원자재 시장의 연휴 전 얇은 거래를 전했고, 스캔 데이터는 마감 직후 수집돼 거래량이 확정치보다 적을 수 있다. 가격이 올라도 거래량 조건에서 걸러지기 쉬운 환경이다. 영향의 크기는 확인하지 못했다.",
+     "tags": [
+      "거래량",
+      "연휴"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "개별 재료는 있었지만 정책 발표 한 번에 흔들렸다",
+     "body": "23일 장중 희토류주는 중국의 수출제한 검토 보도로 이틀째 올랐다. 그러나 마감 직전 미·중 무역 휴전 연장이 발표되면서 희토류 광산주에는 악재로 바뀌었다. 섹터 수급이 아니라 정책 뉴스에 좌우된 움직임이어서 추세 신호로서의 무게는 가볍다.",
+     "tags": [
+      "희토류",
+      "정책 재료"
+     ],
+     "kind": "news"
     }
    ],
    "watch": [
-    "신고가와 30주선 돌파 포착이 두 자릿수로 늘어나는지",
-    "중국의 대응 조치에 희토류가 포함되는지",
-    "KBR의 주간 종가 기준 30주선 유지"
+    "12월 22일 종가 보정 후 재계산된 포착 건수",
+    "연휴 이후 거래량이 돌아올 때 신고가·30주선 돌파가 늘어나는지",
+    "무역 휴전 연장 이후 희토류주의 되돌림 폭"
    ],
    "sources": [
     {
-     "title": "[특징주] 美 대중 반도체 규제 여파에 희토류株 연일 '강세'",
-     "url": "https://www.newspim.com/news/view/20261223000321",
+     "title": "Stock Market Today: S&P 500 Gains as Rare Earth Miners Rally (Benzinga)",
+     "url": "https://benzinga.com/markets/market-summary/26/12/64416073/stock-market-today-bitcoin-rare-earth-hot-inflation",
      "date": "2026-12-23"
     },
     {
-     "title": "SS&C, Miami International, KBR rise on S&P MidCap 400 and SmallCap 600 changes",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/ss-c-miami-international-kbr-233846442.html",
-     "date": "2026-12-16"
+     "title": "Stock Market Today: December 23, 2026 (TheStreet Pro)",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-23",
+     "date": "2026-12-23"
+    },
+    {
+     "title": "Oil prices fall after Trump says no immediate plan on Iran (Reuters/Investing.com)",
+     "url": "https://www.investing.com/news/commodities-news/oil-prices-fall-slightly-after-trump-says-no-iran-attack-plan-5101838",
+     "date": "2026-12-23"
     }
    ]
   },
@@ -579,5 +588,5 @@
    ]
   }
  },
- "generated_at": "2026-12-23T18:24:06+09:00"
+ "generated_at": "2026-12-24T06:32:22+09:00"
 }
