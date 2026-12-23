@@ -6541,9 +6541,12 @@ function renderFeedScenario() {
   const shown = active.filter(s => scFilt === 'held' ? s.held : scFilt === 'unheld' ? !s.held : true);
   // 2026-12-22: 매도가까지 남은 상방(%)이 큰 순. 보유 → 현금 → 미보유 묶음은 유지. 레인지면 하단 기준, 같으면 상단. 매도가·현재가가 없으면 묶음 맨 뒤(미보유는 수정일 최신 순). 정렬은 화면에서만, 저장 순서는 안 바꿈
   { const g = x => !x.held ? 0 : pfmKey(x.name) === '현금' ? 1 : 2;
+    // 2026-12-23: 보유 종목(현금 제외)은 실제 비중(평가금액) 큰 순 — 같으면 아래 상방 순
+    let W = {}; try { W = pfmActuals(shown.filter(s => s.held)).amt || {}; } catch (_) {}
+    const wt = (x, y) => (g(x) === 2 && g(y) === 2) ? ((W[pfmKey(y.name)] || 0) - (W[pfmKey(x.name)] || 0)) : 0;
     const U = new Map(shown.map(x => { let u = null, u2 = null; try { const p = scnPriceInfo(x); if (p.px > 0 && p.sell > 0) { u = p.sell / p.px - 1; u2 = (p.sell2 || p.sell) / p.px - 1; } } catch (_) {} return [x, [u, u2]]; }));
     const cu = (a, b) => (a == null ? (b == null ? 0 : 1) : b == null ? -1 : b - a);
-    const idx = new Map(shown.map((x, i) => [x, i])); shown.sort((x, y) => (g(y) - g(x)) || cu(U.get(x)[0], U.get(y)[0]) || cu(U.get(x)[1], U.get(y)[1]) || (!x.held && !y.held ? String(y.updated || '').localeCompare(String(x.updated || '')) : 0) || (idx.get(x) - idx.get(y))); }
+    const idx = new Map(shown.map((x, i) => [x, i])); shown.sort((x, y) => (g(y) - g(x)) || wt(x, y) || cu(U.get(x)[0], U.get(y)[0]) || cu(U.get(x)[1], U.get(y)[1]) || (!x.held && !y.held ? String(y.updated || '').localeCompare(String(x.updated || '')) : 0) || (idx.get(x) - idx.get(y))); }
 
   const activeWrap = document.createElement('div');
   if (active.length) feed.appendChild(mkSearch('🔍 종목 검색...', activeWrap));
@@ -6753,9 +6756,12 @@ function renderFeedScenarioV2() {
   const shown = active.filter(s => scFilt === 'held' ? s.held : scFilt === 'unheld' ? !s.held : true);
   // 2026-12-22: 매도가까지 남은 상방(%)이 큰 순. 보유 → 현금 → 미보유 묶음은 유지. 레인지면 하단 기준, 같으면 상단. 매도가·현재가가 없으면 묶음 맨 뒤(미보유는 수정일 최신 순). 정렬은 화면에서만, 저장 순서는 안 바꿈
   { const g = x => !x.held ? 0 : pfmKey(x.name) === '현금' ? 1 : 2;
+    // 2026-12-23: 보유 종목(현금 제외)은 실제 비중(평가금액) 큰 순 — 같으면 아래 상방 순
+    let W = {}; try { W = pfmActuals(shown.filter(s => s.held)).amt || {}; } catch (_) {}
+    const wt = (x, y) => (g(x) === 2 && g(y) === 2) ? ((W[pfmKey(y.name)] || 0) - (W[pfmKey(x.name)] || 0)) : 0;
     const U = new Map(shown.map(x => { let u = null, u2 = null; try { const p = scnPriceInfo(x); if (p.px > 0 && p.sell > 0) { u = p.sell / p.px - 1; u2 = (p.sell2 || p.sell) / p.px - 1; } } catch (_) {} return [x, [u, u2]]; }));
     const cu = (a, b) => (a == null ? (b == null ? 0 : 1) : b == null ? -1 : b - a);
-    const idx = new Map(shown.map((x, i) => [x, i])); shown.sort((x, y) => (g(y) - g(x)) || cu(U.get(x)[0], U.get(y)[0]) || cu(U.get(x)[1], U.get(y)[1]) || (!x.held && !y.held ? String(y.updated || '').localeCompare(String(x.updated || '')) : 0) || (idx.get(x) - idx.get(y))); }
+    const idx = new Map(shown.map((x, i) => [x, i])); shown.sort((x, y) => (g(y) - g(x)) || wt(x, y) || cu(U.get(x)[0], U.get(y)[0]) || cu(U.get(x)[1], U.get(y)[1]) || (!x.held && !y.held ? String(y.updated || '').localeCompare(String(x.updated || '')) : 0) || (idx.get(x) - idx.get(y))); }
   const rrOrder = { best: 0, go: 1, no: 2, none: 3, miss: 4 };
   const mkItem = (item) => {
     const el = document.createElement('div'); el.className = 'scn2-item' + (item.held ? ' held' : '') + (open.has(item.id) || !item.name ? ' open' : '');
