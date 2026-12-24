@@ -854,7 +854,7 @@ html.only-index .tabs{display:none}
         new Chart(cv, { type:'line',
           data:{ labels, datasets: ds },
           options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
-            plugins:{ legend:{display:extra.length>0, position:'bottom', labels:{boxWidth:10,font:{size:10},padding:8}}, tooltip: ind.indexBase ? { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y.toFixed(1)} (실제 ${Number(c.dataset.raw[c.dataIndex]).toLocaleString()} ${ind.unit||''})` } } : {} },
+            plugins:{ legend:{display:extra.length>0, position:'bottom', onHover:(e)=>{ if(e.native&&e.native.target) e.native.target.style.cursor='pointer'; }, onLeave:(e)=>{ if(e.native&&e.native.target) e.native.target.style.cursor=''; }, labels:{boxWidth:14,boxHeight:14,font:{size:12},padding:12, generateLabels:(ch)=>Chart.defaults.plugins.legend.labels.generateLabels(ch).map(l=>{ l.fillStyle = l.hidden ? 'transparent' : l.strokeStyle; return l; })}}, tooltip: ind.indexBase ? { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y.toFixed(1)} (실제 ${Number(c.dataset.raw[c.dataIndex]).toLocaleString()} ${ind.unit||''})` } } : {} },
             scales:{ x:{ticks:{maxTicksLimit:6,font:{size:9.5},color:'#9aa3b8'},grid:{display:false}},
               y:{reverse:!!ind.reverseY, ticks:{font:{size:9.5},color:'#9aa3b8',maxTicksLimit:5},grid:{color:'#f0f2f7'}} } } });
       });
