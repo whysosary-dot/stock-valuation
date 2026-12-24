@@ -807,7 +807,7 @@ html.only-index .tabs{display:none}
           if (sc.dates) { const f = sc.dates.find(x => x >= ymd(t)); if (f) { next = new Date(f + 'T00:00:00'); approx = false; } } }
         else if (sc.type === 'quarterly') { const y = t.getFullYear(), c = []; for (const yy of [y - 1, y, y + 1]) c.push([new Date(yy, 2, 31), (yy - 1) + '-12'], [new Date(yy, 4, 15), yy + '-03'], [new Date(yy, 7, 14), yy + '-06'], [new Date(yy, 10, 14), yy + '-09']);
           c.sort((a, b) => a[0] - b[0]); const pa = c.filter(x => x[0] <= t), fu = c.filter(x => x[0] > t); expected = pa.length ? pa[pa.length - 1][1] : null; next = fu.length ? fu[0][0] : null; approx = false; }
-        let stale = false; if (expected && last) { const L = String(last), cmp = (sc.type === 'monthly' || sc.type === 'quarterly') ? L.slice(0, 7) : L.slice(0, 10); stale = /^\d{4}-\d{2}/.test(L) && cmp < expected; }
+        let stale = false; if (expected && last) { const L = String(last), cmp = (sc.type === 'monthly' || sc.type === 'quarterly') ? L.slice(0, 7) : L.slice(0, 10); stale = !sc.noStale && /^\d{4}-\d{2}/.test(L) && cmp < expected; }
         return { next: next ? ymd(next) : null, approx, stale, expected, text: sc.text, type: sc.type }; };
       /* NEW 표시 기간: 주간 지표 3일, 월간·분기 지표 7일. 매일·평일 갱신 지표는 늘 새것이라 표시하지 않는다 */
       const isNew = ind => { const u = UPD[ind.id], sc = SCH[ind.id]; if (!u || !sc || sc.type === 'daily' || sc.type === 'bday') return false;
@@ -825,7 +825,7 @@ html.only-index .tabs{display:none}
       inds.sort((a, b) => (sIdx(sectOf(a)) - sIdx(sectOf(b))) || (a._o - b._o));
       box.innerHTML = '<div class="ixn-grid">' + lqHtml + stHtml + indHead + inds.map((ind,i)=>`
         ${i === 0 || sectOf(ind) !== sectOf(inds[i-1]) ? '<div class="ixn-cat">' + SECT[sIdx(sectOf(ind))][1] + '</div>' : ''}
-        <div class="ixn-card${ind.chartLines&&ind.products?' wide':''}"><h4 class="ixn-t" data-i="${i}">${ind.name} <span style="font-weight:400;font-size:11px;color:var(--text-dim)">${ind.unit||''}</span>${isNew(ind)?' <span title="최근에 새 데이터가 반영됐습니다" style="font-size:10px;font-weight:800;color:#fff;background:#d3273e;border-radius:3px;padding:1px 5px;vertical-align:middle">NEW</span>':''}<span class="ixn-toggle">데이터 ▸</span></h4>
+        <div class="ixn-card${ind.chartLines&&ind.products?' wide':''}"><h4 class="ixn-t" data-i="${i}">${ind.name} <span style="font-weight:400;font-size:11px;color:var(--text-dim)">${ind.unit||''}</span>${ind.company?` <span title="이 지표로 보는 기업" style="font-size:11px;font-weight:700;color:#1543c7;background:#e8edfb;border-radius:3px;padding:1px 6px;vertical-align:middle">${ind.company}</span>`:''}${isNew(ind)?' <span title="최근에 새 데이터가 반영됐습니다" style="font-size:10px;font-weight:800;color:#fff;background:#d3273e;border-radius:3px;padding:1px 5px;vertical-align:middle">NEW</span>':''}<span class="ixn-toggle">데이터 ▸</span></h4>
         <div class="src">${ind.source||''}${ind.category?' · '+ind.category:''}</div>${dateLine(ind)}
         <div class="ixn-box"><canvas id="ixn-${i}"></canvas></div>
         <div class="ixn-data" id="ixnd-${i}" hidden></div></div>`).join('') + '</div>';
