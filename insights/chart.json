@@ -1,7 +1,7 @@
 {
  "tab": "chart",
- "date": "2026-12-24",
- "as_of": "한국 2026-12-24 · 미국 2026-12-23 종가 기준",
+ "date": "2026-12-25",
+ "as_of": "한국 2026-12-24 · 미국 2026-12-24 종가 기준",
  "sections": {
   "kr": {
    "headline": "일·주·월은 반등, 3개월은 하락 — 기관이 받치고 외국인은 돌아오지 않았다",
@@ -102,187 +102,164 @@
    ]
   },
   "us": {
-   "headline": "일·주·월은 반등, 3개월은 하락 — 반도체가 빠진 채 저변이 넓어졌다",
+   "headline": "일·주·1개월은 반등, 3개월은 하락 — 지수는 30주선 앞에 섰고 반도체만 뒤처졌다",
    "insights": [
     {
-     "title": "카드의 일간 등락은 이틀치다",
-     "body": "미국 카드에는 22일 종가가 빠져 있어 23일 등락률이 21일 대비로 계산됐다. SPY는 카드에서 +0.4%지만 실제 하루 상승은 +0.8%였고, 반도체 SMH는 카드에서 -3.1%지만 23일 하루는 +1.8%였다. 따라서 오늘 카드의 일간 값과 일봉 뱃지는 '법안 충격과 반등을 합친 이틀'로 읽어야 한다. 1개월·3개월·30주선 판단에 미치는 영향은 작다.",
+     "title": "휴전 연장이 시장을 올리고 수출통제가 반도체를 눌렀다",
+     "body": "미·중 무역 휴전 6개월 연장과 대형 플랫폼주 강세가 24일 단축장을 끌어올렸다. 반면 트럼프 대통령이 대중 반도체 수출통제 법안(S.6088)에 서명하겠다고 밝힌 보도가 마감 약 20분 전에 나오면서 필라델피아 반도체지수는 낙폭을 0.9%로 키웠다. 같은 미·중 이슈가 업종별로 반대 방향으로 작용한 셈이다. 이번 주 S&P 500이 1.8% 오르는 동안 반도체지수는 4.4% 내렸다.",
      "tags": [
-      "데이터 품질",
-      "22일 누락"
-     ],
-     "kind": "data"
-    },
-    {
-     "title": "이틀의 롤러코스터는 한 법안에서 나왔다",
-     "body": "의회가 AI 칩·장비 대중 수출통제 법안을 만장일치로 통과시키자 22일 반도체가 급락했고, 트럼프 대통령이 법안에 회의적인 뜻을 밝히자 23일 되돌렸다. 여기에 미·중 무역휴전 연장이 더해졌다. 그래도 SMH는 이번 주 -4%로 반등이 충격을 다 메우지 못했다. 서명·거부권 시한은 1월 1일이고 표차가 커서 거부권이 위험을 완전히 없앤다고 보기는 어렵다.",
-     "tags": [
-      "수출통제",
-      "반도체",
-      "무역휴전"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "동일가중이 지수보다 건강하다",
-     "body": "S&P 500과 나스닥100은 4단계인데 동일가중은 2단계 2주째다. 3개월로도 동일가중만 플러스라, 약세의 원인이 시장 전체가 아니라 대형 기술·반도체에 몰려 있음을 보여준다. 다만 S&P 1500 종목의 4단계 비중은 4주 전 38%에서 47%로 늘었다. 중소형까지 보면 저변 확대는 아직 대형주 안쪽의 이야기다.",
-     "tags": [
-      "동일가중",
-      "시장폭"
-     ],
-     "kind": "data"
-    },
-    {
-     "title": "사이버보안은 추세, 방산은 전환, 유틸리티는 반등 초기다",
-     "body": "사이버보안은 AI를 이용한 해킹 급증이 보안 지출 기대로 이어지며 관련 ETF가 사상 최고치를 냈고, 3개월 상대강도도 섹터 중 가장 높다. 방산은 4→1단계와 주·월봉 뱃지 상승이 겹쳐 방향이 바뀌는 자리다. 걸프 해역의 긴장이 이어진 시기와 맞물리지만 직접 원인은 확인하지 못했다. 유틸리티·산업재는 50일선만 회복해 30주선 돌파 전까지는 반등으로 분류된다.",
-     "tags": [
-      "사이버보안",
-      "방산",
-      "유틸리티",
-      "산업재"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "금리에 민감한 쪽에서 균열이 보인다",
-     "body": "10년물이 5%를 넘은 가운데 주택건설과 지역은행은 한 달 동안 두 자릿수로 밀렸고, 주택건설은 이번 주 4단계로 내려갔다. 반면 같은 금리 민감 업종인 리츠는 2단계로 올라섰다. 금리 부담이 일률적이지 않고 주택 수요와 은행 건전성에 집중돼 있다는 해석이 가능하다. 소재·운송의 4단계 진입도 경기민감 쪽의 약화를 가리킨다.",
-     "tags": [
-      "주택건설",
-      "지역은행",
-      "리츠",
-      "금리"
-     ],
-     "kind": "mixed"
-    }
-   ],
-   "watch": [
-    "1월 1일까지 수출통제 법안(S.6088)의 서명·거부권 여부와 중국의 대응",
-    "S&P 500이 30주선을 주간 종가로 회복하는지",
-    "다음 갱신에서 22일 종가가 채워진 뒤 일봉 뱃지가 달라지는지",
-    "주택건설·지역은행 약세가 다른 금융주로 번지는지"
-   ],
-   "sources": [
-    {
-     "title": "Stock futures higher as chips stocks, trade deal extension bolster year-end rally",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
-     "date": "2026-12-23"
-    },
-    {
-     "title": "Stock Market Today: December 23, 2026",
-     "url": "https://pro.thestreet.com/stock-market-today/2026-12-23",
-     "date": "2026-12-23"
-    },
-    {
-     "title": "Closing Brief 12/23/2026",
-     "url": "https://itssjtrades.substack.com/p/closing-brief-12232026",
-     "date": "2026-12-23"
-    },
-    {
-     "title": "Chip Export Bill Hammers Tech as Oil Spikes on Hormuz",
-     "url": "https://www.etfaction.com/chip-export-bill-hammers-tech-as-oil-spikes-on-hormuz/",
-     "date": "2026-12-22"
-    },
-    {
-     "title": "Congress's chip curbs end the rally. Most stocks still rise.",
-     "url": "https://cnttrading.substack.com/p/daily-market-2026-12-22",
-     "date": "2026-12-22"
-    },
-    {
-     "title": "Is Santa Coming to Silicon Valley? Tech ETF Gems Beyond Chips",
-     "url": "https://zacks.com/stock/news/3049657/is-santa-coming-to-silicon-valley-tech-etf-gems-beyond-chips?-tech-etf-gems-beyond-chips=",
-     "date": "2026-12-23"
-    }
-   ]
-  },
-  "macro": {
-   "headline": "유가는 하락 추세 속 되밀림, 달러·금리만 일·주·월 모두 위를 향한다",
-   "insights": [
-    {
-     "title": "유가를 내린 것은 수요가 아니라 이란 발언이다",
-     "body": "트럼프 대통령이 이란을 즉각 공격할 계획이 없다고 말하자 전날 붙은 위험 프리미엄이 거의 그대로 빠졌다. 달러 강세와 예상 밖의 미국 원유재고 증가도 겹쳤다. 다만 호르무즈 유조선 피해 소식은 이어지고 있어 공급 위험이 해소된 것은 아니다. 브렌트는 30주선 아래에 있어 이달의 급등락은 추세가 아니라 사건에 따른 변동이다.",
-     "tags": [
-      "유가",
-      "이란",
-      "호르무즈"
+      "미중",
+      "반도체"
      ],
      "kind": "news"
     },
     {
-     "title": "브렌트·천연가스의 하락폭은 그대로 믿기 어렵다",
-     "body": "브렌트 2월물의 23일 하락은 3.46%로 보도됐는데 카드의 낙폭은 더 크다. 카드 가격이 2월물 정산가보다 2달러 넘게 낮아, 결제월이 바뀐 영향이 섞였을 가능성이 있다. 천연가스도 시장 시세는 23일 1% 미만 하락으로 집계돼 카드의 두 자릿수 하락과 차이가 크다. 두 항목은 일간 수치보다 주봉 위치로 읽는 편이 안전하다.",
+     "title": "지수는 '추세 속 반등', 동일가중은 추세 회복 단계다",
+     "body": "S&P 500은 50일선을 회복했지만 이번 주를 30주선 아래에서 마쳐 4단계가 3주째다. 일·주·1개월은 위, 3개월은 아래이므로 하락 구간 속 반등으로 본다. 반면 동일가중은 30주선 위 2단계 2주째이고 3개월도 플러스다. 24일 S&P 500 종목 중 438개가 오르고 60개만 내린 것도 저변 확산과 맞는다. 지수가 주간 종가로 30주선을 넘고 그 선이 다시 우상향해야 전환으로 볼 수 있다.",
      "tags": [
-      "데이터 품질",
-      "선물 결제월"
+      "동일가중",
+      "30주선"
      ],
      "kind": "mixed"
     },
     {
-     "title": "금리·달러 강세의 뿌리는 끈적한 물가다",
-     "body": "11월 근원 PCE가 전년 대비 3.4%로 2023년 11월 이후 가장 높았고, 선물시장은 1월 추가 인상 확률을 82.7%로 봤다. 달러 인덱스가 52주 고점 부근에 있고 10년물이 5% 위에 머무는 배경이다. 금과 은이 하루 반등했지만 3개월 추세가 깊은 하락인 것도 무이자 자산의 보유 비용이 커졌기 때문으로 읽힌다.",
+     "title": "주도권은 사이버보안과 방어·금리민감 업종이 섞여 있다",
+     "body": "사이버보안은 일·주·월이 모두 위인 뚜렷한 추세다. 함께 앞선 리츠·유틸리티·필수소비재는 경기 확신보다 반도체 이탈 자금의 분산에 가까운 구성으로 해석된다. 다만 10년물이 5% 부근인데 금리에 민감한 업종이 앞서는 조합이라 금리가 더 오르면 흔들릴 수 있다. 필수소비재는 1개월 수익률이 이미 마이너스라 주도력이 약해지는 쪽이다.",
      "tags": [
-      "PCE",
-      "연준",
-      "달러",
-      "금"
+      "사이버보안",
+      "순환매"
+     ],
+     "kind": "data"
+    },
+    {
+     "title": "금융과 유틸리티의 뱃지 개선은 무게가 다르다",
+     "body": "금융은 3단계에서 2단계로 돌아섰지만 일봉은 아직 50일선 아래다. 지역은행은 1개월·3개월 모두 두 자릿수 하락이라 개선이 대형 금융주에 치우친 것으로 보인다. 유틸리티는 4단계에서 1단계로 옮겨 바닥 다지기 단계이며 월봉은 아직 아래다. 두 업종만의 별도 재료는 확인하지 못했고, 24일 11개 업종이 모두 오른 영향이 섞여 있다.",
+     "tags": [
+      "금융",
+      "유틸리티"
      ],
      "kind": "mixed"
     },
     {
-     "title": "위험선호는 주식 안에만 있다",
-     "body": "VIX는 10월 중순 이후 처음 16을 밑돌았지만 하이일드 채권은 제자리이고 구리와 금은 30주선 아래다. 비트코인은 한 달 동안 크게 빠졌는데 직접 원인은 확인하지 못했다. 달러 강세에 구리 약세가 겹친 조합은 경기 둔화 쪽 신호다. 낮은 VIX는 안도라기보다 휴장 전 헤지 수요 감소일 수 있어 연초 재확인이 필요하다.",
+     "title": "섹터 판도는 아직 약세 쪽이 많다",
+     "body": "섹터 ETF 32개 중 18개가 4단계이고, 이번 주 운송·소재·주택건설이 4단계로 내려갔다. 경기에 민감한 업종이 뒤처진 채 지수만 반등한 구도다. 산업재와 ARKK는 50일선 위·30주선 아래의 반등 초기로, 30주선을 넘기 전에는 추세 전환으로 볼 수 없다. S&P 1500의 2단계 비중도 4주 전보다 낮아 종목 단위 확산은 확인되지 않았다.",
      "tags": [
-      "VIX",
-      "구리",
-      "하이일드",
-      "비트코인"
+      "와인스타인",
+      "시장폭"
      ],
-     "kind": "mixed"
-    },
-    {
-     "title": "원화는 달러 강세를 따라가지 않았다",
-     "body": "24일 원/달러는 3.5원 내린 1,335.4원에 주간 거래를 마쳤다. 달러 인덱스가 고점권인데도 원화는 1개월·3개월 모두 소폭 강세다. 외국인이 주식을 파는 가운데 나온 흐름이라 주식 수급만으로는 설명되지 않으며, 별도의 원인은 확인하지 못했다. 적어도 원화 약세가 외국인 매도를 부추기는 국면은 아니다.",
-     "tags": [
-      "원/달러",
-      "외국인"
-     ],
-     "kind": "mixed"
+     "kind": "data"
     }
    ],
    "watch": [
-    "연휴 중 이란·호르무즈 관련 소식과 유가의 갭",
-    "1월 연준 회의 전 물가·고용 지표가 인상 확률을 바꾸는지",
-    "10년물 5% 안착 여부와 하이일드 스프레드의 반응",
-    "거래가 정상화된 뒤에도 VIX가 16 아래에 머무는지"
+    "S.6088의 실제 서명 여부와 중국의 대응 조치",
+    "28일 재개장 뒤 S&P 500의 30주선 회복 여부(주간 종가 기준)",
+    "S&P 1500의 2단계 종목 비중이 4주 전 수준(40%)을 되찾는지",
+    "지역은행·주택건설 약세가 대형 금융주로 번지는지"
    ],
    "sources": [
     {
-     "title": "Oil falls over 3% on Dec 23 as fears of strikes on Iran ease",
-     "url": "https://www.nationthailand.com/news/world/40075000",
+     "title": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains (Reuters)",
+     "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/",
      "date": "2026-12-24"
     },
     {
-     "title": "Oil price today: Trump's Iran remarks pushes brent towards $90",
-     "url": "https://invezz.com/news/2026/12/23/oil-price-today-brent-holds-near-91-midday-hormuz-mines-eia-trump/",
+     "title": "Stock Market Today: December 24, 2026 (TheStreet Pro)",
+     "url": "https://pro.thestreet.com/stock-market-today",
+     "date": "2026-12-24"
+    },
+    {
+     "title": "Wall Street Rallies on Santa Hopes, but Chip Stocks Slip (서울경제)",
+     "url": "https://en.sedaily.com/world/2026/12/25/wall-street-rallies-on-santa-hopes-but-chip-stocks-slip",
+     "date": "2026-12-25"
+    },
+    {
+     "title": "S&P 500 Gains 1.8% This Week as Chip Stocks Lose 4.4%",
+     "url": "https://coinpaper.com/41229/stock-market-today-s-and-p-500-gains-1-8-this-week-as-chip-stocks-lose-4-4",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  "macro": {
+   "headline": "달러·금리는 일·주·월 모두 위, 원자재는 3개월 하락 속 하루 반등에 그쳤다",
+   "insights": [
+    {
+     "title": "금리와 달러를 받치는 것은 물가와 1월 인상 전망이다",
+     "body": "근원 PCE가 전년 대비 3.4% 오른 뒤 시장은 1월 연준 추가 인상 확률을 약 85%로 반영했다. 10년물이 5% 부근에 머물고 달러 인덱스가 고점권인 배경이다. 24일 달러는 소폭 쉬었지만 일·주·월 추세는 모두 위다. 인상 확률이 뚜렷이 낮아지지 않는 한 추세 전환으로 보기 어렵다.",
+     "tags": [
+      "금리",
+      "달러",
+      "연준"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "금·은 반등은 추세 속 되돌림이다",
+     "body": "24일 금·은은 달러 약세와 유가 안정에 힘입어 올랐고, 1개월로도 소폭 플러스다. 그러나 3개월은 큰 폭의 하락이고 일·주·월 추세선 아래에 있다. 높은 금리가 이자 없는 자산의 부담으로 남아 있다. 달러와 금리가 함께 꺾이고 가격이 50일선을 되찾는 것이 전환의 첫 조건이다.",
+     "tags": [
+      "금",
+      "은"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "천연가스는 온화한 날씨가 원인이나 카드 낙폭은 과장됐을 수 있다",
+     "body": "1월 기온 전망이 더 따뜻해지고 재고가 5년 평균을 2,270억 입방피트 웃돌아 난방 수요 기대가 꺾였다. 다만 장중 보도된 1월물 낙폭은 3.6%로 카드의 두 자릿수 하락과 차이가 크다. 결제월 교체가 섞였을 가능성이 있으나 확인하지는 못했다. 일간 수치보다 주봉이 추세선 위를 지키는지를 보는 편이 안전하다.",
+     "tags": [
+      "천연가스",
+      "데이터품질"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "유가는 지정학 프리미엄이 빠지는 하락 추세다",
+     "body": "중동 충돌이 번질 우려가 줄며 유가가 밀렸고, 1개월·3개월 방향도 모두 아래다. 유가 하락은 물가 압력을 덜어 주지만 아직 금리를 끌어내리지는 못했다. 연휴로 거래가 얇아 관련 소식 하나에 방향이 바뀔 수 있다. 알루미늄 급락은 원인 미확인(공시·보도 없음)이다.",
+     "tags": [
+      "유가",
+      "지정학"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "위험선호는 주식에 한정돼 있고 원화는 버티고 있다",
+     "body": "VIX는 한 달 새 크게 낮아졌지만 하이일드 채권과 구리는 추세선 아래이고 비트코인은 1개월·3개월 모두 급락했다. 달러 강세·구리 약세·고금리의 조합은 전면적인 위험선호와 맞지 않는다. 원/달러는 달러 강세에도 일·주·월 모두 추세선 아래로 내려왔다. 달러 인덱스와 반대로 움직인 별도 원인은 확인하지 못했다.",
+     "tags": [
+      "VIX",
+      "구리",
+      "원달러"
+     ],
+     "kind": "data"
+    }
+   ],
+   "watch": [
+    "1월 연준 회의 전 물가·고용 지표가 인상 확률을 바꾸는지",
+    "10년물의 5% 안착 여부와 하이일드의 반응",
+    "연휴 중 중동 소식에 따른 유가 갭",
+    "28일 재개장 뒤 천연가스·브렌트의 일간 수치가 시장 시세와 맞는지"
+   ],
+   "sources": [
+    {
+     "title": "Daily Gold Trading Report - Thursday, December 24, 2026",
+     "url": "https://www.investorideas.com/news/2026/mining/12241-daily-gold-trading-report-thursday-december-24-2026.asp",
+     "date": "2026-12-24"
+    },
+    {
+     "title": "Gold and silver extend gains as dollar eases (Kitco)",
+     "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts",
+     "date": "2026-12-24"
+    },
+    {
+     "title": "US Natural Gas Futures Fall Ahead of Mild Weather",
+     "url": "https://www.maritimeprofessional.com/news/natural-futures-fall-ahead-mild-425298",
+     "date": "2026-12-24"
+    },
+    {
+     "title": "U.S. Natural Gas Futures Settle Lower as Early January Forecasts Shed Cold",
+     "url": "https://www.world-today-news.com/natural-gas-futures-settle-lower-early-january-forecasts-shed/",
      "date": "2026-12-23"
     },
     {
-     "title": "Brent oil - Price - Trading Economics",
-     "url": "https://tradingeconomics.com/commodity/brent-crude-oil",
-     "date": "2026-12-23"
-    },
-    {
-     "title": "Closing Brief 12/23/2026",
-     "url": "https://itssjtrades.substack.com/p/closing-brief-12232026",
-     "date": "2026-12-23"
-    },
-    {
-     "title": "Stock Market Today: December 23, 2026",
-     "url": "https://pro.thestreet.com/stock-market-today/2026-12-23",
-     "date": "2026-12-23"
-    },
-    {
-     "title": "[e마켓클로징] 미·중 휴전 연장에 코스피 이틀째↑···외국인은 '팔자'",
-     "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=426024",
+     "title": "Gold Rises as Oil Eases: What Traders Need to Know",
+     "url": "https://blog.e8markets.com/article/gold-rises-as-oil-eases-what-traders-need-to-know",
      "date": "2026-12-24"
     }
    ]
@@ -377,50 +354,51 @@
    ]
   },
   "scan_us": {
-   "headline": "포착 0건 — 신호 부재로 단정하기 전에 데이터 누락을 의심할 날이다",
+   "headline": "포착은 KBR 1건뿐 — 섹터 수급이 아니라 분할 상장이라는 개별 재료다",
    "insights": [
     {
-     "title": "0건은 시장 분위기와 맞지 않는다",
-     "body": "23일은 11개 섹터가 모두 오르고 사이버보안 ETF가 사상 최고치를 기록한 날이다. 이런 날 1,474개 종목에서 신고가·돌파가 하나도 없다는 결과는 자연스럽지 않다. 같은 날 미국 카드에는 22일 종가가 빠져 있어 스캔도 같은 영향을 받았을 가능성이 있다. 다만 스캔 원본의 누락 여부는 직접 확인하지 못했다.",
+     "title": "KBR의 30주선 돌파는 분할 이벤트가 만들었다",
+     "body": "KBR은 미션테크놀로지 사업을 트린직(Trinzic)으로 분할한다. 12월 28일 기준 주주에게 2주당 1주를 주며 배정일은 1월 4일이다. 22일에는 S&P 미드캡 400에서 스몰캡 600으로 옮겨 지수 자금의 매매도 겹쳤다. 산업재 전반의 신호로 넓혀 읽을 근거는 약하다.",
      "tags": [
-      "데이터 품질",
-      "22일 누락"
+      "KBR",
+      "분할"
      ],
-     "kind": "mixed"
+     "kind": "news"
     },
     {
-     "title": "유니버스 감소만으로는 설명되지 않는다",
-     "body": "유니버스는 직전의 1,488종목에서 1,474종목으로 소폭 줄었다. 감소폭이 작아 종목 수 부족이 0건의 원인일 가능성은 낮다. 오늘 결과는 '신호 없음'이 아니라 '판정 보류'로 두고 다음 갱신과 비교하는 편이 맞다.",
+     "title": "반복 등장이지만 신호의 질은 아직 낮다",
+     "body": "최근 5회 스캔에서 두 번 잡혔으나 거래량은 평소의 0.4배이고 상대강도는 46으로 중간 아래다. 단축장이라 거래량이 줄어든 점을 감안해도 돌파를 확인해 줄 수급은 보이지 않는다. 분할 뒤에는 주가 기준이 달라져 30주선 비교가 왜곡될 수 있다. 정상 거래일에 거래량을 동반해 30주선을 지키는지가 확인 조건이다.",
      "tags": [
-      "유니버스"
+      "거래량",
+      "상대강도"
      ],
      "kind": "data"
     },
     {
-     "title": "다만 저변이 얇다는 흐름 자체는 이어지고 있다",
-     "body": "직전 이틀도 포착이 4건과 3건에 그쳤다. 주간·월간 지수 반등에도 S&P 1500의 2단계 종목 비중은 4주 전 40%에서 35%로 줄었다. 반등이 신고가 확산으로 이어지지 않는 구조는 데이터 문제와 별개로 확인되는 사실이다. 추세 전환이 되려면 포착 건수와 2단계 비중이 함께 늘어야 한다.",
+     "title": "유니버스가 줄어 1건을 그대로 믿기 어렵다",
+     "body": "이번 유니버스는 1,365종목으로 직전 1,474종목보다 109개 적다. 빠진 종목에 신호가 있었는지는 확인할 수 없다. 다만 직전 스캔도 0건이었고 S&P 1500의 2단계 비중이 4주 전보다 낮아, 지수 반등이 개별 종목 돌파로 번지지 않았다는 흐름과는 맞는다.",
      "tags": [
-      "시장폭",
-      "2단계"
+      "데이터품질",
+      "시장폭"
      ],
      "kind": "data"
     }
    ],
    "watch": [
-    "다음 스캔에서 22·23일 돌파 종목이 뒤늦게 잡히는지",
-    "사이버보안 종목의 신고가가 스캔에 다시 나타나는지",
-    "2단계 종목 비중이 35%에서 반등하는지"
+    "다음 스캔에서 유니버스가 1,470종목대로 회복되고 누락 신호가 나오는지",
+    "KBR의 12월 28일 기준일과 1월 4일 분할 전후 가격·거래량",
+    "사이버보안 등 주도 업종 종목이 신고가 신호로 잡히는지"
    ],
    "sources": [
     {
-     "title": "Stock Market Today: December 23, 2026",
-     "url": "https://pro.thestreet.com/stock-market-today/2026-12-23",
-     "date": "2026-12-23"
+     "title": "Why is KBR stock climbing today? (Investing.com)",
+     "url": "https://www.investing.com/news/stock-market-news/why-is-kbr-stock-climbing-today-93CH-5092743",
+     "date": ""
     },
     {
-     "title": "Stock futures higher as chips stocks, trade deal extension bolster year-end rally",
-     "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
-     "date": "2026-12-23"
+     "title": "KBR Joins S&P SmallCap 600 Ahead of Spin-Off (GuruFocus)",
+     "url": "https://www.gurufocus.com/news/9267946/kbr-joins-sp-smallcap-600-ahead-of-spinoff",
+     "date": "2026-12-22"
     }
    ]
   },
@@ -602,5 +580,5 @@
    ]
   }
  },
- "generated_at": "2026-12-24T18:24:18+09:00"
+ "generated_at": "2026-12-25T06:31:46+09:00"
 }
