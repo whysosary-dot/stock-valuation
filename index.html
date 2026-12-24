@@ -8154,8 +8154,8 @@ try { localStorage.removeItem('tg_msgs_v1'); } catch(_) {}
       const isNew = ind => { const u = UPD[ind.id], sc = SCH[ind.id]; if (!u || !sc || sc.type === 'daily' || sc.type === 'bday') return false;
         const days = Math.round((new Date(ymd(new Date()) + 'T00:00:00') - new Date(u + 'T00:00:00')) / 864e5); return days >= 0 && days < (sc.type === 'weekly' ? 3 : 7); };
       const dateLine = ind => { const last = ((ind.data || []).filter(d => d && d.value != null).slice(-1)[0] || {}).label, si = schedInfo(ind, last), u = UPD[ind.id];
-        const isD = /^\d{4}(-\d{2}){0,2}$/.test(last || ''); const P = [`<span title="데이터가 가리키는 시점">기준 <b>${isD ? last : '—'}</b></span>`, `<span title="대시보드에 마지막으로 반영된 날${u ? ' · ' + u : ' (기록 없음)'}">최근 업데이트 <b>${u ? md(u) : '—'}</b></span>`];
-        if (si && si.next) P.push(`<span title="${String(si.text || '').replace(/"/g, "'")} · ${si.next}">다음 업데이트 <b>${md(si.next)}</b>${si.approx ? ' (예상)' : ''}</span>`);
+        const isD = /^\d{4}(-\d{2}){0,2}$/.test(last || ''); const P = [`<span title="데이터가 가리키는 시점">기준 <b>${isD ? last : '—'}</b></span>`, `<span title="대시보드에 마지막으로 반영된 날${u ? ' · ' + u : ' (기록 없음)'}"><span style="color:#0f766e">최근 업데이트 <b style="background:#d9f2ee;border-radius:3px;padding:0 4px">${u ? md(u) : '—'}</b></span></span>`];
+        if (si && si.next) P.push(`<span title="${String(si.text || '').replace(/"/g, "'")} · ${si.next}"><span style="color:#7c3aed">다음 업데이트 <b style="background:#ece4fb;border-radius:3px;padding:0 4px">${md(si.next)}</b>${si.approx ? ' (예상)' : ''}</span></span>`);
         return `<div class="ixn-dates" style="font-size:11px;color:#64748b;margin:3px 0 2px;line-height:1.5">${P.join(' · ')}${si && si.stale ? ` <span style="color:#dc2626;font-weight:700" title="발표 주기상 ${si.expected}분까지 나왔어야 합니다">⚠ 지연</span>` : ''}</div>`; };
       if(!inds || !inds.length) throw new Error('no data');
       box.innerHTML = '<div class="ixn-grid">' + inds.map((ind,i)=>`
