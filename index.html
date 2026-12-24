@@ -8131,11 +8131,37 @@ try { localStorage.removeItem('tg_msgs_v1'); } catch(_) {}
       const r = await fetch('https://raw.githubusercontent.com/whysosary-dot/invest-index/main/index.html?t='+Math.floor(Date.now()/3e5), {cache:'no-store'});
       const html = await r.text();
       const inds = extractArr(html, 'const INDICATORS');
+      /* 지표별 날짜(2026-12-24): invest-index 의 IND_SCHEDULE(발표 주기)·IND_UPDATED(대시보드 반영일)를 읽어 「기준 · 갱신 · 다음」 줄과 NEW 표시를 만든다. 계산 규칙은 invest-index 의 indSchedInfo 와 같다 */
+      const extractObj = (txt, marker) => { const i = txt.indexOf(marker); if (i < 0) return {}; const st = txt.indexOf('{', i); let d = 0, q = null, e = false;
+        for (let j = st; j < txt.length; j++) { const c = txt[j]; if (q) { if (e) e = false; else if (c === '\\') e = true; else if (c === q) q = null; continue; }
+          if (c === '"' || c === "'" || c === '`') { q = c; continue; } if (c === '{') d++; else if (c === '}') { d--; if (!d) { try { return new Function('return ' + txt.slice(st, j + 1))(); } catch (_) { return {}; } } } } return {}; };
+      const SCH = extractObj(html, 'const IND_SCHEDULE'), UPD = extractObj(html, 'const IND_UPDATED');
+      const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const md = x => { const p = String(x || '').split('-'); return p.length >= 3 ? (+p[1]) + '/' + (+p[2]) : (x || '—'); };
+      const schedInfo = (ind, last) => { const sc = SCH[ind.id]; if (!sc) return null; const t = new Date(); t.setHours(0, 0, 0, 0); let next = null, expected = null, approx = !!sc.approx;
+        const ym = d => ymd(d).slice(0, 7);
+        if (sc.type === 'daily') { next = new Date(t); next.setDate(t.getDate() + 1); const x = new Date(t); x.setDate(t.getDate() - 2); expected = ymd(x); }
+        else if (sc.type === 'bday') { next = new Date(t); do { next.setDate(next.getDate() + 1); } while (next.getDay() === 0 || next.getDay() === 6); const x = new Date(t); let k = 0; while (k < 3) { x.setDate(x.getDate() - 1); if (x.getDay() !== 0 && x.getDay() !== 6) k++; } expected = ymd(x); }
+        else if (sc.type === 'weekly') { next = new Date(t); do { next.setDate(next.getDate() + 1); } while (next.getDay() !== sc.dow); const x = new Date(t); x.setDate(t.getDate() - 8 - (sc.lagDays || 0)); expected = ymd(x); }
+        else if (sc.type === 'monthly') { const d = sc.day; next = t.getDate() < d ? new Date(t.getFullYear(), t.getMonth(), d) : new Date(t.getFullYear(), t.getMonth() + 1, d);
+          expected = ym(new Date(t.getFullYear(), t.getMonth() - (sc.lag || 1) - (t.getDate() >= d ? 0 : 1), 1));
+          if (sc.dates) { const f = sc.dates.find(x => x >= ymd(t)); if (f) { next = new Date(f + 'T00:00:00'); approx = false; } } }
+        else if (sc.type === 'quarterly') { const y = t.getFullYear(), c = []; for (const yy of [y - 1, y, y + 1]) c.push([new Date(yy, 2, 31), (yy - 1) + '-12'], [new Date(yy, 4, 15), yy + '-03'], [new Date(yy, 7, 14), yy + '-06'], [new Date(yy, 10, 14), yy + '-09']);
+          c.sort((a, b) => a[0] - b[0]); const pa = c.filter(x => x[0] <= t), fu = c.filter(x => x[0] > t); expected = pa.length ? pa[pa.length - 1][1] : null; next = fu.length ? fu[0][0] : null; approx = false; }
+        let stale = false; if (expected && last) { const L = String(last), cmp = (sc.type === 'monthly' || sc.type === 'quarterly') ? L.slice(0, 7) : L.slice(0, 10); stale = /^\d{4}-\d{2}/.test(L) && cmp < expected; }
+        return { next: next ? ymd(next) : null, approx, stale, expected, text: sc.text, type: sc.type }; };
+      /* NEW 표시 기간: 주간 지표 3일, 월간·분기 지표 7일. 매일·평일 갱신 지표는 늘 새것이라 표시하지 않는다 */
+      const isNew = ind => { const u = UPD[ind.id], sc = SCH[ind.id]; if (!u || !sc || sc.type === 'daily' || sc.type === 'bday') return false;
+        const days = Math.round((new Date(ymd(new Date()) + 'T00:00:00') - new Date(u + 'T00:00:00')) / 864e5); return days >= 0 && days < (sc.type === 'weekly' ? 3 : 7); };
+      const dateLine = ind => { const last = ((ind.data || []).filter(d => d && d.value != null).slice(-1)[0] || {}).label, si = schedInfo(ind, last), u = UPD[ind.id];
+        const isD = /^\d{4}(-\d{2}){0,2}$/.test(last || ''); const P = [`<span title="데이터가 가리키는 시점">기준 <b>${isD ? last : '—'}</b></span>`, `<span title="대시보드에 마지막으로 반영된 날${u ? ' · ' + u : ' (기록 없음)'}">최근 업데이트 <b>${u ? md(u) : '—'}</b></span>`];
+        if (si && si.next) P.push(`<span title="${String(si.text || '').replace(/"/g, "'")} · ${si.next}">다음 업데이트 <b>${md(si.next)}</b>${si.approx ? ' (예상)' : ''}</span>`);
+        return `<div class="ixn-dates" style="font-size:11px;color:#64748b;margin:3px 0 2px;line-height:1.5">${P.join(' · ')}${si && si.stale ? ` <span style="color:#dc2626;font-weight:700" title="발표 주기상 ${si.expected}분까지 나왔어야 합니다">⚠ 지연</span>` : ''}</div>`; };
       if(!inds || !inds.length) throw new Error('no data');
       box.innerHTML = '<div class="ixn-grid">' + inds.map((ind,i)=>`
         ${ind.category && ind.category!==(inds[i-1]||{}).category && ind.id && String(ind.id).startsWith('dk_') && !String((inds[i-1]||{}).id||'').startsWith('dk_') ? '<div class="ixn-cat">💊 '+ind.category+' 트래커</div>' : ''}
-        <div class="ixn-card${ind.chartLines&&ind.products?' wide':''}"><h4 class="ixn-t" data-i="${i}">${ind.name} <span style="font-weight:400;font-size:11px;color:var(--text-dim)">${ind.unit||''}</span>${ind.listOnly?'':'<span class="ixn-toggle">데이터 ▸</span>'}</h4>
-        <div class="src">${ind.source||''}${ind.category?' · '+ind.category:''}</div>
+        <div class="ixn-card${ind.chartLines&&ind.products?' wide':''}"><h4 class="ixn-t" data-i="${i}">${ind.name} <span style="font-weight:400;font-size:11px;color:var(--text-dim)">${ind.unit||''}</span>${isNew(ind)?' <span title="최근에 새 데이터가 반영됐습니다" style="font-size:10px;font-weight:800;color:#fff;background:#d3273e;border-radius:3px;padding:1px 5px;vertical-align:middle">NEW</span>':''}${ind.listOnly?'':'<span class="ixn-toggle">데이터 ▸</span>'}</h4>
+        <div class="src">${ind.source||''}${ind.category?' · '+ind.category:''}</div>${dateLine(ind)}
         ${ind.warn?`<div class="ixn-warn">⚠ ${ind.warn}</div>`:''}${ind.desc?`<div class="ixn-desc">${ind.desc}</div>`:''}
         <div class="ixn-box"><canvas id="ixn-${i}"></canvas></div>
         <div class="ixn-data" id="ixnd-${i}" hidden></div></div>`).join('') + '</div>';
