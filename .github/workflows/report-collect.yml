@@ -1,11 +1,12 @@
 name: report-collect
-# 07:20·12:20 KST 월~토 증권사 리포트 수집. 내용 같으면 커밋 생략이라 재시도 cron 무해
+# 증권사 리포트 수집 (2026-12-24 변경: 장 시작 전에 읽도록)
+#   평일 08:15 · 08:45 · 12:30 KST  +  토 08:15 KST(금요일 저녁 발간분)
+#   내용 같으면 커밋 생략이라 여러 번 돌아도 무해. GitHub 예약 실행은 수~수십 분 늦을 수 있음
 on:
   schedule:
-    - cron: '20 22 * * 0-5'
-    - cron: '50 22 * * 0-5'
-    - cron: '20 3 * * 1-6'
-    - cron: '50 3 * * 1-6'
+    - cron: '15 23 * * 0-5'   # 월~토 08:15 KST
+    - cron: '45 23 * * 0-4'   # 월~금 08:45 KST
+    - cron: '30 3 * * 1-5'    # 월~금 12:30 KST
   workflow_dispatch:
 concurrency:
   group: report-collect
