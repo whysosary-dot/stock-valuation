@@ -138,6 +138,7 @@ body{padding:12px 14px 40px}
   <button class="tab on" data-v="scan">스캔 (일봉·주봉)</button>
   <button class="tab" data-v="board">시장 그룹판</button>
   <button class="tab" data-v="etf">ETF</button>
+  <button class="tab" data-v="liq">유동성·심리</button>
   <button class="tab" data-v="index">인덱스</button>
 </div>
 
@@ -153,6 +154,9 @@ body{padding:12px 14px 40px}
   <div class="grid" id="board"></div>
 </div>
 
+<div id="v-liq" style="display:none">
+  <div id="liq-native"><div class="ixn-load">유동성·심리 불러오는 중…</div></div>
+</div>
 <div id="v-index" style="display:none">
   <div id="index-native"><div class="ixn-load">지표 불러오는 중…</div></div>
 </div>
@@ -644,7 +648,7 @@ async function init() {
   if (INS.ai) $('#ins-btn').classList.add('has');
   $('#ins-btn').onclick = () => openInsight(state.view === 'scan' ? 'scan_' + state.mkt : (state.view === 'index' || state.view === 'etf') ? state.view : state.board);
   renderBoard(); renderScan(); loadHist();
-  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.tab').forEach(x => x.classList.remove('on')); b.classList.add('on'); state.view = b.dataset.v; $('#v-board').style.display = state.view === 'board' ? '' : 'none'; $('#v-scan').style.display = state.view === 'scan' ? '' : 'none'; $('#v-etf').style.display = state.view === 'etf' ? '' : 'none'; $('#v-index').style.display = state.view === 'index' ? '' : 'none'; if (state.view === 'index') { if (window.renderIndexNative) renderIndexNative(); } else if (state.view === 'etf') renderEtf(); else if (EXT[state.view]) showExt(state.view); else if (state.view === 'board') renderBoard(); else renderScan(); }));
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.tab').forEach(x => x.classList.remove('on')); b.classList.add('on'); state.view = b.dataset.v; $('#v-board').style.display = state.view === 'board' ? '' : 'none'; $('#v-scan').style.display = state.view === 'scan' ? '' : 'none'; $('#v-etf').style.display = state.view === 'etf' ? '' : 'none'; $('#v-index').style.display = state.view === 'index' ? '' : 'none'; $('#v-liq').style.display = state.view === 'liq' ? '' : 'none'; if (state.view === 'index') { if (window.renderIndexNative) renderIndexNative(); } else if (state.view === 'liq') { if (window.renderLiqNative) renderLiqNative(); } else if (state.view === 'etf') renderEtf(); else if (EXT[state.view]) showExt(state.view); else if (state.view === 'board') renderBoard(); else renderScan(); }));
   document.querySelectorAll('[data-b]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-b]').forEach(x => x.classList.remove('on')); b.classList.add('on'); state.board = b.dataset.b; renderBoard(); }));
   document.querySelectorAll('#etf-sub [data-c]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#etf-sub [data-c]').forEach(x => x.classList.remove('on')); b.classList.add('on'); ETF.cat = b.dataset.c; renderEtf(); }));
   $('#etf-sort').addEventListener('change', e => { ETF.sort = e.target.value; renderEtf(); });
@@ -653,12 +657,12 @@ async function init() {
   /* ?only=index → 대시보드 📈 Index 탭 전용 모드: 하위 탭 숨기고 인덱스만 / 일반 Chart 탭에서는 인덱스 하위 탭 숨김(별도 탭으로 분리) */
   if (new URLSearchParams(location.search).get('only') === 'index') {
     document.documentElement.classList.add('only-index');
-    const h = document.querySelector('.top h1'); if (h) h.innerHTML = 'Index <span class="h1s">유동성 · 심리 · 선행지표</span>';
+    const h = document.querySelector('.top h1'); if (h) h.innerHTML = 'Index <span class="h1s">선행지표</span>';
     document.querySelector('.tab[data-v="index"]')?.click();
   } else {
     document.querySelector('.tab[data-v="index"]')?.remove();
   }
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => state.view === 'index' ? null : state.view === 'etf' ? renderEtf() : EXT[state.view] ? showExt(state.view) : state.view === 'board' ? renderBoard() : renderScan(), 150); });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => (state.view === 'index' || state.view === 'liq') ? null : state.view === 'etf' ? renderEtf() : EXT[state.view] ? showExt(state.view) : state.view === 'board' ? renderBoard() : renderScan(), 150); });
 }
 init();
 </script>
@@ -705,7 +709,7 @@ html.only-index .tabs{display:none}
 </style>
 <script>
 (function(){
-  let loaded = false;
+  const loadedM = {};   /* 2026-12-24: 유동성·심리는 Chart 탭 「유동성·심리」로, Index 탭은 선행지표만 */
   function extractArr(txt, marker){
     const i = txt.indexOf(marker); if(i<0) return null;
     const start = txt.indexOf('[', i);
@@ -747,19 +751,19 @@ html.only-index .tabs{display:none}
     if(falling.length) L.push('3기간 연속 하락: '+falling.join(' · '));
     return L;
   };
-  async function renderIndexNative(){
-    if(loaded) return; loaded = true;
-    const box = document.getElementById('index-native');
+  async function renderNative(mode){
+    if(loadedM[mode]) return; loadedM[mode] = true;
+    const box = document.getElementById(mode === 'liq' ? 'liq-native' : 'index-native');
     try{
-      const inds = await window.fetchIndicators();
-      let lq = null; try { lq = await fetch(BASE + 'liquidity.json?t=' + Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r => r.ok ? r.json() : null); } catch(_) {}
+      const inds = mode === 'liq' ? [] : await window.fetchIndicators();
+      let lq = null; if (mode === 'liq') try { lq = await fetch(BASE + 'liquidity.json?t=' + Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r => r.ok ? r.json() : null); } catch(_) {}
       const LQ = lq && lq.date && lq.date.length ? [
         { k:'deposit',      name:'투자자예탁금',  unit:'조원', color:'#3056f0', dec:2 },
         { k:'credit_ratio', name:'신용비율',      unit:'%',   color:'#f59e0b', dec:2, sub:'신용융자 합계 ÷ 예탁금 (계산)' },
         { k:'kospi_credit', name:'코스피 신용잔고', unit:'조원', color:'#10b981', dec:2 },
         { k:'kosdaq_credit',name:'코스닥 신용잔고', unit:'조원', color:'#8b5cf6', dec:2 },
       ] : [];
-      let st = null; try { st = await fetch(BASE + 'sentiment.json?t=' + Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r => r.ok ? r.json() : null); } catch(_) {}
+      let st = null; if (mode === 'liq') try { st = await fetch(BASE + 'sentiment.json?t=' + Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r => r.ok ? r.json() : null); } catch(_) {}
       const ST = st && st.date && st.date.length ? [
         { k:'vix', name:'VIX', unit:'pt', color:'#ef4444', dec:1, sub:'CBOE 변동성지수 종가 (yfinance ^VIX)' },
         ...(st && st.vkospi && st.vkospi.length ? [{ k:'vkospi', dk:'vk_date', name:'VKOSPI', unit:'pt', color:'#db2777', dec:2, sub:'코스피200 변동성지수 종가 · 금융위원회 지수시세정보(공공데이터포털) · 1영업일 지연' }] : []),
@@ -880,10 +884,11 @@ html.only-index .tabs{display:none}
       }));
     }catch(e){
       box.innerHTML = '<div class="ixn-load">지표 데이터를 불러오지 못했습니다. <button class="btn" onclick="location.reload()">새로고침</button></div>';
-      loaded = false;
+      loadedM[mode] = false;
     }
   }
-  window.renderIndexNative = renderIndexNative;
+  window.renderIndexNative = () => renderNative('index');
+  window.renderLiqNative = () => renderNative('liq');
 })();
 </script>
 
