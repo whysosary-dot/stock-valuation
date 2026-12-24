@@ -848,6 +848,7 @@ html.only-index .tabs{display:none}
         /* indexBase(2026-12-24): 값의 크기가 서로 다른 선을 한 차트에서 비교하려고 각 선의 첫 값을 100으로 맞춘 지수로 그린다. 실제 값은 마우스를 올리면 나오고, 「데이터」 표에는 그대로 있다 */
         if (ind.indexBase) { /* 기준일 = 모든 선에 값이 있는 첫 날(시작일이 다른 선끼리도 같은 날을 100으로). 없으면 선마다 첫 값 */
           let bi = labels.findIndex((_, k) => ds.every(d => d.data[k] != null));
+          if (bi > 0) { labels.splice(0, bi); ds.forEach(d => d.data.splice(0, bi)); bi = 0; }   // 모든 선이 함께 있는 날부터 그린다(그 앞 구간은 표에서 확인)
           ds.forEach(d => { d.raw = d.data.slice(); const b = bi >= 0 ? d.data[bi] : d.data.find(v => v != null); d.data = d.data.map(v => (v == null || !b) ? null : +(v / b * 100).toFixed(2)); });
           const u = document.getElementById('ixnu-' + i); if (u) u.textContent = '지수 · ' + (bi >= 0 ? labels[bi] : '첫 값') + '=100'; }
         new Chart(cv, { type:'line',
