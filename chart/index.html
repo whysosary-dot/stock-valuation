@@ -837,7 +837,7 @@ html.only-index .tabs{display:none}
         let labels = data.map(d=>d.label);
         if (extra.length) labels = [...new Set([...labels, ...extra.flatMap(p=>(p.data||[]).filter(d=>d&&d.value!=null).map(d=>d.label))])].sort();
         const mapOf = arr => Object.fromEntries((arr||[]).filter(d=>d&&d.value!=null).map(d=>[d.label, d.avg ?? d.value]));
-        const LC = ["#f59e0b","#10b981","#ef4444","#8b5cf6","#06b6d4"];
+        const LC = ["#f59e0b","#10b981","#ef4444","#8b5cf6","#06b6d4","#64748b","#d946ef","#84cc16"];
         const mainMap = mapOf(data);
         const ds = [{ label: ind.mainName || ind.chartMainLabel || ind.name,
             data: labels.map(l=>mainMap[l] ?? null), spanGaps:true,
