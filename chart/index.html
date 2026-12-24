@@ -825,7 +825,7 @@ html.only-index .tabs{display:none}
       inds.sort((a, b) => (sIdx(sectOf(a)) - sIdx(sectOf(b))) || (a._o - b._o));
       box.innerHTML = '<div class="ixn-grid">' + lqHtml + stHtml + indHead + inds.map((ind,i)=>`
         ${i === 0 || sectOf(ind) !== sectOf(inds[i-1]) ? '<div class="ixn-cat">' + SECT[sIdx(sectOf(ind))][1] + '</div>' : ''}
-        <div class="ixn-card${ind.chartLines&&ind.products?' wide':''}"><h4 class="ixn-t" data-i="${i}">${ind.name} <span style="font-weight:400;font-size:11px;color:var(--text-dim)">${ind.indexBase ? '지수 · 첫 주=100' : (ind.unit||'')}</span>${ind.company?` <span title="이 지표로 보는 기업" style="white-space:nowrap;display:inline-block;font-size:11px;font-weight:700;color:#1543c7;background:#e8edfb;border-radius:3px;padding:1px 6px;vertical-align:middle">${ind.company}</span>`:''}${isNew(ind)?' <span title="최근에 새 데이터가 반영됐습니다" style="font-size:10px;font-weight:800;color:#fff;background:#d3273e;border-radius:3px;padding:1px 5px;vertical-align:middle">NEW</span>':''}<span class="ixn-toggle">데이터 ▸</span></h4>
+        <div class="ixn-card${ind.chartLines&&ind.products?' wide':''}"><h4 class="ixn-t" data-i="${i}">${ind.name} <span id="ixnu-${i}" style="font-weight:400;font-size:11px;color:var(--text-dim)">${ind.indexBase ? '지수' : (ind.unit||'')}</span>${ind.company?` <span title="이 지표로 보는 기업" style="white-space:nowrap;display:inline-block;font-size:11px;font-weight:700;color:#1543c7;background:#e8edfb;border-radius:3px;padding:1px 6px;vertical-align:middle">${ind.company}</span>`:''}${isNew(ind)?' <span title="최근에 새 데이터가 반영됐습니다" style="font-size:10px;font-weight:800;color:#fff;background:#d3273e;border-radius:3px;padding:1px 5px;vertical-align:middle">NEW</span>':''}<span class="ixn-toggle">데이터 ▸</span></h4>
         <div class="src">${ind.source||''}${ind.category?' · '+ind.category:''}</div>${dateLine(ind)}
         <div class="ixn-box"><canvas id="ixn-${i}"></canvas></div>
         <div class="ixn-data" id="ixnd-${i}" hidden></div></div>`).join('') + '</div>';
@@ -846,7 +846,10 @@ html.only-index .tabs{display:none}
         extra.forEach((p,k)=>{ const m = mapOf(p.data); ds.push({ label:p.name, data:labels.map(l=>m[l] ?? null), spanGaps:true,
             borderColor:LC[k%LC.length], borderWidth:1.4, pointRadius:labels.length>40?0:2, pointHitRadius:8, tension:.25 }); });
         /* indexBase(2026-12-24): 값의 크기가 서로 다른 선을 한 차트에서 비교하려고 각 선의 첫 값을 100으로 맞춘 지수로 그린다. 실제 값은 마우스를 올리면 나오고, 「데이터」 표에는 그대로 있다 */
-        if (ind.indexBase) ds.forEach(d => { d.raw = d.data.slice(); const b = d.data.find(v => v != null); d.data = d.data.map(v => (v == null || !b) ? null : +(v / b * 100).toFixed(2)); });
+        if (ind.indexBase) { /* 기준일 = 모든 선에 값이 있는 첫 날(시작일이 다른 선끼리도 같은 날을 100으로). 없으면 선마다 첫 값 */
+          let bi = labels.findIndex((_, k) => ds.every(d => d.data[k] != null));
+          ds.forEach(d => { d.raw = d.data.slice(); const b = bi >= 0 ? d.data[bi] : d.data.find(v => v != null); d.data = d.data.map(v => (v == null || !b) ? null : +(v / b * 100).toFixed(2)); });
+          const u = document.getElementById('ixnu-' + i); if (u) u.textContent = '지수 · ' + (bi >= 0 ? labels[bi] : '첫 값') + '=100'; }
         new Chart(cv, { type:'line',
           data:{ labels, datasets: ds },
           options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
