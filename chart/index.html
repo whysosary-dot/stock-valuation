@@ -823,7 +823,7 @@ html.only-index .tabs{display:none}
         const isD = /^\d{4}(-\d{2}){0,2}$/.test(last || ''); const P = [`<span title="데이터가 가리키는 시점">기준 <b>${isD ? last : '—'}</b></span>`, `<span title="대시보드에 마지막으로 반영된 날${u ? ' · ' + u : ' (기록 없음)'}"><span style="color:#0f766e">최근 업데이트 <b style="background:#d9f2ee;border-radius:3px;padding:0 4px">${u ? md(u) : '—'}</b></span></span>`];
         if (si && si.next) P.push(`<span title="${String(si.text || '').replace(/"/g, "'")} · ${si.next}"><span style="color:#7c3aed">다음 업데이트 <b style="background:#ece4fb;border-radius:3px;padding:0 4px">${md(si.next)}</b>${si.approx ? ' (예상)' : ''}</span></span>`);
         return `<div class="ixn-dates" style="font-size:11px;color:#64748b;margin:3px 0 2px;line-height:1.5">${P.join(' · ')}${si && si.stale ? ` <span style="color:#dc2626;font-weight:700" title="발표 주기상 ${si.expected}분까지 나왔어야 합니다">⚠ 지연</span>` : ''}</div>`; };
-      const SECT = [['반도체','💾 반도체'],['조선','🚢 조선'],['기계','⚙️ 기계'],['카지노','🎰 카지노'],['게임','🎮 게임'],['제약','💊 제약·뷰티'],['항공','🚀 항공·우주'],['기타','📌 기타']];
+      const SECT = [['반도체','💾 반도체'],['조선','🚢 조선'],['기계','⚙️ 공작기계'],['카지노','🎰 카지노'],['게임','🎮 게임'],['제약','💊 제약·뷰티'],['항공','🚀 항공·우주'],['기타','📌 기타']];
       const sectOf = ind => { const c = String(ind.category||''), id = String(ind.id||'');
         if (/반도체/.test(c)) return '반도체'; if (/조선|해운/.test(c)) return '조선'; if (id === 'jmtba' || /기계/.test(c)) return '기계';
         if (/카지노/.test(c)) return '카지노'; if (/게임/.test(c)) return '게임'; if (id.startsWith('dk_') || /제약|뷰티/.test(c)) return '제약'; if (/항공|우주|방산/.test(c)) return '항공'; return '기타'; };
