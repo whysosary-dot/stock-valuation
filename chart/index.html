@@ -705,6 +705,13 @@ html.only-index .tabs{display:none}
 .lq-card .val .fg-lab{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
 .lq-card .fg-parts{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:11px;color:var(--text-dim)}
 .lq-card .fg-parts b{font-weight:800}
+.ixn-tools{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 2px 2px}
+.ixn-tools input[type=search]{flex:1 1 180px;max-width:280px;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text)}
+.ixn-tools .chips{display:inline-flex;flex-wrap:wrap;gap:4px}
+.ixn-tools button{border:1px solid var(--border);background:var(--panel);color:var(--text-dim);font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.ixn-tools button.on{background:#1f4d3a;border-color:#1f4d3a;color:#fff}
+.ixn-tools select{font-size:12.5px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text)}
+.ixn-tools .cnt{font-size:11.5px;color:var(--text-dim);margin-left:auto}
 .ixn-cat{grid-column:1/-1;font-size:13px;font-weight:800;margin:8px 2px -4px;color:var(--text)}
 </style>
 <script>
@@ -823,9 +830,9 @@ html.only-index .tabs{display:none}
       const sIdx = k => SECT.findIndex(x => x[0] === k);
       inds.forEach((x, n) => { if (x._o == null) x._o = n; });
       inds.sort((a, b) => (sIdx(sectOf(a)) - sIdx(sectOf(b))) || (a._o - b._o));
-      box.innerHTML = '<div class="ixn-grid">' + lqHtml + stHtml + indHead + inds.map((ind,i)=>`
-        ${i === 0 || sectOf(ind) !== sectOf(inds[i-1]) ? '<div class="ixn-cat">' + SECT[sIdx(sectOf(ind))][1] + '</div>' : ''}
-        <div class="ixn-card${ind.chartLines&&ind.products?' wide':''}"><h4 class="ixn-t" data-i="${i}">${ind.name} <span id="ixnu-${i}" style="font-weight:400;font-size:11px;color:var(--text-dim)">${ind.indexBase ? '지수' : (ind.unit||'')}</span>${ind.company?` <span title="이 지표로 보는 기업" style="white-space:nowrap;display:inline-block;font-size:11px;font-weight:700;color:#1543c7;background:#e8edfb;border-radius:3px;padding:1px 6px;vertical-align:middle">${ind.company}</span>`:''}${isNew(ind)?' <span title="최근에 새 데이터가 반영됐습니다" style="font-size:10px;font-weight:800;color:#fff;background:#d3273e;border-radius:3px;padding:1px 5px;vertical-align:middle">NEW</span>':''}<span class="ixn-toggle">데이터 ▸</span></h4>
+      box.innerHTML = '<div class="ixn-grid">' + lqHtml + stHtml + indHead + (inds.length ? '<div class="ixn-tools"><input id="ixn-q" type="search" placeholder="지표·기업 검색" autocomplete="off"><span class="chips" id="ixn-secs"><button data-s="" class="on">전체</button>' + SECT.filter(x => inds.some(d => sectOf(d) === x[0])).map(x => '<button data-s="' + x[0] + '">' + x[1] + '</button>').join('') + '</span><button id="ixn-new" class="tg">NEW만</button><select id="ixn-sort"><option value="">구역별</option><option value="upd">최근 업데이트순</option><option value="name">이름순</option><option value="co">기업순</option></select><span id="ixn-cnt" class="cnt"></span></div>' : '') + inds.map((ind,i)=>`
+        ${i === 0 || sectOf(ind) !== sectOf(inds[i-1]) ? '<div class="ixn-cat" data-sec="' + sectOf(ind) + '">' + SECT[sIdx(sectOf(ind))][1] + '</div>' : ''}
+        <div class="ixn-card${ind.chartLines&&ind.products?' wide':''}" data-ix="${i}" data-sec="${sectOf(ind)}" data-new="${isNew(ind)?1:0}" data-upd="${UPD[ind.id]||''}" data-q="${esc([ind.name,ind.company,ind.source,ind.category].filter(Boolean).join(' ').toLowerCase())}"><h4 class="ixn-t" data-i="${i}">${ind.name} <span id="ixnu-${i}" style="font-weight:400;font-size:11px;color:var(--text-dim)">${ind.indexBase ? '지수' : (ind.unit||'')}</span>${ind.company?` <span title="이 지표로 보는 기업" style="white-space:nowrap;display:inline-block;font-size:11px;font-weight:700;color:#1543c7;background:#e8edfb;border-radius:3px;padding:1px 6px;vertical-align:middle">${ind.company}</span>`:''}${isNew(ind)?' <span title="최근에 새 데이터가 반영됐습니다" style="font-size:10px;font-weight:800;color:#fff;background:#d3273e;border-radius:3px;padding:1px 5px;vertical-align:middle">NEW</span>':''}<span class="ixn-toggle">데이터 ▸</span></h4>
         <div class="src">${ind.source||''}${ind.category?' · '+ind.category:''}</div>${dateLine(ind)}
         <div class="ixn-box"><canvas id="ixn-${i}"></canvas></div>
         <div class="ixn-data" id="ixnd-${i}" hidden></div></div>`).join('') + '</div>';
@@ -892,6 +899,22 @@ html.only-index .tabs{display:none}
         box.querySelectorAll('#lq-rg button').forEach(b => b.addEventListener('click', () => { lqRange = +b.dataset.r; try { localStorage.setItem('chart_lq_range', lqRange); } catch(_) {} drawLq(); }));
         drawLq();
       }
+      /* 지표 검색·구역 필터·NEW·정렬 — 카드를 다시 그리지 않고 숨김/순서만 바꾼다 */
+      (() => { const q = document.getElementById('ixn-q'); if (!q) return; const secs = document.getElementById('ixn-secs'), nw = document.getElementById('ixn-new'), so = document.getElementById('ixn-sort'), cnt = document.getElementById('ixn-cnt');
+        const cards = [...box.querySelectorAll('.ixn-card[data-ix]')], cats = [...box.querySelectorAll('.ixn-cat')]; let sec = '', onlyNew = false;
+        try { const sv = JSON.parse(localStorage.getItem('ixn_view') || '{}'); if (sv.sort) so.value = sv.sort; } catch (e) {}
+        const apply = () => { const kw = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0; const vis = {};
+          cards.forEach(c => { const ok = (!sec || c.dataset.sec === sec) && (!onlyNew || c.dataset.new === '1') && kw.every(k => c.dataset.q.includes(k)); c.style.display = ok ? '' : 'none'; if (ok) { n++; vis[c.dataset.sec] = 1; } });
+          const mode = so.value; const key = c => { const ind = inds[+c.dataset.ix]; return mode === 'upd' ? (c.dataset.upd || '0000') : mode === 'name' ? String(ind.name || '') : String(ind.company || '\uffff'); };
+          if (mode) { const arr = cards.slice().sort((a, b) => mode === 'upd' ? key(b).localeCompare(key(a)) || (a.dataset.ix - b.dataset.ix) : key(a).localeCompare(key(b), 'ko') || (a.dataset.ix - b.dataset.ix)); arr.forEach((c, k) => c.style.order = k + 1); }
+          else cards.forEach(c => c.style.order = '');
+          cats.forEach(h => h.style.display = (!mode && vis[h.dataset.sec]) ? '' : 'none');
+          cnt.textContent = n === cards.length ? cards.length + '개' : n + ' / ' + cards.length + '개';
+          try { localStorage.setItem('ixn_view', JSON.stringify({ sort: mode })); } catch (e) {} };
+        q.addEventListener('input', apply); so.addEventListener('change', apply);
+        nw.addEventListener('click', () => { onlyNew = !onlyNew; nw.classList.toggle('on', onlyNew); apply(); });
+        secs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sec = b.dataset.s; secs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); apply(); });
+        apply(); })();
       /* 지표 이름 클릭 → 차트 ↔ raw 데이터 테이블 토글 */
       box.querySelectorAll('.ixn-t').forEach(t=>t.addEventListener('click', ()=>{
         const i = +t.dataset.i, ind = inds[i];
