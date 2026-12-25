@@ -692,6 +692,12 @@ html.only-index .tabs{display:none}
 .ixn-desc{font-size:11px;color:var(--text-dim);line-height:1.5;margin:-4px 0 8px}
 .ixn-warn{font-size:11px;color:#dc2626;font-weight:600;line-height:1.5;margin:-4px 0 8px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:6px 8px}
 .ixn-card.wide .ixn-box{height:230px}
+.ixn-lg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin-top:8px}
+.ixn-lg button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 8px;font:inherit;font-size:12px;color:var(--text-dim,#6b7280);cursor:pointer;border-radius:6px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ixn-lg button:hover{background:rgba(0,0,0,.05)}
+.ixn-lg button i{width:14px;height:14px;border-radius:2px;border:2px solid;flex:none;box-sizing:border-box}
+.ixn-lg button.off span{text-decoration:line-through;opacity:.55}
+.ixn-lg button.off i{background:transparent!important}
 .lq-head{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:2px 2px -4px;font-size:13px;font-weight:800}
 .lq-head .src{font-weight:500;font-size:11px;color:var(--text-dim);margin-left:4px}
 .lq-head .rg{margin-left:auto;display:inline-flex;gap:2px;background:var(--panel-2);border-radius:8px;padding:2px}
@@ -858,12 +864,18 @@ html.only-index .tabs{display:none}
           if (bi > 0) { labels.splice(0, bi); ds.forEach(d => d.data.splice(0, bi)); bi = 0; }   // 모든 선이 함께 있는 날부터 그린다(그 앞 구간은 표에서 확인)
           ds.forEach(d => { d.raw = d.data.slice(); const b = bi >= 0 ? d.data[bi] : d.data.find(v => v != null); d.data = d.data.map(v => (v == null || !b) ? null : +(v / b * 100).toFixed(2)); });
           const u = document.getElementById('ixnu-' + i); if (u) u.textContent = '지수 · ' + (bi >= 0 ? labels[bi] : '첫 값') + '=100'; }
-        new Chart(cv, { type:'line',
+        const ixCh = new Chart(cv, { type:'line',
           data:{ labels, datasets: ds },
           options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
-            plugins:{ legend:{display:extra.length>0, position:'bottom', onHover:(e)=>{ if(e.native&&e.native.target) e.native.target.style.cursor='pointer'; }, onLeave:(e)=>{ if(e.native&&e.native.target) e.native.target.style.cursor=''; }, labels:{boxWidth:14,boxHeight:14,font:{size:12},padding:12, generateLabels:(ch)=>Chart.defaults.plugins.legend.labels.generateLabels(ch).map(l=>{ l.fillStyle = l.hidden ? 'transparent' : l.strokeStyle; return l; })}}, tooltip: ind.indexBase ? { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y.toFixed(1)} (실제 ${Number(c.dataset.raw[c.dataIndex]).toLocaleString()} ${ind.unit||''})` } } : {} },
+            plugins:{ legend:{display:false}, tooltip: ind.indexBase ? { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y.toFixed(1)} (실제 ${Number(c.dataset.raw[c.dataIndex]).toLocaleString()} ${ind.unit||''})` } } : {} },
             scales:{ x:{ticks:{maxTicksLimit:6,font:{size:9.5},color:'#9aa3b8'},grid:{display:false}},
               y:{reverse:!!ind.reverseY, ticks:{font:{size:9.5},color:'#9aa3b8',maxTicksLimit:5},grid:{color:'#f0f2f7'}} } } });
+        /* 범례를 캔버스 대신 HTML 버튼으로 그린다(2026-12-26) — 화면 확대·아이패드에서 캔버스 범례는 누르는 위치가 어긋났음. 누르면 그 선을 숨기고 다시 누르면 보인다 */
+        if (extra.length) { const lg = document.createElement('div'); lg.className = 'ixn-lg';
+          ds.forEach((d, k) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i style="background:' + d.borderColor + ';border-color:' + d.borderColor + '"></i><span></span>'; b.lastChild.textContent = d.label;
+            b.addEventListener('click', ev => { ev.stopPropagation(); const on = !ixCh.isDatasetVisible(k); ixCh.setDatasetVisibility(k, on); b.classList.toggle('off', !on); ixCh.update(); });
+            lg.appendChild(b); });
+          cv.parentNode.insertAdjacentElement('afterend', lg); }
       });
       /* 유동성 카드 차트 (1년/3년 전환) */
       if (LQ.length || ST.length) {
