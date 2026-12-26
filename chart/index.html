@@ -206,10 +206,6 @@ const $ = s => document.querySelector(s);
 const fmtPct = (v, d = 1) => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(d) + '%';
 const cls = v => v == null ? 'flat' : v > 0.0001 ? 'up' : v < -0.0001 ? 'dn' : 'flat';
 const fmtN = (v, mkt) => v == null ? '—' : mkt === 'US' ? ('$' + Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 })) : Number(v).toLocaleString('ko-KR') + '원';
-/* 차트 좌표 보정(2026-12-26): theme.css 가 body 에 zoom(1.08)을 걸면 Chart.js 가 마우스·터치 위치를 그만큼 어긋나게 읽는다(오른쪽·아래로 갈수록 커짐).
-   모든 차트에서 이벤트 좌표를 「화면 좌표(clientX/Y) − 캔버스 화면 위치」로 다시 계산해 넣는다 — 배율이 얼마든 맞는다 */
-try { Chart.register({ id: 'svZoomFix', beforeEvent(chart, args) { const e = args.event, n = e && e.native; if (!n) return; const t = (n.touches && n.touches[0]) || (n.changedTouches && n.changedTouches[0]) || n; if (t.clientX == null) return;
-  const r = chart.canvas.getBoundingClientRect(); if (!r.width || !r.height) return; e.x = (t.clientX - r.left) * chart.width / r.width; e.y = (t.clientY - r.top) * chart.height / r.height; } }); } catch (_) {}
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 /* 기업 한 줄 설명 (2026-11-09): data/desc.json(빌드가 US 는 네이버 기업개요로 자동 채움) + chart/desc_kr.json(한국, Claude 가 유지) */
 const DESC = {};
@@ -672,6 +668,12 @@ init();
 </script>
 <!-- ═══════ 인덱스 하위 탭: 메인 대시보드의 네이티브 지표 렌더러를 그대로 이식 (invest-index 의 INDICATORS 를 읽어 Chart.js 로 전체 차트 한눈에) ═══════ -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+/* 차트 좌표 보정(2026-12-26): theme.css 가 body 에 zoom(1.08)을 걸면 Chart.js 가 마우스·터치 위치를 그만큼 어긋나게 읽는다(오른쪽·아래로 갈수록 커짐).
+   모든 차트에서 이벤트 좌표를 「화면 좌표(clientX/Y) − 캔버스 화면 위치」로 다시 계산해 넣는다 — 배율이 얼마든 맞는다 */
+try { Chart.register({ id: 'svZoomFix', beforeEvent(chart, args) { const e = args.event, n = e && e.native; if (!n) return; const t = (n.touches && n.touches[0]) || (n.changedTouches && n.changedTouches[0]) || n; if (t.clientX == null) return;
+  const r = chart.canvas.getBoundingClientRect(); if (!r.width || !r.height) return; e.x = (t.clientX - r.left) * chart.width / r.width; e.y = (t.clientY - r.top) * chart.height / r.height; } }); } catch (_) {}
+</script>
 <style>
 #index-native{padding:4px 0 26px}
 html.only-index .tabs{display:none}
