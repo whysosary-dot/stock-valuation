@@ -678,6 +678,10 @@ html.only-index .tabs{display:none}
 @media(max-width:700px){.ixn-card{padding:10px 10px}.ixn-box{height:150px}.ixn-card h4{font-size:13px}}
 .ixn-card h4{margin:0 0 2px;font-size:14px;font-weight:700}
 .ixn-card .src{font-size:11px;color:var(--text-dim);margin-bottom:8px}
+/* 설명(출처)은 기본 한 줄로 접어 두고, 누르면 펼친다 — 글이 길면 차트가 아래로 밀려서(2026-12-26) */
+.ixn-card .ixn-desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.ixn-card .ixn-desc.open,.ixn-grid.desc-open .ixn-card .ixn-desc:not(.shut){white-space:normal;overflow:visible}
+.ixn-grid.desc-open .ixn-card .ixn-desc.shut{white-space:nowrap;overflow:hidden}
 .ixn-box{height:170px;position:relative}
 .ixn-load{padding:50px;text-align:center;color:var(--text-dim);font-size:14px}
 .ixn-t{cursor:pointer;display:flex;align-items:center;gap:6px;user-select:none}
@@ -836,10 +840,10 @@ html.only-index .tabs{display:none}
       const sIdx = k => SECT.findIndex(x => x[0] === k);
       inds.forEach((x, n) => { if (x._o == null) x._o = n; });
       inds.sort((a, b) => (sIdx(sectOf(a)) - sIdx(sectOf(b))) || (a._o - b._o));
-      box.innerHTML = '<div class="ixn-grid">' + lqHtml + stHtml + indHead + (inds.length ? '<div class="ixn-tools"><input id="ixn-q" type="search" placeholder="지표·기업 검색" autocomplete="off"><span class="chips" id="ixn-secs"><button data-s="" class="on">전체</button>' + SECT.filter(x => inds.some(d => sectOf(d) === x[0])).map(x => '<button data-s="' + x[0] + '">' + x[1] + '</button>').join('') + '</span><button id="ixn-new" class="tg">NEW만</button><select id="ixn-sort"><option value="">구역별</option><option value="upd">최근 업데이트순</option><option value="name">이름순</option><option value="co">기업순</option></select><span id="ixn-cnt" class="cnt"></span></div>' : '') + inds.map((ind,i)=>`
+      box.innerHTML = '<div class="ixn-grid">' + lqHtml + stHtml + indHead + (inds.length ? '<div class="ixn-tools"><input id="ixn-q" type="search" placeholder="지표·기업 검색" autocomplete="off"><span class="chips" id="ixn-secs"><button data-s="" class="on">전체</button>' + SECT.filter(x => inds.some(d => sectOf(d) === x[0])).map(x => '<button data-s="' + x[0] + '">' + x[1] + '</button>').join('') + '</span><button id="ixn-new" class="tg">NEW만</button><button id="ixn-dsc" class="tg">설명 펼치기</button><select id="ixn-sort"><option value="">구역별</option><option value="upd">최근 업데이트순</option><option value="name">이름순</option><option value="co">기업순</option></select><span id="ixn-cnt" class="cnt"></span></div>' : '') + inds.map((ind,i)=>`
         ${i === 0 || sectOf(ind) !== sectOf(inds[i-1]) ? '<div class="ixn-cat" data-sec="' + sectOf(ind) + '">' + SECT[sIdx(sectOf(ind))][1] + '</div>' : ''}
         <div class="ixn-card${ind.chartLines&&ind.products?' wide':''}" data-ix="${i}" data-sec="${sectOf(ind)}" data-new="${isNew(ind)?1:0}" data-upd="${UPD[ind.id]||''}" data-q="${esc([ind.name,ind.company,ind.source,ind.category].filter(Boolean).join(' ').toLowerCase())}"><h4 class="ixn-t" data-i="${i}">${ind.name} <span id="ixnu-${i}" style="font-weight:400;font-size:11px;color:var(--text-dim)">${ind.indexBase ? '지수' : (ind.unit||'')}</span>${ind.company?` <span title="이 지표로 보는 기업" style="white-space:nowrap;display:inline-block;font-size:11px;font-weight:700;color:#1543c7;background:#e8edfb;border-radius:3px;padding:1px 6px;vertical-align:middle">${ind.company}</span>`:''}${isNew(ind)?' <span title="최근에 새 데이터가 반영됐습니다" style="font-size:10px;font-weight:800;color:#fff;background:#d3273e;border-radius:3px;padding:1px 5px;vertical-align:middle">NEW</span>':''}<span class="ixn-toggle">데이터 ▸</span></h4>
-        <div class="src">${ind.source||''}${ind.category?' · '+ind.category:''}</div>${dateLine(ind)}
+        <div class="src ixn-desc" title="누르면 설명을 펼치거나 접습니다">${ind.source||''}${ind.category?' · '+ind.category:''}</div>${dateLine(ind)}
         <div class="ixn-box"><canvas id="ixn-${i}"></canvas></div>
         <div class="ixn-data" id="ixnd-${i}" hidden></div></div>`).join('') + '</div>';
       inds.forEach((ind,i)=>{
@@ -954,6 +958,12 @@ html.only-index .tabs{display:none}
         q.addEventListener('input', apply); so.addEventListener('change', apply);
         nw.addEventListener('click', () => { onlyNew = !onlyNew; nw.classList.toggle('on', onlyNew); apply(); });
         secs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sec = b.dataset.s; secs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); apply(); });
+        /* 설명 접기/펼치기: 버튼 = 전체, 설명 줄을 누르면 그 카드만 */
+        const grid = box.querySelector('.ixn-grid'), dsc = document.getElementById('ixn-dsc'); let allOpen = false;
+        try { allOpen = localStorage.getItem('ixn_desc_open') === '1'; } catch (e) {}
+        const setAll = v => { allOpen = v; grid.classList.toggle('desc-open', v); dsc.classList.toggle('on', v); dsc.textContent = v ? '설명 접기' : '설명 펼치기'; box.querySelectorAll('.ixn-desc').forEach(x => x.classList.remove('open', 'shut')); try { localStorage.setItem('ixn_desc_open', v ? '1' : '0'); } catch (e) {} };
+        setAll(allOpen); dsc.addEventListener('click', () => setAll(!allOpen));
+        box.querySelectorAll('.ixn-desc').forEach(x => x.addEventListener('click', () => { if (allOpen) x.classList.toggle('shut'); else x.classList.toggle('open'); }));
         apply(); })();
       /* 지표 이름 클릭 → 차트 ↔ raw 데이터 테이블 토글 */
       box.querySelectorAll('.ixn-t').forEach(t=>t.addEventListener('click', ()=>{
