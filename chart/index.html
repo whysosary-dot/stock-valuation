@@ -864,12 +864,38 @@ html.only-index .tabs{display:none}
           if (bi > 0) { labels.splice(0, bi); ds.forEach(d => d.data.splice(0, bi)); bi = 0; }   // 모든 선이 함께 있는 날부터 그린다(그 앞 구간은 표에서 확인)
           ds.forEach(d => { d.raw = d.data.slice(); const b = bi >= 0 ? d.data[bi] : d.data.find(v => v != null); d.data = d.data.map(v => (v == null || !b) ? null : +(v / b * 100).toFixed(2)); });
           const u = document.getElementById('ixnu-' + i); if (u) u.textContent = '지수 · ' + (bi >= 0 ? labels[bi] : '첫 값') + '=100'; }
-        const ixCh = new Chart(cv, { type:'line',
+        /* axisBreak(2026-12-26): 실제 값 그대로 그리되, 값 차이가 큰 선들 사이의 빈 구간을 잘라 내고 물결선으로 표시한다. 모든 구간의 눈금 간격(값 1당 높이)은 같아서 움직임 크기를 서로 비교할 수 있다 */
+        let AB = null;
+        if (ind.axisBreak && !ind.indexBase) {
+          const rng = ds.map(d => { const v = d.data.filter(x => x != null); return v.length ? [Math.min(...v), Math.max(...v)] : null; }).filter(Boolean).sort((p, q) => p[0] - q[0]);
+          if (rng.length) {
+            const maxR = Math.max(...rng.map(r => r[1] - r[0]), rng[rng.length-1][1] * 0.01);
+            const bands = []; rng.forEach(r => { const b = bands[bands.length-1]; if (b && r[0] - b[1] <= maxR * 1.2) b[1] = Math.max(b[1], r[1]); else bands.push([r[0], r[1]]); });
+            if (bands.length > 1) {
+              const pad = Math.max(maxR * 0.35, bands[bands.length-1][1] * 0.004);
+              bands.forEach(b => { b[0] -= pad; b[1] += pad; });
+              const U = bands.reduce((t, b) => t + (b[1] - b[0]), 0), gap = U * 0.07; let off = 0;
+              bands.forEach(b => { b[2] = off; off += (b[1] - b[0]) + gap; });
+              const T = v => { if (v == null) return null; let b = bands.find(x => v >= x[0] && v <= x[1]) || bands.reduce((m, x) => Math.abs((x[0]+x[1])/2 - v) < Math.abs((m[0]+m[1])/2 - v) ? x : m); return b[2] + (v - b[0]); };
+              const raw = U / 7, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw) || raw;
+              const ticks = []; bands.forEach(b => { const st = Math.ceil(b[0] / step) * step; let n = 0; for (let t = st; t <= b[1] + 1e-9; t += step) { ticks.push([T(t), +t.toFixed(4)]); n++; } if (!n) { const m = +((b[0] + b[1]) / 2).toFixed(1); ticks.push([T(m), m]); } });
+              ds.forEach(d => { d.raw = d.data.slice(); d.data = d.data.map(T); });
+              AB = { bands, gap, ticks, min: 0, max: off - gap };
+              const bx = cv.parentNode; if (bands.length >= 3) bx.style.height = (bands.length >= 4 ? 340 : 290) + 'px';
+            }
+          }
+        }
+        const abPlugin = { id: 'ixnAxisBreak', afterDatasetsDraw(ch) { if (!AB) return; const { ctx, chartArea: ar, scales: { y } } = ch;
+            AB.bands.slice(1).forEach(b => { const yy = y.getPixelForValue(b[2] - AB.gap / 2), h = Math.max(6, Math.abs(y.getPixelForValue(b[2]) - y.getPixelForValue(b[2] - AB.gap)) * 0.55);
+              ctx.save(); ctx.fillStyle = getComputedStyle(cv.closest('.ixn-card')).backgroundColor || '#fff'; ctx.fillRect(ar.left - 34, yy - h / 2, ar.right - ar.left + 36, h);
+              ctx.strokeStyle = '#aeb6c8'; ctx.lineWidth = 1.2; [-h / 2, h / 2].forEach(dy => { ctx.beginPath(); for (let x = ar.left - 6; x <= ar.right; x += 2) { const py = yy + dy + Math.sin((x - ar.left) / 7) * 2.2; x === ar.left - 6 ? ctx.moveTo(x, py) : ctx.lineTo(x, py); } ctx.stroke(); });
+              ctx.restore(); }); } };
+        const ixCh = new Chart(cv, { type:'line', plugins:[abPlugin],
           data:{ labels, datasets: ds },
           options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
-            plugins:{ legend:{display:false}, tooltip: ind.indexBase ? { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y.toFixed(1)} (실제 ${Number(c.dataset.raw[c.dataIndex]).toLocaleString()} ${ind.unit||''})` } } : {} },
+            plugins:{ legend:{display:false}, tooltip: ind.indexBase ? { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y.toFixed(1)} (실제 ${Number(c.dataset.raw[c.dataIndex]).toLocaleString()} ${ind.unit||''})` } } : (AB ? { callbacks: { label: c => `${c.dataset.label}: ${Number(c.dataset.raw[c.dataIndex]).toLocaleString()} ${ind.unit||''}` } } : {}) },
             scales:{ x:{ticks:{maxTicksLimit:6,font:{size:9.5},color:'#9aa3b8'},grid:{display:false}},
-              y:{reverse:!!ind.reverseY, ticks:{font:{size:9.5},color:'#9aa3b8',maxTicksLimit:5},grid:{color:'#f0f2f7'}} } } });
+              y: AB ? { min: AB.min, max: AB.max, afterBuildTicks: ax => { ax.ticks = AB.ticks.map(t => ({ value: t[0] })); }, ticks:{ autoSkip:false, font:{size:9.5}, color:'#9aa3b8', callback: v => { const t = AB.ticks.find(x => Math.abs(x[0] - v) < 1e-6); return t ? t[1].toLocaleString() : ''; } }, grid:{color:'#f0f2f7'} } : {reverse:!!ind.reverseY, ticks:{font:{size:9.5},color:'#9aa3b8',maxTicksLimit:5},grid:{color:'#f0f2f7'}} } } });
         /* 범례를 캔버스 대신 HTML 버튼으로 그린다(2026-12-26) — 화면 확대·아이패드에서 캔버스 범례는 누르는 위치가 어긋났음. 누르면 그 선을 숨기고 다시 누르면 보인다 */
         if (extra.length) { const lg = document.createElement('div'); lg.className = 'ixn-lg';
           ds.forEach((d, k) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i style="background:' + d.borderColor + ';border-color:' + d.borderColor + '"></i><span></span>'; b.lastChild.textContent = d.label;
