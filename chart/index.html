@@ -878,7 +878,7 @@ html.only-index .tabs{display:none}
               bands.forEach(b => { b[2] = off; off += (b[1] - b[0]) + gap; });
               const T = v => { if (v == null) return null; let b = bands.find(x => v >= x[0] && v <= x[1]) || bands.reduce((m, x) => Math.abs((x[0]+x[1])/2 - v) < Math.abs((m[0]+m[1])/2 - v) ? x : m); return b[2] + (v - b[0]); };
               const raw = U / 7, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw) || raw;
-              const ticks = []; bands.forEach(b => { const st = Math.ceil(b[0] / step) * step; let n = 0; for (let t = st; t <= b[1] + 1e-9; t += step) { ticks.push([T(t), +t.toFixed(4)]); n++; } if (!n) { const m = +((b[0] + b[1]) / 2).toFixed(1); ticks.push([T(m), m]); } });
+              const ticks = []; bands.forEach(b => { let got = []; for (const f of [1, 2, 5, 10, 20]) { const sp = step / f; got = []; for (let t = Math.ceil((b[0] + (b[1]-b[0])*0.08) / sp) * sp; t <= b[1] - (b[1]-b[0])*0.08 + 1e-9; t += sp) got.push(+t.toFixed(4)); if (got.length >= 2) break; } if (!got.length) got = [+((b[0] + b[1]) / 2).toFixed(1)]; if (got.length > 4) got = got.filter((_, k) => k % Math.ceil(got.length / 4) === 0); got.forEach(t => ticks.push([T(t), t])); });
               ds.forEach(d => { d.raw = d.data.slice(); d.data = d.data.map(T); });
               AB = { bands, gap, ticks, min: 0, max: off - gap };
               const bx = cv.parentNode; if (bands.length >= 3) bx.style.height = (bands.length >= 4 ? 340 : 290) + 'px';
