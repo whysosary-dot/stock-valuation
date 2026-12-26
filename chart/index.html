@@ -693,9 +693,9 @@ html.only-index .tabs{display:none}
 .ixn-warn{font-size:11px;color:#dc2626;font-weight:600;line-height:1.5;margin:-4px 0 8px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:6px 8px}
 .ixn-card.wide .ixn-box{height:230px}
 .ixn-lg{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2px;margin-top:6px;line-height:1.2}
-.ixn-lg button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:5px 7px;margin:0;font:inherit;font-size:12px;line-height:1.2;letter-spacing:0;white-space:nowrap;color:var(--text-dim,#6b7280);cursor:pointer;border-radius:6px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ixn-lg button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:2px 7px;margin:0;font:inherit;font-size:11.5px;line-height:1.2;letter-spacing:0;white-space:nowrap;color:var(--text-dim,#6b7280);cursor:pointer;border-radius:6px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .ixn-lg button:hover{background:rgba(0,0,0,.05)}
-.ixn-lg button i{width:14px;height:14px;border-radius:2px;border:2px solid;flex:none;box-sizing:border-box}
+.ixn-lg button i{width:11px;height:11px;border-radius:2px;border:2px solid;flex:none;box-sizing:border-box}
 .ixn-lg button.off span{text-decoration:line-through;opacity:.55}
 .ixn-lg button.off i{background:transparent!important}
 .lq-head{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:2px 2px -4px;font-size:13px;font-weight:800}
@@ -898,7 +898,9 @@ html.only-index .tabs{display:none}
               y: AB ? { min: AB.min, max: AB.max, afterBuildTicks: ax => { ax.ticks = AB.ticks.map(t => ({ value: t[0] })); }, ticks:{ autoSkip:false, font:{size:9.5}, color:'#9aa3b8', callback: v => { const t = AB.ticks.find(x => Math.abs(x[0] - v) < 1e-6); return t ? t[1].toLocaleString() : ''; } }, grid:{color:'#f0f2f7'} } : {reverse:!!ind.reverseY, ticks:{font:{size:9.5},color:'#9aa3b8',maxTicksLimit:5},grid:{color:'#f0f2f7'}} } } });
         /* 범례를 캔버스 대신 HTML 버튼으로 그린다(2026-12-26) — 화면 확대·아이패드에서 캔버스 범례는 누르는 위치가 어긋났음. 누르면 그 선을 숨기고 다시 누르면 보인다 */
         if (extra.length) { const lg = document.createElement('div'); lg.className = 'ixn-lg';
-          ds.forEach((d, k) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<i style="background:' + d.borderColor + ';border-color:' + d.borderColor + '"></i><span></span>'; b.lastChild.textContent = d.label;
+          /* 범례 글자는 괄호 안 규격을 뺀 짧은 이름으로(예: VLCC (315~320K DWT) → VLCC). 줄이면 이름이 겹치는 차트는 원래 이름 그대로. 전체 이름은 선에 손을 대면 나온다 */
+          const shortNm = ds.map(d => String(d.label).replace(/\s*\([^)]*\)/g, '').trim() || String(d.label)); const useShort = new Set(shortNm).size === shortNm.length;
+          ds.forEach((d, k) => { const b = document.createElement('button'); b.type = 'button'; b.title = d.label; b.innerHTML = '<i style="background:' + d.borderColor + ';border-color:' + d.borderColor + '"></i><span></span>'; b.lastChild.textContent = useShort ? shortNm[k] : d.label;
             b.addEventListener('click', ev => { ev.stopPropagation(); const on = !ixCh.isDatasetVisible(k); ixCh.setDatasetVisibility(k, on); b.classList.toggle('off', !on); ixCh.update(); });
             lg.appendChild(b); });
           cv.parentNode.insertAdjacentElement('afterend', lg); }
