@@ -206,9 +206,10 @@ const $ = s => document.querySelector(s);
 const fmtPct = (v, d = 1) => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(d) + '%';
 const cls = v => v == null ? 'flat' : v > 0.0001 ? 'up' : v < -0.0001 ? 'dn' : 'flat';
 const fmtN = (v, mkt) => v == null ? '—' : mkt === 'US' ? ('$' + Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 })) : Number(v).toLocaleString('ko-KR') + '원';
-/* 차트 좌표 보정(2026-12-26): theme.css 가 body 에 zoom(1.08)을 걸면 Chart.js 가 마우스·터치 위치를 그만큼 어긋나게 읽는다(오른쪽·아래로 갈수록 커짐). 차트 상자(.ixn-box)에만 역배율을 걸어 상자 안은 배율 1로 만들고, 크기는 변수로 되돌린다 */
-const _ixzSet = () => { try { const z = parseFloat(getComputedStyle(document.body).zoom) || 1, on = Math.abs(z - 1) > 0.005, r = document.documentElement.style; if (on) { r.setProperty('--ixz', String(z)); r.setProperty('--ixzi', String(1 / z)); } else { r.removeProperty('--ixz'); r.removeProperty('--ixzi'); } } catch (_) {} };
-_ixzSet(); window.addEventListener('load', _ixzSet); [400, 1500, 4000].forEach(t => setTimeout(_ixzSet, t)); try { new MutationObserver(() => setTimeout(_ixzSet, 60)).observe(document.head, { childList: true }); } catch (_) {}
+/* 차트 좌표 보정(2026-12-26): theme.css 가 body 에 zoom(1.08)을 걸면 Chart.js 가 마우스·터치 위치를 그만큼 어긋나게 읽는다(오른쪽·아래로 갈수록 커짐).
+   모든 차트에서 이벤트 좌표를 「화면 좌표(clientX/Y) − 캔버스 화면 위치」로 다시 계산해 넣는다 — 배율이 얼마든 맞는다 */
+try { Chart.register({ id: 'svZoomFix', beforeEvent(chart, args) { const e = args.event, n = e && e.native; if (!n) return; const t = (n.touches && n.touches[0]) || (n.changedTouches && n.changedTouches[0]) || n; if (t.clientX == null) return;
+  const r = chart.canvas.getBoundingClientRect(); if (!r.width || !r.height) return; e.x = (t.clientX - r.left) * chart.width / r.width; e.y = (t.clientY - r.top) * chart.height / r.height; } }); } catch (_) {}
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 /* 기업 한 줄 설명 (2026-11-09): data/desc.json(빌드가 US 는 네이버 기업개요로 자동 채움) + chart/desc_kr.json(한국, Claude 가 유지) */
 const DESC = {};
@@ -677,15 +678,15 @@ html.only-index .tabs{display:none}
 .ixn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;max-width:1280px;margin:0 auto}
 @media(max-width:700px){.ixn-grid{grid-template-columns:1fr}}
 .ixn-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--sk-radius,14px);padding:14px;box-shadow:var(--sk-shadow,0 1px 3px rgba(0,0,0,.05));min-width:0;overflow:hidden}
-.ixn-box{width:calc(100% * var(--ixz,1));min-width:0;zoom:var(--ixzi,1)}.ixn-box canvas{max-width:100%}
-@media(max-width:700px){.ixn-card{padding:10px 10px}.ixn-box{height:calc(150px * var(--ixz,1))}.ixn-card h4{font-size:13px}}
+.ixn-box{width:100%;min-width:0}.ixn-box canvas{max-width:100%}
+@media(max-width:700px){.ixn-card{padding:10px 10px}.ixn-box{height:150px}.ixn-card h4{font-size:13px}}
 .ixn-card h4{margin:0 0 2px;font-size:14px;font-weight:700}
 .ixn-card .src{font-size:11px;color:var(--text-dim);margin-bottom:8px}
 /* 설명(출처)은 기본 한 줄로 접어 두고, 누르면 펼친다 — 글이 길면 차트가 아래로 밀려서(2026-12-26) */
 .ixn-card .ixn-desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .ixn-card .ixn-desc.open,.ixn-grid.desc-open .ixn-card .ixn-desc:not(.shut){white-space:normal;overflow:visible}
 .ixn-grid.desc-open .ixn-card .ixn-desc.shut{white-space:nowrap;overflow:hidden}
-.ixn-box{height:calc(170px * var(--ixz,1));position:relative}
+.ixn-box{height:170px;position:relative}
 .ixn-load{padding:50px;text-align:center;color:var(--text-dim);font-size:14px}
 .ixn-t{cursor:pointer;display:flex;align-items:center;gap:6px;user-select:none}
 .ixn-t:hover{color:var(--accent)}
@@ -706,7 +707,7 @@ html.only-index .tabs{display:none}
 .ixn-tbl tr:last-child td{border-bottom:none}
 .ixn-desc{font-size:11px;color:var(--text-dim);line-height:1.5;margin:-4px 0 8px}
 .ixn-warn{font-size:11px;color:#dc2626;font-weight:600;line-height:1.5;margin:-4px 0 8px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:6px 8px}
-.ixn-card.wide .ixn-box{height:calc(230px * var(--ixz,1))}
+.ixn-card.wide .ixn-box{height:230px}
 .ixn-lg{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2px;margin-top:6px;line-height:1.2}
 .ixn-lg button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:2px 7px;margin:0;font:inherit;font-size:11.5px;line-height:1.2;letter-spacing:0;white-space:nowrap;color:var(--text-dim,#6b7280);cursor:pointer;border-radius:6px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .ixn-lg button:hover{background:rgba(0,0,0,.05)}
@@ -896,7 +897,7 @@ html.only-index .tabs{display:none}
               const ticks = []; bands.forEach(b => { let got = []; for (const f of [1, 2, 5, 10, 20]) { const sp = step / f; got = []; for (let t = Math.ceil((b[0] + (b[1]-b[0])*0.08) / sp) * sp; t <= b[1] - (b[1]-b[0])*0.08 + 1e-9; t += sp) got.push(+t.toFixed(4)); if (got.length >= 2) break; } if (!got.length) got = [+((b[0] + b[1]) / 2).toFixed(1)]; if (got.length > 4) got = got.filter((_, k) => k % Math.ceil(got.length / 4) === 0); got.forEach(t => ticks.push([T(t), t])); });
               ds.forEach(d => { d.raw = d.data.slice(); d.data = d.data.map(T); });
               AB = { bands, gap, ticks, min: 0, max: off - gap };
-              const bx = cv.parentNode; if (bands.length >= 3) bx.style.height = 'calc(' + (bands.length >= 4 ? 340 : 290) + 'px * var(--ixz,1))';
+              const bx = cv.parentNode; if (bands.length >= 3) bx.style.height = (bands.length >= 4 ? 340 : 290) + 'px';
             }
           }
         }
