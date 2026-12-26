@@ -689,6 +689,7 @@ html.only-index .tabs{display:none}
 .ixn-toggle{margin-left:auto;font-size:11px;font-weight:700;color:var(--accent);white-space:nowrap}
 .ixn-ovb{margin-left:auto;font-size:11px;font-weight:700;color:#b01a30;white-space:nowrap;cursor:pointer;border:1px solid #f1c4cb;border-radius:10px;padding:1px 8px;background:#fff5f6}
 .ixn-ovb.on{background:#b01a30;color:#fff;border-color:#b01a30}
+.ixn-ovb + .ixn-ovb{margin-left:6px}
 .ixn-ovb + .ixn-toggle{margin-left:10px}
 .ixn-pct{font-size:12px;margin-top:6px;padding:5px 9px;background:#f4f5f8;border-radius:8px;line-height:1.5}
 .ixn-pct .sub{color:var(--text-dim);font-size:11px}
@@ -849,7 +850,7 @@ html.only-index .tabs{display:none}
       inds.sort((a, b) => (sIdx(sectOf(a)) - sIdx(sectOf(b))) || (a._o - b._o));
       box.innerHTML = '<div class="ixn-grid">' + lqHtml + stHtml + indHead + (inds.length ? '<div class="ixn-tools"><input id="ixn-q" type="search" placeholder="지표·기업 검색" autocomplete="off"><span class="chips" id="ixn-secs"><button data-s="" class="on">전체</button>' + SECT.filter(x => inds.some(d => sectOf(d) === x[0])).map(x => '<button data-s="' + x[0] + '">' + x[1] + '</button>').join('') + '</span><button id="ixn-new" class="tg">NEW만</button><button id="ixn-dsc" class="tg">설명 펼치기</button><select id="ixn-sort"><option value="">구역별</option><option value="upd">최근 업데이트순</option><option value="name">이름순</option><option value="co">기업순</option></select><span id="ixn-cnt" class="cnt"></span></div>' : '') + inds.map((ind,i)=>`
         ${i === 0 || sectOf(ind) !== sectOf(inds[i-1]) ? '<div class="ixn-cat" data-sec="' + sectOf(ind) + '">' + SECT[sIdx(sectOf(ind))][1] + '</div>' : ''}
-        <div class="ixn-card${ind.chartLines&&ind.products?' wide':''}" data-ix="${i}" data-sec="${sectOf(ind)}" data-new="${isNew(ind)?1:0}" data-upd="${UPD[ind.id]||''}" data-q="${esc([ind.name,ind.company,ind.source,ind.category].filter(Boolean).join(' ').toLowerCase())}"><h4 class="ixn-t" data-i="${i}">${ind.name} <span id="ixnu-${i}" style="font-weight:400;font-size:11px;color:var(--text-dim)">${ind.indexBase ? '지수' : (ind.unit||'')}</span>${ind.company?` <span title="이 지표로 보는 기업" style="white-space:nowrap;display:inline-block;font-size:11px;font-weight:700;color:#1543c7;background:#e8edfb;border-radius:3px;padding:1px 6px;vertical-align:middle">${ind.company}</span>`:''}${isNew(ind)?' <span title="최근에 새 데이터가 반영됐습니다" style="font-size:10px;font-weight:800;color:#fff;background:#d3273e;border-radius:3px;padding:1px 5px;vertical-align:middle">NEW</span>':''}${ind.overlay&&ind.overlay.rows?'<span class="ixn-ovb" title="분기 매출과 이 지표를 겹쳐 봅니다">실적 ▸</span>':''}<span class="ixn-toggle">데이터 ▸</span></h4>
+        <div class="ixn-card${ind.chartLines&&ind.products?' wide':''}" data-ix="${i}" data-sec="${sectOf(ind)}" data-new="${isNew(ind)?1:0}" data-upd="${UPD[ind.id]||''}" data-q="${esc([ind.name,ind.company,ind.source,ind.category].filter(Boolean).join(' ').toLowerCase())}"><h4 class="ixn-t" data-i="${i}">${ind.name} <span id="ixnu-${i}" style="font-weight:400;font-size:11px;color:var(--text-dim)">${ind.indexBase ? '지수' : (ind.unit||'')}</span>${ind.company?` <span title="이 지표로 보는 기업" style="white-space:nowrap;display:inline-block;font-size:11px;font-weight:700;color:#1543c7;background:#e8edfb;border-radius:3px;padding:1px 6px;vertical-align:middle">${ind.company}</span>`:''}${isNew(ind)?' <span title="최근에 새 데이터가 반영됐습니다" style="font-size:10px;font-weight:800;color:#fff;background:#d3273e;border-radius:3px;padding:1px 5px;vertical-align:middle">NEW</span>':''}${ind.overlay&&ind.overlay.rows?'<span class="ixn-ovb" data-m="rev" title="분기 매출과 이 지표를 겹쳐 봅니다">실적 ▸</span>':''}${ind.overlay&&ind.overlay.px?'<span class="ixn-ovb" data-m="px" title="주가와 이 지표를 겹쳐 봅니다">주가 ▸</span>':''}<span class="ixn-toggle">데이터 ▸</span></h4>
         <div class="src ixn-desc" title="누르면 설명을 펼치거나 접습니다">${ind.source||''}${ind.category?' · '+ind.category:''}</div>${dateLine(ind)}
         <div class="ixn-box"><canvas id="ixn-${i}"></canvas></div>
         <div class="ixn-data" id="ixnd-${i}" hidden></div></div>`).join('') + '</div>';
@@ -929,28 +930,34 @@ html.only-index .tabs{display:none}
             b.addEventListener('click', ev => { ev.stopPropagation(); const on = !ixCh.isDatasetVisible(k); ixCh.setDatasetVisibility(k, on); b.classList.toggle('off', !on); ixCh.update(); });
             lg.appendChild(b); });
           cv.parentNode.insertAdjacentElement('afterend', lg); }
-        /* 실적 오버레이(2026-12-26): 「실적 ▸」을 누르면 분기 매출(막대)과 이 지표의 분기 값(선)을 겹쳐 그린다. 매출은 지표의 overlay.data(분기, 억원) */
-        if (ind.overlay && ind.overlay.rows) { const card = cv.closest('.ixn-card'), btn = card.querySelector('.ixn-ovb'), bx = cv.parentNode; let on = false, cv2 = null, cap = null;
-          btn.addEventListener('click', ev => { ev.stopPropagation(); on = !on; btn.classList.toggle('on', on); btn.textContent = on ? '지표 ▸' : '실적 ▸';
-            const lgEl = card.querySelector('.ixn-lg');
-            if (!on) { cv.style.display = ''; if (cv2) cv2.style.display = 'none'; if (cap) cap.style.display = 'none'; if (lgEl) lgEl.style.display = ''; return; }
-            cv.style.display = 'none'; if (lgEl) lgEl.style.display = 'none';
-            if (cv2) { cv2.style.display = ''; cap.style.display = ''; return; }
-            const monthly = data.every(d => /^\d{4}-\d\d$/.test(d.label)), agg = ind.overlay.agg || (monthly ? 'sum' : 'avg'), G = {};
-            data.forEach(d => { const m = /^(\d{4})-(\d\d)/.exec(d.label); if (!m) return; const k = m[1] + 'Q' + Math.ceil(+m[2] / 3); (G[k] = G[k] || []).push(+(d.avg ?? d.value)); });
-            const IQ = {}; Object.keys(G).forEach(k => { if (agg === 'sum') { if (!monthly || G[k].length === 3) IQ[k] = G[k].reduce((x, y) => x + y, 0); } else IQ[k] = G[k].reduce((x, y) => x + y, 0) / G[k].length; });
-            const RV = Object.fromEntries(ind.overlay.rows.map(d => [d.label, d.value])), qs = Object.keys(IQ).filter(k => RV[k] != null).sort();
-            const pv = k => (+k.slice(0, 4) - 1) + k.slice(4), yq = qs.filter(k => IQ[pv(k)] > 0 && RV[pv(k)] > 0), xs = yq.map(k => IQ[k] / IQ[pv(k)] - 1), ys = yq.map(k => RV[k] / RV[pv(k)] - 1);
-            let cr = null; if (yq.length >= 6) { const mx = xs.reduce((p, q) => p + q, 0) / xs.length, my = ys.reduce((p, q) => p + q, 0) / ys.length; let sxy = 0, sx = 0, sy = 0; xs.forEach((x, n) => { sxy += (x - mx) * (ys[n] - my); sx += (x - mx) ** 2; sy += (ys[n] - my) ** 2; }); if (sx && sy) cr = sxy / Math.sqrt(sx * sy); }
-            cv2 = document.createElement('canvas'); bx.appendChild(cv2);
-            new Chart(cv2, { data: { labels: qs.map(k => k.slice(2, 4) + '.' + k.slice(5) + 'Q'), datasets: [
+        /* 오버레이(2026-12-26): 「실적 ▸」= 분기 매출(막대) vs 지표 분기 값(선), 「주가 ▸」= 지표(선) vs 월말 주가(검정 선). 다시 누르면 원래 차트. 자료는 지표의 overlay.rows(분기 매출, 억원)·overlay.px(월말 종가) */
+        if (ind.overlay && (ind.overlay.rows || ind.overlay.px)) { const card = cv.closest('.ixn-card'), bx = cv.parentNode, btns = [...card.querySelectorAll('.ixn-ovb')], made = {}; let mode = '';
+          const monthly = data.every(d => /^\d{4}-\d\d$/.test(d.label)), agg = ind.overlay.agg || (monthly ? 'sum' : 'avg');
+          const corrOf = (xs, ys) => { if (xs.length < 6) return null; const mx = xs.reduce((p, q) => p + q, 0) / xs.length, my = ys.reduce((p, q) => p + q, 0) / ys.length; let sxy = 0, sx = 0, sy = 0; xs.forEach((x, n) => { sxy += (x - mx) * (ys[n] - my); sx += (x - mx) ** 2; sy += (ys[n] - my) ** 2; }); return sx && sy ? sxy / Math.sqrt(sx * sy) : null; };
+          const opt = (y2col) => ({ responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, font: { size: 10.5 }, padding: 8 } } },
+            scales: { x: { ticks: { maxTicksLimit: 8, font: { size: 9.5 }, color: '#9aa3b8' }, grid: { display: false } }, y: { position: 'left', beginAtZero: true, ticks: { font: { size: 9.5 }, color: '#9aa3b8', maxTicksLimit: 5 }, grid: { color: '#f0f2f7' } }, y2: { position: 'right', ticks: { font: { size: 9.5 }, color: y2col, maxTicksLimit: 5 }, grid: { display: false } } } });
+          const build = m => { const c2 = document.createElement('canvas'); bx.appendChild(c2); const cap = document.createElement('div'); cap.className = 'ixn-ovcap'; bx.insertAdjacentElement('afterend', cap);
+            if (m === 'rev') { const G = {}; data.forEach(d => { const q = /^(\d{4})-(\d\d)/.exec(d.label); if (!q) return; const k = q[1] + 'Q' + Math.ceil(+q[2] / 3); (G[k] = G[k] || []).push(+(d.avg ?? d.value)); });
+              const IQ = {}; Object.keys(G).forEach(k => { if (agg === 'sum') { if (!monthly || G[k].length === 3) IQ[k] = G[k].reduce((x, y) => x + y, 0); } else IQ[k] = G[k].reduce((x, y) => x + y, 0) / G[k].length; });
+              const RV = Object.fromEntries(ind.overlay.rows.map(d => [d.label, d.value])), qs = Object.keys(IQ).filter(k => RV[k] != null).sort(), pv = k => (+k.slice(0, 4) - 1) + k.slice(4), yq = qs.filter(k => IQ[pv(k)] > 0 && RV[pv(k)] > 0);
+              const cr = corrOf(yq.map(k => IQ[k] / IQ[pv(k)] - 1), yq.map(k => RV[k] / RV[pv(k)] - 1)); const o = opt('#d3273e'); o.scales.y2.beginAtZero = true;
+              new Chart(c2, { data: { labels: qs.map(k => k.slice(2, 4) + '.' + k.slice(5) + 'Q'), datasets: [
                 { type: 'line', label: '지표 (' + (agg === 'sum' ? '분기 합계' : '분기 평균') + ', ' + (ind.unit || '') + ' · 오른쪽)', data: qs.map(k => +IQ[k].toFixed(2)), borderColor: '#d3273e', backgroundColor: '#d3273e', borderWidth: 2.2, pointRadius: 2.2, tension: .25, yAxisID: 'y2', order: 0 },
-                { type: 'bar', label: (ind.overlay.name || '매출') + ' (' + (ind.overlay.unit || '억원') + ' · 왼쪽)', data: qs.map(k => RV[k]), backgroundColor: '#a9bdb4', yAxisID: 'y', order: 1 }] },
-              options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, font: { size: 10.5 }, padding: 8 } } },
-                scales: { x: { ticks: { maxTicksLimit: 8, font: { size: 9.5 }, color: '#9aa3b8' }, grid: { display: false } }, y: { position: 'left', beginAtZero: true, ticks: { font: { size: 9.5 }, color: '#9aa3b8', maxTicksLimit: 5 }, grid: { color: '#f0f2f7' } }, y2: { position: 'right', beginAtZero: true, ticks: { font: { size: 9.5 }, color: '#d3273e', maxTicksLimit: 5 }, grid: { display: false } } } } });
-            cap = document.createElement('div'); cap.className = 'ixn-ovcap';
-            cap.textContent = '분기 매출(막대)과 지표 ' + (agg === 'sum' ? '분기 합계' : '분기 평균') + '(선) · 전년 동기 대비 증감률 상관 ' + (cr == null ? '계산 불가(분기 수 부족)' : cr.toFixed(2) + ' (' + yq.length + '개 분기)') + ' — Claude 계산 · 매출은 DART 분기 공시(연결 우선, 4분기는 연간 − 3분기 누적으로 계산) · 두 축의 눈금은 서로 다릅니다';
-            bx.insertAdjacentElement('afterend', cap); }); }
+                { type: 'bar', label: (ind.overlay.name || '매출') + ' (' + (ind.overlay.unit || '억원') + ' · 왼쪽)', data: qs.map(k => RV[k]), backgroundColor: '#a9bdb4', yAxisID: 'y', order: 1 }] }, options: o });
+              cap.textContent = '분기 매출(막대)과 지표 ' + (agg === 'sum' ? '분기 합계' : '분기 평균') + '(선) · 전년 동기 대비 증감률 상관 ' + (cr == null ? '계산 불가(분기 수 부족)' : cr.toFixed(2) + ' (' + yq.length + '개 분기)') + ' — Claude 계산 · 매출은 DART 분기 공시(연결 우선, 4분기는 연간 − 3분기 누적으로 계산) · 두 축의 눈금은 서로 다릅니다'; }
+            else { const M = {}; data.forEach(d => { const k = String(d.label).slice(0, 7); (M[k] = M[k] || []).push(+(d.avg ?? d.value)); }); const IM = {}; Object.keys(M).forEach(k => IM[k] = monthly ? M[k][0] : M[k].reduce((x, y) => x + y, 0) / M[k].length);
+              const PX = Object.fromEntries(ind.overlay.px.map(d => [d.label, d.value])), ms = [...new Set([...Object.keys(IM), ...Object.keys(PX)])].filter(k => k >= Object.keys(IM).sort()[0]).sort(), pv = k => (+k.slice(0, 4) - 1) + k.slice(4);
+              const ym = ms.filter(k => IM[k] > 0 && PX[k] > 0 && IM[pv(k)] > 0 && PX[pv(k)] > 0), cr = corrOf(ym.map(k => IM[k] / IM[pv(k)] - 1), ym.map(k => PX[k] / PX[pv(k)] - 1)); const o = opt('#1c2333'); o.scales.y.beginAtZero = false;
+              new Chart(c2, { data: { labels: ms, datasets: [
+                { type: 'line', label: (ind.overlay.stock || '주가') + ' 주가 (원 · 오른쪽)', data: ms.map(k => PX[k] ?? null), borderColor: '#1c2333', backgroundColor: '#1c2333', borderWidth: 1.8, pointRadius: 0, tension: .2, yAxisID: 'y2', spanGaps: true, order: 0 },
+                { type: 'line', label: '지표 (' + (monthly ? '월' : '월 평균') + ', ' + (ind.unit || '') + ' · 왼쪽)', data: ms.map(k => IM[k] == null ? null : +IM[k].toFixed(2)), borderColor: ind.color || '#d3273e', backgroundColor: ind.color || '#d3273e', borderWidth: 2.2, pointRadius: 0, tension: .25, yAxisID: 'y', spanGaps: true, order: 1 }] }, options: o });
+              cap.textContent = '지표(왼쪽)와 ' + (ind.overlay.stock || '') + ' 월말 주가(검정 선, 오른쪽) · 전년 동월 대비 증감률 상관 ' + (cr == null ? '계산 불가' : cr.toFixed(2) + ' (' + ym.length + '개월)') + ' — Claude 계산 · 주가는 네이버 월봉 종가(수정주가), 마지막 점은 ' + (ind.overlay.pxAsOf || '최근') + ' 종가 · 두 축의 눈금은 서로 다르고, 지표가 주가보다 늦게 나오는 달은 선이 먼저 끊깁니다'; }
+            return { c2, cap }; };
+          btns.forEach(btn => btn.addEventListener('click', ev => { ev.stopPropagation(); const m = btn.dataset.m; mode = mode === m ? '' : m;
+            btns.forEach(b => { const onb = b.dataset.m === mode; b.classList.toggle('on', onb); b.textContent = onb ? '지표 ▸' : (b.dataset.m === 'rev' ? '실적 ▸' : '주가 ▸'); });
+            const lgEl = card.querySelector('.ixn-lg'), pc = card.querySelector('.ixn-pct'); cv.style.display = mode ? 'none' : ''; if (lgEl) lgEl.style.display = mode ? 'none' : ''; if (pc && mode) pc.style.display = 'none';
+            Object.values(made).forEach(x => { x.c2.style.display = 'none'; x.cap.style.display = 'none'; });
+            if (mode) { if (!made[mode]) made[mode] = build(mode); made[mode].c2.style.display = ''; made[mode].cap.style.display = ''; } })); }
       });
       /* 유동성 카드 차트 (1년/3년 전환) */
       if (LQ.length || ST.length) {
