@@ -690,6 +690,9 @@ html.only-index .tabs{display:none}
 .ixn-ovb{margin-left:auto;font-size:11px;font-weight:700;color:#b01a30;white-space:nowrap;cursor:pointer;border:1px solid #f1c4cb;border-radius:10px;padding:1px 8px;background:#fff5f6}
 .ixn-ovb.on{background:#b01a30;color:#fff;border-color:#b01a30}
 .ixn-ovb + .ixn-toggle{margin-left:10px}
+.ixn-pct{font-size:12px;margin-top:6px;padding:5px 9px;background:#f4f5f8;border-radius:8px;line-height:1.5}
+.ixn-pct .sub{color:var(--text-dim);font-size:11px}
+.ixn-pct .x{float:right;cursor:pointer;color:var(--text-dim);padding:0 4px;font-weight:700}
 .ixn-ovcap{font-size:11px;color:var(--text-dim);margin-top:6px;line-height:1.5}
 .ixn-data{max-height:280px;overflow:auto;border:1px solid var(--panel-2);border-radius:10px}
 .ixn-tbl{width:100%;border-collapse:collapse;font-size:12px}
@@ -898,9 +901,23 @@ html.only-index .tabs{display:none}
               ctx.save(); ctx.fillStyle = getComputedStyle(cv.closest('.ixn-card')).backgroundColor || '#fff'; ctx.fillRect(ar.left - 34, yy - h / 2, ar.right - ar.left + 36, h);
               ctx.strokeStyle = '#aeb6c8'; ctx.lineWidth = 1.2; [-h / 2, h / 2].forEach(dy => { ctx.beginPath(); for (let x = ar.left - 6; x <= ar.right; x += 2) { const py = yy + dy + Math.sin((x - ar.left) / 7) * 2.2; x === ar.left - 6 ? ctx.moveTo(x, py) : ctx.lineTo(x, py); } ctx.stroke(); });
               ctx.restore(); }); } };
-        const ixCh = new Chart(cv, { type:'line', plugins:[abPlugin],
+        /* 두 점 증감률(2026-12-26): 차트의 점을 하나 누르고 다른 점을 또 누르면 두 값 사이 증감률을 차트 아래에 보여 준다. 세 번째로 누르면 새로 시작 */
+        const pk = []; let pkEl = null;
+        const pkVal = q => { const d = ds[q.di]; const v = d.raw ? d.raw[q.ix] : d.data[q.ix]; return v == null ? null : +v; };
+        const pkShow = () => { if (!pkEl) { pkEl = document.createElement('div'); pkEl.className = 'ixn-pct'; cv.parentNode.insertAdjacentElement('afterend', pkEl); pkEl.addEventListener('click', ev => { if (ev.target.closest('.x')) { pk.length = 0; pkShow(); ixCh.update('none'); } }); }
+          if (!pk.length) { pkEl.style.display = 'none'; return; } pkEl.style.display = '';
+          const f = v => Number(v).toLocaleString(undefined, { maximumFractionDigits: 3 }), nm = q => ds[q.di].label, u = ind.unit ? ' ' + ind.unit : '';
+          if (pk.length === 1) { pkEl.innerHTML = '<b>' + esc(nm(pk[0])) + '</b> ' + esc(labels[pk[0].ix]) + ' · ' + f(pkVal(pk[0])) + esc(u) + ' — 비교할 점을 하나 더 누르세요 <span class="x">✕</span>'; return; }
+          const [p0, p1] = pk[0].ix <= pk[1].ix ? pk : [pk[1], pk[0]], v0 = pkVal(p0), v1 = pkVal(p1), ch = v0 ? (v1 / v0 - 1) * 100 : null, same = p0.di === p1.di;
+          const col = ch == null ? '' : ((ch >= 0) !== !!ind.reverseY ? '#d3273e' : '#1d4ed8');
+          pkEl.innerHTML = (same ? '<b>' + esc(nm(p0)) + '</b> ' : '') + esc(labels[p0.ix]) + (same ? '' : ' ' + esc(nm(p0))) + ' ' + f(v0) + ' → ' + esc(labels[p1.ix]) + (same ? '' : ' ' + esc(nm(p1))) + ' ' + f(v1) + esc(u) + ' · <b style="color:' + col + '">' + (ch == null ? '계산 불가' : (ch > 0 ? '+' : '') + ch.toFixed(1) + '%') + '</b> <span class="sub">(' + (v1 - v0 > 0 ? '+' : '') + f(v1 - v0) + ')</span> <span class="x">✕</span>'; };
+        const pkPlugin = { id: 'ixnPick', afterDatasetsDraw(ch) { if (!pk.length) return; const { ctx } = ch; const pts = pk.map(q => ch.getDatasetMeta(q.di).data[q.ix]).filter(Boolean); ctx.save();
+            if (pts.length === 2) { ctx.setLineDash([4, 3]); ctx.strokeStyle = '#6b7488'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.stroke(); ctx.setLineDash([]); }
+            pts.forEach(pt => { ctx.beginPath(); ctx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#1c2333'; ctx.stroke(); }); ctx.restore(); } };
+        const ixCh = new Chart(cv, { type:'line', plugins:[abPlugin, pkPlugin],
           data:{ labels, datasets: ds },
           options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+            onClick: (evt, _els, ch) => { const el = ch.getElementsAtEventForMode(evt, 'nearest', { intersect: false }, true)[0]; if (!el) return; const q = { di: el.datasetIndex, ix: el.index }; if (pkVal(q) == null) return; if (pk.length >= 2) pk.length = 0; pk.push(q); pkShow(); ch.update('none'); },
             plugins:{ legend:{display:false}, tooltip: ind.indexBase ? { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y.toFixed(1)} (실제 ${Number(c.dataset.raw[c.dataIndex]).toLocaleString()} ${ind.unit||''})` } } : (AB ? { callbacks: { label: c => `${c.dataset.label}: ${Number(c.dataset.raw[c.dataIndex]).toLocaleString()} ${ind.unit||''}` } } : {}) },
             scales:{ x:{ticks:{maxTicksLimit:6,font:{size:9.5},color:'#9aa3b8'},grid:{display:false}},
               y: AB ? { min: AB.min, max: AB.max, afterBuildTicks: ax => { ax.ticks = AB.ticks.map(t => ({ value: t[0] })); }, ticks:{ autoSkip:false, font:{size:9.5}, color:'#9aa3b8', callback: v => { const t = AB.ticks.find(x => Math.abs(x[0] - v) < 1e-6); return t ? t[1].toLocaleString() : ''; } }, grid:{color:'#f0f2f7'} } : {reverse:!!ind.reverseY, ticks:{font:{size:9.5},color:'#9aa3b8',maxTicksLimit:5},grid:{color:'#f0f2f7'}} } } });
