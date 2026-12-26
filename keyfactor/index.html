@@ -29,11 +29,11 @@ a{color:#1543c7;text-decoration:none}
 <div class="bar"><div id="pg">불러오는 중…</div><div class="prog"><i id="pb" style="width:0"></i></div><div id="st" class="sub" style="margin:0"></div></div>
 <div class="tools"><input id="q" type="search" placeholder="종목·업종·키팩터·소스 검색">
 <button class="chip on" data-t="">전체</button><button class="chip" data-t="A">A 직접 추적</button><button class="chip" data-t="B">B 대용치</button><button class="chip" data-t="C">C 없음</button><button class="chip" data-t="V">상관 검증됨</button>
-<select id="so"><option value="cap">시가총액순</option><option value="yoy">증감률 상관 높은 순</option><option value="lvl">수준 상관 높은 순</option><option value="d">최근 조사순</option></select><span class="cnt" id="cnt"></span></div>
+<select id="so"><option value="cap">시가총액순</option><option value="yoy">상관 높은 순</option><option value="d">최근 조사순</option></select><span class="cnt" id="cnt"></span></div>
 <div class="tbl"><table><thead><tr><th>종목</th><th>등급</th><th>키팩터 (Claude 판단)</th><th>추적 소스</th><th>지역 수출 상관 (Claude 계산)</th><th>시총(억)</th></tr></thead><tbody id="tb"></tbody></table></div>
 <div class="leg">
 <b>등급</b> — A: 외부에서 직접 셀 수 있는 숫자가 있음 · B: 간접 대용치만 있음 · C: 외부 선행 숫자가 없거나 공시뿐. 등급·키팩터·소스는 사업보고서 「사업의 내용」을 읽고 내린 <b>Claude의 판단</b>이며 공시 원문이 아닙니다.<br>
-<b>지역 수출 상관</b> — 관세청 무역통계 「지역별 실적」(시군구 × HS 6단위, 2022년~)의 분기 수출액과 OpenDART 분기 매출(연결 우선)의 상관계수입니다. <b>수준</b>은 금액끼리, <b>증감률</b>은 전년 동기 대비 증감률끼리 계산했고 괄호는 분기 수입니다. 증감률 상관이 높아야 「같이 움직인다」고 볼 수 있습니다(수준 상관은 둘 다 우상향이면 높게 나옴).<br>
+<b>지역 수출 상관</b> — 관세청 무역통계 「지역별 실적」(시군구 × HS 6단위, 2022년~)의 분기 수출액과 OpenDART 분기 매출(연결 우선)을 각각 전년 동기 대비 증감률로 바꾼 뒤 계산한 상관계수입니다(괄호는 계산에 쓴 분기 수). 1에 가까울수록 수출이 늘 때 매출도 늘었다는 뜻이고, 0.6 이상이면 후보, 0 근처나 마이너스면 그 품목·지역이 회사 실적을 대표하지 못하는 것입니다.<br>
 <b>수출/매출</b> — 최근 4분기 그 지역·품목 수출액(1달러=1,400원 가정) ÷ 회사 매출. 너무 작으면 대표성이 낮고, 1을 크게 넘으면 같은 지역의 다른 회사 수출이 섞인 것입니다. 품목 코드와 지역은 Claude가 고른 후보라 틀릴 수 있고, 같은 지역의 다른 회사 수출이 섞입니다.<br>
 매수·매도 권유가 아닙니다.
 </div></div>
@@ -45,7 +45,7 @@ function draw(){ if(!D)return; let r=D.rows.filter(x=>(!T||(T==='V'?x.lvl!=null:
  $('#cnt').textContent=r.length+'개'; $('#tb').innerHTML=r.slice(0,600).map(x=>`<tr><td><div class="nm">${esc(x.n)}</div><div class="cd">${esc(x.c)} · ${esc(x.m||'')} · ${esc(x.ind||'')}</div></td>
  <td><span class="tr ${esc(x.tr)}">${esc(x.tr)}</span><div class="cd">${esc(x.ty||'')}</div></td><td>${esc(x.kf)}${x.note?`<div class="ex">${esc(x.note)}</div>`:''}</td>
  <td>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src||'링크')}</a>`:esc(x.src||'–')}</td>
- <td>${(x.exp||[]).map(e=>`<div class="ex"><b>${esc(e.sido)} ${esc(e.city)}</b> · HS ${esc(e.hs)} ${esc(e.what||'')}<br>${e.lvl==null?(e.months?'분기 수 부족':'수출 자료 없음'):`수준 ${cf(e.lvl)} · 증감률 ${cf(e.yoy)} (${e.n}/${e.ny??0}분기) · 수출/매출 ${e.ratio??'–'}`}</div>`).join('')||'<span class="cd">–</span>'}</td>
+ <td>${(x.exp||[]).map(e=>`<div class="ex"><b>${esc(e.sido)} ${esc(e.city)}</b> · HS ${esc(e.hs)} ${esc(e.what||'')}<br>${e.lvl==null?(e.months?'분기 수 부족':'수출 자료 없음'):`증감률 상관 ${cf(e.yoy)} (${e.ny??0}분기) · 수출/매출 ${e.ratio??'–'}`}</div>`).join('')||'<span class="cd">–</span>'}</td>
  <td class="n">${(x.cap||0).toLocaleString()}</td></tr>`).join('')+(r.length>600?`<tr><td colspan="6" class="cd">… 외 ${r.length-600}개 (검색으로 좁혀 보세요)</td></tr>`:''); }
 fetch('./data.json?v='+Math.floor(Date.now()/60000)).then(r=>r.json()).then(d=>{D=d;const c={A:0,B:0,C:0};d.rows.forEach(x=>c[x.tr]=(c[x.tr]||0)+1);const v=d.rows.filter(x=>x.lvl!=null).length;
  $('#pg').innerHTML=`<b>${d.done.toLocaleString()}</b> / ${d.total.toLocaleString()}개 조사 (${(d.done/d.total*100).toFixed(1)}%) · 갱신 ${esc(d.updated)}`;$('#pb').style.width=(d.done/d.total*100)+'%';
