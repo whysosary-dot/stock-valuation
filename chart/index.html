@@ -870,12 +870,14 @@ html.only-index .tabs{display:none}
         const mapOf = arr => Object.fromEntries((arr||[]).filter(d=>d&&d.value!=null).map(d=>[d.label, d.avg ?? d.value]));
         const LC = ["#f59e0b","#10b981","#ef4444","#8b5cf6","#06b6d4","#64748b","#d946ef","#84cc16"];
         const mainMap = mapOf(data);
+        /* 순위 카드(reverseY): 순위권 밖이라 점이 없는 날을 선으로 잇지 않는다(없는 구간을 긴 대각선·곡선으로 이으면 실제로 그렇게 움직인 것처럼 보임). 곡선 보간도 끄고 날마다 작은 점을 찍는다 (2026-12-26) */
+        const RK = !!ind.reverseY;
         const ds = [{ label: ind.mainName || ind.chartMainLabel || ind.name,
-            data: labels.map(l=>mainMap[l] ?? null), spanGaps:true,
+            data: labels.map(l=>mainMap[l] ?? null), spanGaps:!RK,
             borderColor:ind.color||'#3056f0', borderWidth:2.2,
-            pointRadius:labels.length>40?0:2.5, pointHitRadius:8, tension:.25 }];
-        extra.forEach((p,k)=>{ const m = mapOf(p.data); ds.push({ label:p.name, data:labels.map(l=>m[l] ?? null), spanGaps:true,
-            borderColor:LC[k%LC.length], borderWidth:1.4, pointRadius:labels.length>40?0:2, pointHitRadius:8, tension:.25 }); });
+            pointRadius:RK?1.4:(labels.length>40?0:2.5), pointHitRadius:8, tension:RK?0:.25 }];
+        extra.forEach((p,k)=>{ const m = mapOf(p.data); ds.push({ label:p.name, data:labels.map(l=>m[l] ?? null), spanGaps:!RK,
+            borderColor:LC[k%LC.length], borderWidth:1.4, pointRadius:RK?1.2:(labels.length>40?0:2), pointHitRadius:8, tension:RK?0:.25 }); });
         /* indexBase(2026-12-24): 값의 크기가 서로 다른 선을 한 차트에서 비교하려고 각 선의 첫 값을 100으로 맞춘 지수로 그린다. 실제 값은 마우스를 올리면 나오고, 「데이터」 표에는 그대로 있다 */
         if (ind.indexBase) { /* 기준일 = 모든 선에 값이 있는 첫 날(시작일이 다른 선끼리도 같은 날을 100으로). 없으면 선마다 첫 값 */
           let bi = labels.findIndex((_, k) => ds.every(d => d.data[k] != null));
