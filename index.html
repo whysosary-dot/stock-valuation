@@ -1777,6 +1777,7 @@ tr.sig-flash td{animation:sigflash 1.6s ease-out}
   <button class="page-tab-btn" data-page="report"><span class="ic">📑</span> Report</button>
   <button class="page-tab-btn" data-page="telegram"><span class="ic">📨</span> Telegram</button>
   <button class="page-tab-btn" data-page="index"><span class="ic">📈</span> Index</button>
+  <button class="page-tab-btn" data-page="keyfactor"><span class="ic">🧭</span> KeyFactor</button>
   <button class="page-tab-btn" data-page="chart"><span class="ic">📉</span> Chart</button>
   <button class="page-tab-btn" data-page="dart"><span class="ic">📋</span> Dart</button>
   <button class="page-tab-btn" data-page="awake"><span class="ic">🔔</span> Awake</button>
@@ -1961,6 +1962,10 @@ tr.sig-flash td{animation:sigflash 1.6s ease-out}
 <div id="page-index" class="page">
   <!-- 📈 Index — chart/index.html?only=index (Chart 탭 인덱스 하위 탭을 별도 탭으로 분리, 2026-11-23) -->
   <iframe id="index-frame" style="width:100%;height:calc(100vh - 48px);border:none;display:block;" loading="lazy" title="Index — 유동성 · 심리 · 선행지표"></iframe>
+</div>
+<div id="page-keyfactor" class="page">
+  <!-- 🧭 KeyFactor — 전 상장사 키팩터 조사 (same-origin keyfactor/index.html, 데이터 keyfactor/data.json, 2026-12-26) -->
+  <iframe id="keyfactor-frame" style="width:100%;height:calc(100vh - 48px);border:none;display:block;" loading="lazy" title="KeyFactor — 상장사 키팩터 조사"></iframe>
 </div>
 <div id="page-schedule" class="page">
   <!-- 🗓 Schedule — 일간·주간·월간 루틴 (same-origin schedule/index.html, 데이터 invest-private sv/schedule.json, 저장은 ☁️ 커밋 & 푸시) -->
@@ -3322,6 +3327,7 @@ init();
 
 const IFRAME_TAB_SRC = {
   calendar:  'https://whysosary-dot.github.io/investment-calendar/',
+  keyfactor: './keyfactor/index.html?v=' + Math.floor(Date.now()/60000),  // 🧭 KeyFactor 탭 — 전 상장사 키팩터 조사 (same-origin)
   index:     './chart/index.html?only=index&v=' + Math.floor(Date.now()/60000),  // 📈 Index 탭 = Chart 페이지 인덱스 전용 모드 (유동성·심리·선행지표)
   screener:  'https://whysosary-dot.github.io/stock-screener/daily.html?v=' + Math.floor(Date.now()/60000),  // 캐시 우회(1분)   // 최신 일자 바로 (날짜는 페이지 안 드롭다운)
   dart:      'https://whysosary-dot.github.io/dart-monitoring/',

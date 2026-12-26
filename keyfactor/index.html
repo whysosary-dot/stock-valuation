@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KeyFactor — 상장사 키팩터 조사</title>
+<style>
+:root{--bg:#f4f5f8;--panel:#fff;--bd:#e3e6ee;--tx:#1c2333;--dim:#6b7488;--good:#d3273e;--bad:#1d4ed8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:14px}
+h1{font-size:17px;margin:0 0 4px}.sub{color:var(--dim);font-size:12.5px;margin-bottom:10px}
+.bar{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.prog{height:8px;background:#e9ecf3;border-radius:6px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:#1f4b3a}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.tools input,.tools select{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;min-width:0}
+.tools input{flex:1 1 200px}.chip{border:1px solid var(--bd);background:#fff;border-radius:16px;padding:7px 12px;cursor:pointer;font:inherit;font-size:13px}.chip.on{background:#1f4b3a;color:#fff;border-color:#1f4b3a}
+.cnt{color:var(--dim);font-size:12.5px;margin-left:auto}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--bd);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:900px}th,td{padding:8px 10px;border-bottom:1px solid #eef0f5;text-align:left;vertical-align:top;font-size:13px}
+th{position:sticky;top:0;background:#fafbfd;font-size:12px;color:var(--dim);white-space:nowrap}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nm{font-weight:700}.cd{color:var(--dim);font-size:11.5px}
+.tr{display:inline-block;min-width:22px;text-align:center;border-radius:5px;padding:1px 6px;font-weight:800;font-size:12px}
+.tr.A{background:#fde8ea;color:#b01a30}.tr.B{background:#fff3d6;color:#8a5a00}.tr.C{background:#eef0f5;color:#7a8296}
+.ex{font-size:12px;color:var(--dim);margin-top:3px}.ex b{color:var(--tx)}
+.pos{color:var(--good);font-weight:700}.neg{color:var(--bad);font-weight:700}
+.leg{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.7}
+a{color:#1543c7;text-decoration:none}
+</style></head><body><div class="wrap">
+<h1>🧭 KeyFactor — 상장사 키팩터 조사</h1>
+<div class="sub">회사 실적과 같이 움직이는 「밖에서 셀 수 있는 숫자」를 전 상장사에서 찾는 중입니다. 시가총액 큰 순서로 진행합니다.</div>
+<div class="bar"><div id="pg">불러오는 중…</div><div class="prog"><i id="pb" style="width:0"></i></div><div id="st" class="sub" style="margin:0"></div></div>
+<div class="tools"><input id="q" type="search" placeholder="종목·업종·키팩터·소스 검색">
+<button class="chip on" data-t="">전체</button><button class="chip" data-t="A">A 직접 추적</button><button class="chip" data-t="B">B 대용치</button><button class="chip" data-t="C">C 없음</button><button class="chip" data-t="V">상관 검증됨</button>
+<select id="so"><option value="cap">시가총액순</option><option value="yoy">증감률 상관 높은 순</option><option value="lvl">수준 상관 높은 순</option><option value="d">최근 조사순</option></select><span class="cnt" id="cnt"></span></div>
+<div class="tbl"><table><thead><tr><th>종목</th><th>등급</th><th>키팩터 (Claude 판단)</th><th>추적 소스</th><th>지역 수출 상관 (Claude 계산)</th><th>시총(억)</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="leg">
+<b>등급</b> — A: 외부에서 직접 셀 수 있는 숫자가 있음 · B: 간접 대용치만 있음 · C: 외부 선행 숫자가 없거나 공시뿐. 등급·키팩터·소스는 사업보고서 「사업의 내용」을 읽고 내린 <b>Claude의 판단</b>이며 공시 원문이 아닙니다.<br>
+<b>지역 수출 상관</b> — 관세청 무역통계 「지역별 실적」(시군구 × HS 6단위, 2022년~)의 분기 수출액과 OpenDART 분기 매출(연결 우선)의 상관계수입니다. <b>수준</b>은 금액끼리, <b>증감률</b>은 전년 동기 대비 증감률끼리 계산했고 괄호는 분기 수입니다. 증감률 상관이 높아야 「같이 움직인다」고 볼 수 있습니다(수준 상관은 둘 다 우상향이면 높게 나옴).<br>
+<b>수출/매출</b> — 최근 4분기 그 지역·품목 수출액(1달러=1,400원 가정) ÷ 회사 매출. 너무 작으면 대표성이 낮고, 1을 크게 넘으면 같은 지역의 다른 회사 수출이 섞인 것입니다. 품목 코드와 지역은 Claude가 고른 후보라 틀릴 수 있고, 같은 지역의 다른 회사 수출이 섞입니다.<br>
+매수·매도 권유가 아닙니다.
+</div></div>
+<script>
+let D=null,T='',Q='',S='cap';const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cf=v=>v==null?'–':`<span class="${v>=0.5?'pos':(v<0?'neg':'')}">${v.toFixed(2)}</span>`;
+function draw(){ if(!D)return; let r=D.rows.filter(x=>(!T||(T==='V'?x.lvl!=null:x.tr===T))&&(!Q||[x.n,x.c,x.ind,x.kf,x.src,x.note,x.ty].join(' ').toLowerCase().includes(Q)));
+ const key={cap:x=>-(x.cap||0),yoy:x=>-(x.yoy??-9),lvl:x=>-(x.lvl??-9),d:x=>-(Date.parse(x.d||0)||0)}[S]; r.sort((a,b)=>key(a)-key(b)||(b.cap||0)-(a.cap||0));
+ $('#cnt').textContent=r.length+'개'; $('#tb').innerHTML=r.slice(0,600).map(x=>`<tr><td><div class="nm">${esc(x.n)}</div><div class="cd">${esc(x.c)} · ${esc(x.m||'')} · ${esc(x.ind||'')}</div></td>
+ <td><span class="tr ${esc(x.tr)}">${esc(x.tr)}</span><div class="cd">${esc(x.ty||'')}</div></td><td>${esc(x.kf)}${x.note?`<div class="ex">${esc(x.note)}</div>`:''}</td>
+ <td>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src||'링크')}</a>`:esc(x.src||'–')}</td>
+ <td>${(x.exp||[]).map(e=>`<div class="ex"><b>${esc(e.sido)} ${esc(e.city)}</b> · HS ${esc(e.hs)} ${esc(e.what||'')}<br>${e.lvl==null?(e.months?'분기 수 부족':'수출 자료 없음'):`수준 ${cf(e.lvl)} · 증감률 ${cf(e.yoy)} (${e.n}/${e.ny??0}분기) · 수출/매출 ${e.ratio??'–'}`}</div>`).join('')||'<span class="cd">–</span>'}</td>
+ <td class="n">${(x.cap||0).toLocaleString()}</td></tr>`).join('')+(r.length>600?`<tr><td colspan="6" class="cd">… 외 ${r.length-600}개 (검색으로 좁혀 보세요)</td></tr>`:''); }
+fetch('./data.json?v='+Math.floor(Date.now()/60000)).then(r=>r.json()).then(d=>{D=d;const c={A:0,B:0,C:0};d.rows.forEach(x=>c[x.tr]=(c[x.tr]||0)+1);const v=d.rows.filter(x=>x.lvl!=null).length;
+ $('#pg').innerHTML=`<b>${d.done.toLocaleString()}</b> / ${d.total.toLocaleString()}개 조사 (${(d.done/d.total*100).toFixed(1)}%) · 갱신 ${esc(d.updated)}`;$('#pb').style.width=(d.done/d.total*100)+'%';
+ $('#st').textContent=`A ${c.A} · B ${c.B} · C ${c.C} · 지역 수출 상관 계산 ${v}개 종목`;draw();}).catch(e=>{$('#pg').textContent='데이터를 불러오지 못했습니다';});
+$('#q').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();draw();});$('#so').addEventListener('change',e=>{S=e.target.value;draw();});
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');T=b.dataset.t;draw();}));
+</script></body></html>
