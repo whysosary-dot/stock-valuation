@@ -672,7 +672,7 @@ init();
 /* 차트 좌표 보정(2026-12-26): theme.css 가 body 에 zoom(1.08)을 걸면 Chart.js 가 마우스·터치 위치를 그만큼 어긋나게 읽는다(오른쪽·아래로 갈수록 커짐).
    모든 차트에서 이벤트 좌표를 「화면 좌표(clientX/Y) − 캔버스 화면 위치」로 다시 계산해 넣는다 — 배율이 얼마든 맞는다 */
 try { Chart.register({ id: 'svZoomFix', beforeEvent(chart, args) { const e = args.event, n = e && e.native; if (!n) return; const t = (n.touches && n.touches[0]) || (n.changedTouches && n.changedTouches[0]) || n; if (t.clientX == null) return;
-  const r = chart.canvas.getBoundingClientRect(); if (!r.width || !r.height) return; e.x = (t.clientX - r.left) * chart.width / r.width; e.y = (t.clientY - r.top) * chart.height / r.height; } }); } catch (_) {}
+  const r = chart.canvas.getBoundingClientRect(); if (!r.width || !r.height) return; e.x = (t.clientX - r.left) * chart.width / r.width; e.y = (t.clientY - r.top) * chart.height / r.height; try { args.inChartArea = chart.isPointInArea(e); } catch (_) {} } }); } catch (_) {}
 </script>
 <style>
 #index-native{padding:4px 0 26px}
