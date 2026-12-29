@@ -1,7 +1,7 @@
 {
  "tab": "chart",
- "date": "2026-12-29",
- "as_of": "한국 2026-12-29 종가 · 미국 2026-12-28 장중(뉴욕 13:09) 기준 — 종가 미반영",
+ "date": "2026-12-30",
+ "as_of": "한국 2026-12-29 · 미국 2026-12-29 종가 기준",
  "sections": {
   "kr": {
    "headline": "하루 반등·월간 회복, 3개월은 하락 — 반도체 밖에서 넓어진 되돌림이다",
@@ -108,112 +108,126 @@
    ]
   },
   "us": {
-   "headline": "장중 자료 기준 — 주간 반등 속 하루 쉼, 대형 기술주보다 동일가중이 강하다",
+   "headline": "이틀째 약세로 월간 반등이 흔들린다 — 지수는 4단계, 동일가중은 2단계로 엇갈림",
    "insights": [
     {
-     "title": "먼저 볼 것: 미국 카드는 종가가 아니라 장중 값이다",
-     "body": "미국 카드의 생성 시각은 한국시간 29일 03시 09분, 뉴욕 오후 1시 무렵으로 마감 전이다. 실제 S&P 500은 장중 낙폭을 줄여 0.2% 하락으로 마쳤고, 반도체는 카드에서 하락이지만 필라델피아 반도체지수는 상승 마감했다. 따라서 S&P 500의 일봉과 금융의 주봉 뱃지 변경은 확정 신호가 아니며, 종가 갱신 후 다시 봐야 한다.",
+     "title": "하락의 중심은 반도체이고 시한은 1월 1일이다",
+     "body": "대중국 첨단 칩·장비 수출을 제한하는 법이 금요일 시행을 앞두고 있어 반도체와 AI 관련주가 밀렸다. 10년물 금리가 장중 5.10%까지 올라 약 4주 만의 고점을 기록한 것도 부담이었다. 쿠바 공습의 여파는 여행주 약세로 나타났다. 반도체는 일·주·월 추세선을 모두 밑돌아 하루 충격이 아니라 하락 추세의 연장으로 읽는다.",
      "tags": [
-      "데이터 품질",
-      "S&P 500",
-      "금융"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "하락 재료는 쿠바와 반도체 법안, 배경은 금리다",
-     "body": "미군의 아바나 군사시설 타격과 대중국 반도체 수출통제법의 서명 없는 발효가 겹쳤으나 시장은 장중 낙폭 대부분을 되돌렸다. 약세의 중심은 대형 기술주였다. 연준이 12월에 금리를 올렸고 10년물이 5%를 넘는 상황이라, 지정학보다 금리가 주가의 상단을 누르는 요인으로 보인다.",
-     "tags": [
-      "쿠바",
-      "반도체 법안",
+      "반도체",
+      "수출통제",
       "금리"
      ],
      "kind": "mixed"
     },
     {
-     "title": "지수와 동일가중의 단계가 엇갈린 채다",
-     "body": "S&P 500과 나스닥100은 4단계, 동일가중은 2단계다. 시가총액이 큰 기술·반도체가 지수를 누르고 나머지 종목은 버틴다는 뜻이다. 다만 S&P 1500의 4단계 종목은 한 달 새 늘었고 소형주도 약해 저변이 고르게 넓어진 것은 아니다. 주간은 상승, 월간은 소폭 상승, 3개월은 하락이므로 S&P 500이 30주선을 되찾기 전에는 추세 속 반등으로 본다.",
+     "title": "지수의 월간 상승은 아직 '추세 속 반등'이다",
+     "body": "S&P 500은 1개월로는 소폭 올랐으나 3개월로는 하락했고, 이번 주는 이틀 연속 밀렸다. 30주선을 약 2% 밑도는 4단계여서 월간 상승만으로 전환을 말하기 어렵다. 장중 보도로는 50일선이 200일선 아래로 내려서는 데드크로스도 임박했다. 전환 조건은 30주선 회복과 그 위에서의 안착이다.",
      "tags": [
-      "동일가중",
+      "S&P 500",
       "4단계",
-      "러셀2000"
-     ],
-     "kind": "data"
-    },
-    {
-     "title": "사이버보안과 지역은행은 같은 재료의 양면이다",
-     "body": "12월 초 NSA가 양자내성암호 전환을 촉구한 뒤 보안주는 급등했고, 지역은행은 보안 예산이 부족하다는 우려와 조달비용 부담으로 눌렸다. 사이버보안은 주·월·3개월이 모두 강한 구조적 강세이고, 지역은행은 월·3개월이 모두 약하다. 주택건설도 금리와 건설비 부담으로 건설업 심리가 15년 만의 저점이라는 보도가 있었다.",
-     "tags": [
-      "사이버보안",
-      "지역은행",
-      "주택건설"
+      "데드크로스"
      ],
      "kind": "mixed"
     },
     {
-     "title": "반등 초기는 산업재와 ARKK, 성격은 다르다",
-     "body": "두 섹터 모두 50일선 위·30주선 아래에 있다. 산업재는 주간·월간이 함께 올라 30주선에 가까워지는 모습이고, ARKK는 월간은 강하지만 주간이 꺾여 금리에 더 민감하다. 같은 '반등 초기'라도 산업재 쪽이 시간축의 방향이 잘 맞는다.",
+     "title": "동일가중이 버티지만 저변이 넓어진 것은 아니다",
+     "body": "동일가중은 30주선 위 2단계 3주째로, 3개월 기준 시총가중 지수를 앞선다. 비중이 큰 기술·반도체가 지수를 누른 결과다. 다만 S&P 1500의 4단계 종목 비중은 4주 새 40%에서 48%로 늘었고 소형주도 4단계다. 대형 기술주 밖이 고르게 강하다기보다 필수소비재·리츠 등 일부로 피난한 구도에 가깝다.",
      "tags": [
-      "산업재",
-      "ARKK"
+      "동일가중",
+      "시장 폭"
+     ],
+     "kind": "data"
+    },
+    {
+     "title": "사이버보안은 세 시간축이 모두 강한 유일한 뚜렷한 주도군이다",
+     "body": "와이오밍주가 주정부 전산망 침해로 비상사태를 선포하고 주방위군을 투입한 소식이 당일 매수를 자극했다. AI를 이용한 공격 우려가 보안 지출 기대를 키운 흐름의 연장이다. 일·주·월이 같은 방향인 추세이지만, 마이클 버리가 고평가를 지적하는 등 가격 부담 논쟁도 커졌다. 한 달 상승폭이 커서 재료가 끊길 때의 되돌림 폭도 커질 수 있다.",
+     "tags": [
+      "사이버보안",
+      "주도 섹터"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "단계 변화는 엇갈리고, 반등 초기 섹터는 확인이 남았다",
+     "body": "이번 주 커뮤니케이션은 1→2단계로 올라섰고 금융은 2→3단계로 내려왔다. 금융의 후퇴는 지역은행의 월·3개월 동반 약세와 방향이 같다. 50일선 위·30주선 아래인 산업재와 ARKK 가운데 산업재는 3개월 낙폭을 거의 메웠고 ARKK는 아직 크게 남았다. 주 중반 값이므로 단계 변경은 금요일 종가에서 확정 여부를 본다.",
+     "tags": [
+      "와인스타인",
+      "금융",
+      "산업재"
      ],
      "kind": "data"
     }
    ],
    "watch": [
-    "미국 카드가 28일 종가로 갱신된 뒤 S&P 500·금융 뱃지가 유지되는지",
-    "30일 공개되는 연준 12월 의사록",
-    "1월 1일 반도체 수출통제법 발효와 중국의 대응",
-    "S&P 500의 30주선 회복 여부와 동일가중의 2단계 유지"
+    "30일 공개되는 연준 12월 의사록과 10년물의 5% 안착 여부",
+    "1월 1일 대중국 반도체 수출제한법 시행과 중국의 대응",
+    "S&P 500의 30주선 회복 여부, 동일가중의 2단계 유지 여부",
+    "커뮤니케이션 2단계·금융 3단계가 주간 종가에서도 유지되는지"
    ],
    "sources": [
     {
-     "title": "How major US stock indexes fared Monday 12/28/2026 (Yahoo Finance)",
-     "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html",
-     "date": "2026-12-28"
-    },
-    {
-     "title": "Stock Market Today, December 28, 2026: Cuba Strike and Chip Bill (Eurasia Business News)",
-     "url": "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-28-2026-cuba-strike-and-chip-bill-send-dow-and-nasdaq-lower/",
+     "title": "THE CLOSING BELL: Stocks close lower on Wall Street as another pullback in big tech shares weighs on market",
+     "url": "https://www.wptf.com/2026/12/29/the-closing-bellstocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/",
      "date": "2026-12-29"
     },
     {
-     "title": "S&P 500 Rises to 7,405.98 as NSA Encryption Warning Lifts Cyber Stocks and Hits Banks (BBN Times)",
-     "url": "https://www.bbntimes.com/financial/s-p-500-rises-to-7-405-98-as-nsa-encryption-warning-lifts-cyber-stocks-and-hits-banks",
-     "date": "2026-12-03"
+     "title": "S&P 500 books back-to-back losses as long-dated Treasury yields climb (CNBC)",
+     "url": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html",
+     "date": "2026-12-29"
     },
     {
-     "title": "The Most Alarming Chart in the World for Stock Investors (InvestorPlace)",
-     "url": "https://investorplace.com/2026/12/most-alarming-chart-world-stock-investors/",
-     "date": "2026-12"
+     "title": "Stock Market Today: December 29, 2026 (TheStreet Pro)",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-29#update-wp:43922",
+     "date": "2026-12-29"
     },
     {
-     "title": "Wall Street tech stocks rebound and regional banks enter a bear market (CTOL Digital)",
-     "url": "https://www.ctol.digital/news/wall-street-tech-rebound-regional-banks-bear-market-2027/",
-     "date": "2026-12-12"
+     "title": "CrowdStrike and Palo Alto Networks Lead Cybersecurity Stock Gains After Wyoming Declares Emergency",
+     "url": "https://www.gurufocus.com/news/9274366/crowdstrike-and-palo-alto-networks-lead-cybersecurity-stock-gains-after-wyoming-declares-emergency",
+     "date": "2026-12-29"
     },
     {
-     "title": "Stock market news for Dec. 16, 2026 (CNBC)",
-     "url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html",
-     "date": "2026-12-16"
+     "title": "CrowdStrike stock rises as AI cyberattacks boost demand, despite valuation risks",
+     "url": "https://invezz.com/news/2026/12/29/crowdstrike-stock-rises-as-ai-cyberattacks-boost-demand-despite-valuation-risks/",
+     "date": "2026-12-29"
     }
    ]
   },
   "macro": {
-   "headline": "달러·금리는 일·주·월 상승 추세, 상품·코인은 하락 — 긴축이 축이다",
+   "headline": "달러·금리는 일·월 동반 상승, 금·원유·코인은 월·3개월 하락 — 긴축이 축",
    "insights": [
     {
-     "title": "천연가스: 원인은 날씨와 생산, 낙폭 표시는 과장됐을 수 있다",
-     "body": "1월 둘째 주까지 따뜻할 것이라는 예보에 난방 수요 기대가 꺾였고, 12월 생산은 월간 최대 수준이며 재고도 5년 평균보다 6.6% 많다. 다만 보도된 낙폭은 최대 15%로 카드의 하락률보다 작다. 1월물 만기가 겹친 주라 연속선물의 월물 교체가 섞였을 가능성이 있다. 하루 충격이 월간 하락의 대부분을 만든 셈이어서 추세보다 사건으로 읽는다.",
+     "title": "금리를 민 것은 지정학보다 국채 수급과 연준이다",
+     "body": "7년물 입찰 금리가 4.985%로 발행 전 거래 수준을 웃돌았고 응찰률도 최근 평균을 밑돌았다. 전날 2년·5년물 입찰도 부진했다. 채권시장은 1월 추가 인상 확률을 약 85%로 보며 이는 쿠바 공습 전과 같다. 10년물은 일간·월간이 오름세이나 3개월로는 아직 낮아, 직전 고점을 넘기 전까지는 재상승 시도로 본다.",
      "tags": [
-      "천연가스",
-      "데이터 품질"
+      "미 국채",
+      "연준",
+      "입찰"
      ],
      "kind": "mixed"
     },
     {
-     "title": "금과 비트코인이 지정학 충격에도 밀렸다",
-     "body": "쿠바 공습에도 안전자산 수요는 달러로 갔고 금은 온스당 3,600달러 아래로 내려왔다. 시장이 보는 1월 추가 인상 확률은 80%대이며, 이자가 없는 자산의 보유 부담이 커진 결과다. 금은 일·주·3개월, 비트코인은 월·3개월이 모두 약하다. 의사록에서 인상 기대가 낮아지지 않는 한 반등은 되돌림에 머물 가능성이 크다.",
+     "title": "유가는 호르무즈 공격에도 밀렸고, 브렌트 카드의 낙폭은 과장됐다",
+     "body": "유조선 공격 소식에 장중 1% 넘게 올랐다가 한산한 거래 속에 하락 마감했다. 보도된 브렌트 결제가 하락은 0.87%로 카드의 3.6%보다 훨씬 작다. 다른 보도의 87달러대 시세와 함께 보면 카드에 월물 교체가 섞였을 가능성이 크다. 공급 위험에도 오르지 못한 점은 월·3개월 하락 추세와 방향이 같다.",
+     "tags": [
+      "유가",
+      "호르무즈",
+      "월물 교체"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "천연가스는 날씨가 만든 급락이며 만기 왜곡이 겹쳤다",
+     "body": "1월 초까지 따뜻하다는 예보로 난방 수요 기대가 꺾였고 12월 생산은 월간 최대를 기록했다. 본격적인 급락은 월요일에 났고, 화요일은 1월물 만기일이었다. 따라서 당일 카드 등락에는 월물 차이가 섞였을 수 있다. 월간 하락이 3개월 하락보다 커 최근에 집중된 충격이며, 예보가 바뀌면 되돌림도 빠를 수 있다.",
+     "tags": [
+      "천연가스",
+      "날씨"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "금은 안전자산보다 금리 자산으로 움직인다",
+     "body": "쿠바·이란 긴장에도 금은 달러 강세와 5%대 금리에 눌려 3,600달러 아래로 내려왔다. 일·월·3개월이 모두 하락이라 추세로 본다. 비트코인도 같은 기간 모두 약세여서 이자가 없는 자산 전반이 압박받는 모습이다. 금리 인상 기대가 낮아지는 것이 전환의 첫 조건이다.",
      "tags": [
       "금",
       "비트코인",
@@ -222,80 +236,61 @@
      "kind": "mixed"
     },
     {
-     "title": "유가는 쿠바보다 이란을 봤다",
-     "body": "쿠바는 주요 산유국이 아니어서 공습의 영향이 작았고, 미국이 이란과 직접 대화를 추진한다는 소식이 공급 우려를 낮췄다. 브렌트유 결제가의 하락은 0.7%로 카드 수치보다 작아 여기에도 월물이나 시각 차이가 있다. 유가는 월·3개월 모두 하락 추세다.",
-     "tags": [
-      "유가",
-      "이란"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "조합 해석: 전면적 위험선호가 아니다",
-     "body": "달러 강세와 구리의 30주선 하회가 함께 나타나고 하이일드도 추세선 아래에 있다. VIX가 월간으로 크게 낮아졌지만 이는 주식 변동성의 안도일 뿐 경기 기대의 회복으로 보기 어렵다. 알루미늄 급락의 직접 원인은 확인하지 못했다(원인 미확인).",
+     "title": "조합은 선별적 위험회피, 원화만 예외다",
+     "body": "달러 강세에 구리가 30주선을 밑돌고 하이일드도 추세선 아래여서 경기 기대는 약하다. 반면 VIX는 한 달 새 크게 낮아져 주식시장의 불안은 크지 않다. 두 신호의 괴리는 위험선호 회복보다 연말의 낮은 변동성으로 읽는 편이 안전하다. 원/달러는 일·월·3개월 모두 내려 엔·유로 약세와 반대이며, 원인은 확인하지 못했다. 알루미늄 급락도 원인 미확인이다.",
      "tags": [
       "구리",
-      "하이일드",
       "VIX",
-      "알루미늄"
+      "원/달러"
      ],
      "kind": "data"
-    },
-    {
-     "title": "원화는 달러 강세와 따로 움직인다",
-     "body": "달러인덱스가 고점권인데 29일 원/달러는 5.5원 내린 1,330.3원에 마감했다. 월간은 보합, 3개월은 소폭 하락으로 엔화·유로 약세와 대비된다. 코스피에서 외국인이 판 날의 강세라 주식 자금만으로는 설명되지 않으며, 원인은 확인하지 못했다.",
-     "tags": [
-      "원/달러",
-      "엔/달러"
-     ],
-     "kind": "mixed"
     }
    ],
    "watch": [
-    "30일 연준 의사록의 추가 인상 논의",
-    "10년물이 5% 위에서 연말을 마치는지",
-    "천연가스 2월물 기준 가격과 1월 중순 기온 예보",
-    "구리·하이일드의 추세선 회복 여부"
+    "30일 연준 의사록의 추가 인상 논의 수위",
+    "10년물이 장중 고점 5.10%를 종가로 넘는지",
+    "호르무즈 선박 공격과 미국·이란 대화 조건",
+    "브렌트·천연가스의 월물 교체 뒤 추세 위치"
    ],
    "sources": [
     {
-     "title": "US Natural Gas Plunges by Most in Nearly a Year on Warm Weather (Bloomberg)",
-     "url": "https://www.bloomberg.com/news/articles/2026-12-28/us-natural-gas-plunges-by-most-in-10-months-on-warm-forecasts",
-     "date": "2026-12-28"
-    },
-    {
-     "title": "Oil Price Slips to $90.15, Shrugging Off US Strike on Cuba (Gotrade)",
-     "url": "https://www.heygotrade.com/en/news/oil-price-cuba-strike-natural-gas-drop/",
-     "date": "2026-12-28"
-    },
-    {
-     "title": "Oil prices ease; natural gas plunges nearly 6% (Gulf News)",
-     "url": "https://gulfnews.com/business/energy/oil-prices-ease-natural-gas-plunges-nearly-6-1.500797810",
-     "date": "2026-12-28"
-    },
-    {
-     "title": "Why Are US Natural Gas Futures Down About 6% Today? (Kalkine)",
-     "url": "https://kalkine.com/news/commodities/why-are-us-natural-gas-futures-down-about-6-today",
-     "date": "2026-12-28"
-    },
-    {
-     "title": "Gold Price Rout Deepens as Fed Rate Hike Bets Mount (Discovery Alert)",
-     "url": "https://discoveryalert.com/news/gold-price-fed-rate-hike-december-2026-2/",
-     "date": "2026-12-28"
-    },
-    {
-     "title": "U.S. 10-year yield could log its first year-end above 5% since 2001 (CoinDesk)",
-     "url": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001",
+     "title": "Oil Prices Remain Steady Despite Renewed Hormuz Tanker Attacks",
+     "url": "https://www.marinelink.com/news/oil-prices-remain-steady-despite-renewed-545391?_fcb=1798568715",
      "date": "2026-12-29"
     },
     {
-     "title": "Stock Market Today, December 28, 2026: Cuba Strike and Chip Bill (Eurasia Business News)",
-     "url": "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-28-2026-cuba-strike-and-chip-bill-send-dow-and-nasdaq-lower/",
+     "title": "THE CLOSING BELL (AP 마감 기사, 브렌트 87.15달러)",
+     "url": "https://www.wptf.com/2026/12/29/the-closing-bellstocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/",
      "date": "2026-12-29"
     },
     {
-     "title": "[마감시황] 美 쿠바 공습에도 저가매수 유입…코스피 1.93% 상승 (뉴스핌)",
-     "url": "https://www.newspim.com/news/view/20261229000899",
+     "title": "Stock Market Today: December 29, 2026 (TheStreet Pro)",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-29#update-wp:43922",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Investment Daily — 29 December 2026",
+     "url": "https://intelligenceoriginal.com/2026/12/29/investment-daily-29-december-2026/",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "U.S. Stocks Slip as Yields Rise and AI Shares Face Pressure",
+     "url": "https://eurasiabusinessnews.com/2026/12/29/stock-market-today-december-29-2026-treasury-yields-rise-and-stocks-slip-as-the-santa-rally-stalls/",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Stock market today (Yahoo Finance)",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "US Gas Futures Crash 15% as Warm January Forecasts Hit Demand",
+     "url": "https://lapaasvoice.com/us-gas-futures-crash-15-as-warm-january-forecasts-hit-demand",
+     "date": "2026-12-29"
+    },
+    {
+     "title": "Gold Slips Below $3,600 as US 10-Year Yield Hits 5.10% on Hawkish Fed",
+     "url": "https://finscans.com/news/2026/12/29/gold-slips-below-3600-as-us-10-year-yield-hits-510-on",
      "date": "2026-12-29"
     }
    ]
@@ -393,40 +388,40 @@
    ]
   },
   "scan_us": {
-   "headline": "포착 0건은 판정 보류다 — 장중에 돌린 스캔이라 신호 부재로 볼 수 없다",
+   "headline": "종가 기준으로도 포착 0건 — 월간 반등이 개별 종목 신호로 번지지 못했다",
    "insights": [
     {
-     "title": "0건의 유력한 이유는 실행 시각이다",
-     "body": "스캔은 한국시간 29일 03시 09분, 뉴욕 오후 1시 무렵에 만들어졌다. 장이 끝나기 세 시간 전이라 당일 거래량이 다 쌓이지 않았고, 거래량 급증을 요구하는 조건은 충족되기 어렵다. 연휴 직후의 한산한 거래까지 겹쳤을 수 있다. 종가 기준으로 다시 돌린 결과가 나와야 판정할 수 있다.",
+     "title": "이번 0건은 장중 스캔이 아니라 마감 후 결과다",
+     "body": "직전 스캔은 장중 자료여서 판정을 보류했으나, 이번에는 뉴욕 마감 뒤 만들어졌다. 유니버스도 1,469종목으로 최근의 정상 범위에 들어 종목 누락의 영향은 작아 보인다. 따라서 조건을 충족한 종목이 없었다는 결과로 받아들일 수 있다. 다만 연말의 한산한 거래에서는 거래량 급증 조건이 채워지기 어렵다는 한계가 남는다.",
      "tags": [
       "데이터 품질",
-      "거래량"
+      "유니버스"
      ],
      "kind": "data"
     },
     {
-     "title": "유니버스도 평소보다 적다",
-     "body": "대상은 1,220종목으로 지난주의 1,365~1,497종목보다 적다. 빠진 종목에 신호가 있었을 가능성을 배제할 수 없다. 시각과 종목 수의 두 문제가 겹쳤으므로 오늘 자료로 섹터 쏠림이나 반복 등장을 논하지 않는다.",
+     "title": "섹터 강세와 종목 신호가 어긋난다",
+     "body": "사이버보안 ETF는 52주 고점권인데도 스캔에 걸린 종목이 없다. 이미 오른 종목이 더 오르는 단계여서 새로 조건을 채우는 종목이 드물 수 있으나, 이 자료만으로 이유를 확정할 수는 없다. 포착 종목이 없으므로 섹터 쏠림이나 복수조건·반복 등장은 논할 대상이 없다.",
      "tags": [
-      "유니버스",
-      "데이터 품질"
+      "사이버보안",
+      "섹터 쏠림"
      ],
      "kind": "data"
     },
     {
-     "title": "저변이 얇다는 흐름은 별개로 확인된다",
-     "body": "S&P 1500에서 2단계 종목은 한 달 새 줄고 4단계는 늘었다. 지난주 정상에 가까운 유니버스에서도 포착이 한 자릿수에 그쳤다. 주간·월간 지수 반등이 신고가 확산으로 이어지지 않았다는 뜻이며, 추세 전환이라면 포착 건수와 2단계 비중이 함께 늘어야 한다.",
+     "title": "전환을 말하려면 종목 저변부터 늘어야 한다",
+     "body": "S&P 1500의 2단계 종목 비중은 4주 전 40%에서 35%로 줄었다. 지수의 1개월 수익률은 플러스지만 3개월은 마이너스여서, 저변 축소와 함께 보면 추세 속 반등에 가깝다. 포착 건수와 2단계 비중이 함께 늘어나는 것이 전환의 확인 조건이다.",
      "tags": [
-      "S&P 1500",
-      "4단계"
+      "시장 폭",
+      "2단계"
      ],
      "kind": "data"
     }
    ],
    "watch": [
-    "28일 종가 기준으로 다시 생성된 스캔의 포착 건수",
-    "유니버스가 1,400종목대 이상으로 회복되는지",
-    "사이버보안 강세가 개별 종목의 신고가 신호로 나타나는지"
+    "연휴가 끝나고 거래량이 정상화된 1월 첫 주의 포착 건수",
+    "S&P 1500의 2단계 비중이 35%에서 반등하는지",
+    "사이버보안에서 개별 종목 신호가 나오는지"
    ],
    "sources": []
   },
@@ -612,5 +607,5 @@
    ]
   }
  },
- "generated_at": "2026-12-29T18:14:00+09:00"
+ "generated_at": "2026-12-30T06:37:30+09:00"
 }
