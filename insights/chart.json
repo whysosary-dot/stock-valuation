@@ -1,7 +1,7 @@
 {
  "tab": "chart",
- "date": "2026-12-30",
- "as_of": "한국 2026-12-30 · 미국 2026-12-29 종가 기준",
+ "date": "2026-12-31",
+ "as_of": "한국 2026-12-30 · 미국 2026-12-30 종가 기준",
  "sections": {
   "kr": {
    "headline": "코스피는 일·월·3개월 약세, 코스닥은 주·월 반등 — 반도체와 나머지가 갈렸다",
@@ -93,198 +93,177 @@
    ]
   },
   "us": {
-   "headline": "일간 약세·월간 소폭 반등·3개월 하락 — 지수는 4단계, 동일가중만 2단계다",
+   "headline": "금리 인상 경계에 지수는 일·주·월 모두 약세, 버티는 쪽은 사이버보안과 동일가중",
    "insights": [
     {
-     "title": "하락의 대부분은 대형 기술주 다섯 종목에서 나왔다",
-     "body": "알파벳·엔비디아·마이크론·브로드컴·메타가 S&P 500 하락분의 78%를 차지했다. 마이크론은 D램 가격 상승 둔화 전망에, 알파벳은 코드 유출 공개에 눌렸다. 7년물 국채 입찰 수요가 3월 이후 가장 약해 10년물 금리가 5%를 넘은 점도 고평가 기술주에 부담이었다. 다만 S&P 500 종목의 약 58%가 내려 다른 업종이 온전히 버틴 날도 아니다.",
+     "title": "약세 추세에 매파 의사록이 얹혔다",
+     "body": "12월 FOMC 의사록에서 거의 모든 참석자가 추가 인상이 적절할 것으로 봤고, 일부는 0.25%p보다 큰 인상에도 일리가 있다고 했다. S&P 500·나스닥100·러셀2000이 모두 50일선·30주선·10개월선 아래여서 세 축이 같은 방향인 하락 추세로 읽힌다. S&P 500은 12월 수익률이 마이너스로 돌아서 네 달 연속 하락을 앞뒀다. 전환 조건은 50일선 회복 뒤 30주선까지 되찾는 것이다. 다만 연말이라 거래가 얇아 하루 낙폭의 의미는 줄여 봐야 한다.",
      "tags": [
-      "대형기술주",
-      "금리"
-     ],
-     "kind": "news"
-    },
-    {
-     "title": "데드크로스는 새 악재보다 지난 석 달의 확인이다",
-     "body": "S&P 500의 50일 평균이 200일 평균 아래로 내려왔고, 이는 2025년 4월 이후 처음이다. 후행 신호이므로 추가 하락을 예고한다기보다 3개월 조정이 누적됐다는 뜻에 가깝다. 월간 플러스는 30주선 아래에서 나온 추세 속 반등이다. 30주선을 되찾고 종목 저변이 함께 넓어져야 전환으로 볼 수 있다.",
-     "tags": [
-      "추세",
-      "데드크로스"
+      "FOMC",
+      "지수 추세"
      ],
      "kind": "mixed"
     },
     {
-     "title": "동일가중의 우위는 강세 확산보다 쏠림 해소다",
-     "body": "동일가중은 30주선 위 2단계 3주째이고 3개월 수익률도 플러스여서 시총가중과 갈라졌다. 그러나 S&P 1500의 4단계 종목 비중은 4주 새 40%에서 48%로 늘었고 러셀2000도 4단계다. 3개월 상대강도 상위에 유틸리티·필수소비재·리츠가 있어 방어 성격도 짙다. 대형 기술주에서 나온 돈이 시장 전체로 고르게 퍼졌다고 보기는 어렵다.",
+     "title": "지수를 누르는 것은 대형 기술주, 동일가중은 30주선에 걸쳐 있다",
+     "body": "3개월로 보면 시총가중 S&P 500은 내리고 동일가중은 올라, 조정의 중심이 반도체 등 대형 기술주에 있다. 그러나 이날은 장중 S&P 500 종목의 약 88%가 내려 하락이 넓게 퍼졌다. 동일가중은 30주선과의 거리가 거의 0%이고 50일선은 이미 내줬다. 여기서 30주선마저 잃으면 '대형주만의 조정'이라는 해석은 약해진다.",
      "tags": [
       "동일가중",
-      "시장폭"
-     ],
-     "kind": "data"
-    },
-    {
-     "title": "사이버보안은 일·주·월·3개월이 모두 강한 추세다",
-     "body": "AI를 이용한 공격 우려가 보안 지출 기대로 이어졌고, 이달 초 미 당국의 양자내성암호 전환 권고가 이를 키웠다. 반도체가 빠지는 동안 기술 업종 안에서 자금이 옮겨 갈 곳이 된 셈이다. 다만 월가 평균 목표가로는 여력이 크지 않다는 지적과 하락에 거는 움직임이 함께 나온다. 한 달 상승폭이 큰 만큼 재료가 끊길 때의 되돌림도 살펴야 한다.",
-     "tags": [
-      "사이버보안",
-      "주도섹터"
+      "시장 폭"
      ],
      "kind": "mixed"
     },
     {
-     "title": "반등 초기 섹터와 엇갈린 단계 변화",
-     "body": "50일선은 회복했지만 30주선 아래인 섹터는 산업재와 ARKK다. 산업재는 3개월 낙폭을 거의 메웠으나 ARKK는 월간 강세에도 3개월 손실이 크고 주간이 꺾였다. 커뮤니케이션은 2단계로 올랐지만 알파벳 약세가 바로 시험대가 됐다. 금융은 3단계로 내려왔고 지역은행의 월·3개월 동반 약세가 같은 방향을 가리킨다.",
+     "title": "주도 섹터는 사이버보안, 재료는 구글 제미나이 코드 유출과 와이오밍 사태",
+     "body": "구글의 AI 모델 코드 유출과 와이오밍주의 사이버공격 비상사태 선포가 겹치며 보안주가 이틀째 올랐다. 12월 초 미국 정부 기관의 AI 위협 경고 때도 급등한 바 있어 일·주·월이 모두 위를 향하는 추세다. 소프트웨어 ETF가 하락장에서 오른 것도 보안주 강세와 방향이 같다. 다만 1개월 상승 폭이 커서 사건 뉴스가 잦아들 때 50일선과의 간격이 줄어드는 과정이 나올 수 있다.",
      "tags": [
-      "단계변화",
-      "산업재"
+      "사이버보안",
+      "소프트웨어"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "4단계 종목이 절반에 육박, 금리 민감 업종부터 약해졌다",
+     "body": "S&P 1500에서 와인스타인 4단계(하락) 비중이 4주 전 40%에서 49%로 늘고 2단계(상승)는 33%로 줄었다. 이번 주 유틸리티가 1→4단계, 금융과 바이오가 2→3단계로 밀렸고 주택건설과 지역은행도 한 달 낙폭이 크다. 10년물 금리가 한때 5.08%로 약 4주 만의 최고를 기록한 환경과 맞물린 움직임으로 해석되나, 업종별 개별 원인은 확인하지 못했다.",
+     "tags": [
+      "와인스타인",
+      "금리 민감"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "반등 초기 섹터는 산업재 하나뿐",
+     "body": "50일선 위이면서 30주선 아래인 섹터는 산업재만 남아 바닥 반등의 저변이 좁다. 주·월 추세가 살아 있는 곳은 필수소비재·방산·리츠처럼 경기 방어 성격이 많고, 반도체·한국·대만은 3개월 상대수익 최하위로 함께 묶여 있다. 방어주와 보안주만 버티는 구도에서는 지수 반등이 나와도 '추세 속 반등'으로 보는 편이 데이터에 맞다.",
+     "tags": [
+      "산업재",
+      "반도체",
+      "방어주"
      ],
      "kind": "data"
     }
    ],
    "watch": [
-    "30일(현지) 공개되는 연준 12월 의사록과 1월 인상 확률 변화",
-    "10년물 금리가 5% 위에 안착하는지",
-    "S&P 500의 30주선 회복과 동일가중의 2단계 유지",
-    "커뮤니케이션 2단계·금융 3단계가 주간 종가에서 확정되는지"
+    "S&P 500 동일가중의 30주선 지지 여부",
+    "1월 26~27일 FOMC와 인상 확률(현재 약 85%) 변화",
+    "산업재의 30주선 돌파, 반도체의 50일선 회복 여부",
+    "1월 1일 휴장 뒤 거래량이 정상화될 때의 방향"
    ],
    "sources": [
     {
-     "title": "Closing Bell: Nasdaq Drops 0.6% as Micron Slides and 7-Year Note Sale Draws Weak Demand (Avalon)",
-     "url": "https://avaloncapitalresearch.substack.com/p/closing-bell-dec-29-2026",
-     "date": "2026-12-29"
-    },
-    {
-     "title": "Stocks close lower on Wall Street as another pullback in big tech shares weighs on market (AP)",
-     "url": "https://www.post-gazette.com/business/economy/stock-markets-today-december-29-2026-V27NEM334B3E5T2WCBUPFT24R4/",
-     "date": "2026-12-29"
-    },
-    {
-     "title": "코스피, 1.16% 내린 5177.80으로 폐장 — D램 둔화 전망에 마이크론 하락 (경제일보)",
-     "url": "https://news.nate.com/view/20261230n22953",
+     "title": "Dow drops nearly 500 points as tech weakness drags market to a third losing day",
+     "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
      "date": "2026-12-30"
     },
     {
-     "title": "Stocks Fall as S&P 500 Shows a ‘Death Cross’ (The Boston Report)",
-     "url": "https://thebostonreport.com/2026/12/29/stock-market-december-29-2026-death-cross-micron",
-     "date": "2026-12-29"
+     "title": "Stock market today: Dow, S&P 500, Nasdaq fall as Fed minutes bolster chances of multiple 2027 rate hikes",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html",
+     "date": "2026-12-30"
     },
     {
-     "title": "Why Is the Stock Market Down? Nasdaq Dips as Chips Fall 1.9% (Gotrade)",
-     "url": "https://www.heygotrade.com/en/news/why-is-the-stock-market-down-chip-stocks-treasury-yields/",
-     "date": "2026-12-29"
+     "title": "US stocks slide for third straight day as Wall Street rounds out final days of trading in 2026",
+     "url": "https://www.local10.com/business/2026/12/30/us-stocks-slide-for-third-straight-day-ahead-of-the-release-of-fed-minutes/",
+     "date": "2026-12-30"
     },
     {
-     "title": "CrowdStrike stock rises as AI cyberattacks boost demand, despite valuation risks (Invezz)",
-     "url": "https://invezz.com/news/2026/12/29/crowdstrike-stock-rises-as-ai-cyberattacks-boost-demand-despite-valuation-risks/",
-     "date": "2026-12-29"
+     "title": "Wall Street looks for clues on next rate hike",
+     "url": "https://www.cnbc.com/2026/12/30/briefing-room-fed-reserve-minutes-rates.html",
+     "date": "2026-12-30"
     },
     {
-     "title": "[특징주] 지니언스, 美 PQC 전환 권고·보안주 급등 (와이드경제)",
-     "url": "https://www.widedaily.com/news/articleView.html?idxno=305598",
-     "date": "2026-12"
+     "title": "Okta stock rises 8.1% to a 52-week high as cybersecurity shares rally",
+     "url": "https://unusualwhales.com/news/okta-stock-52-week-high-cybersecurity-rally-2026-12-30",
+     "date": "2026-12-30"
     }
    ]
   },
   "macro": {
-   "headline": "달러·금리는 일·월 강세, 금·원유·코인은 월·3개월 약세 — 긴축이 축이다",
+   "headline": "달러·금리는 일·주·월 상승 추세, 원자재는 하락 추세 — 긴축형 위험회피",
    "insights": [
     {
-     "title": "축은 지정학이 아니라 금리다",
-     "body": "7년물 입찰 부진과 추가 인상 기대가 금리와 달러를 함께 밀어 올렸다. 연방기금 선물이 반영한 1월 0.25%p 인상 확률은 30일 오전 85%였다. 쿠바 공습과 호르무즈 긴장에도 안전자산 수요는 금이 아닌 달러로 향했다. 10년물은 월간으로 오르지만 3개월로는 아직 낮아, 재상승이 추세인지는 직전 고점 돌파로 가려진다.",
+     "title": "달러와 금리가 같이 오르는 긴축 조합",
+     "body": "연준이 12월에 기준금리를 4.00~4.25%로 올렸고, 의사록에서도 내년 추가 인상 의견이 다수였다. 달러는 유로 대비 22개월 만의 최고 수준이고 달러 인덱스와 10년물·30년물 금리 모두 50일선·30주선·10개월선 위에 있다. 다만 10년물 금리는 3개월 전보다는 낮아, 최근 한 달의 상승이 이전 고점을 넘는지가 추세 연장의 기준이 된다.",
      "tags": [
+      "달러",
       "금리",
-      "달러"
+      "연준"
      ],
      "kind": "mixed"
     },
     {
-     "title": "브렌트와 천연가스 카드의 낙폭은 월물 교체로 부풀려졌다",
-     "body": "보도된 브렌트 결제가 하락은 0.87%로 카드의 3.7%보다 훨씬 작고, 천연가스도 만기를 맞은 1월물의 하락은 1.6%였다. 두 상품 모두 다음 월물이 더 낮게 거래돼 기준 월물이 바뀌며 차이가 더해진 것으로 보인다. 같은 날 천연가스 ETF인 UNG가 소폭 오른 점도 이를 뒷받침한다. 하루 수치보다 월간 하락 방향만 신뢰하는 편이 안전하다.",
+     "title": "유가 하락은 재고 증가, 브렌트 낙폭에는 월물 교체가 섞였다",
+     "body": "미국석유협회(API) 집계에서 원유 재고가 크게 늘며 유가가 밀렸다. 일·주·월이 모두 아래인 하락 추세다. 브렌트가 WTI보다 훨씬 크게 내린 데는 2월물이 이날 만기를 맞고 가격이 더 낮은 3월물로 기준이 바뀐 영향이 섞인 것으로 보인다. 실제 하락 강도는 WTI 쪽이 더 가깝게 보여준다.",
      "tags": [
-      "데이터 함정",
+      "WTI",
+      "브렌트유",
+      "월물 교체"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "천연가스 급락 표시는 상당 부분 착시, 약세 자체는 진짜",
+     "body": "1월물이 29일 만기되고 값이 더 낮은 2월물이 기준이 되면서 연속 차트에 급락이 찍힌 것으로 보인다. 2월물은 30일 오전 오히려 소폭 반등했다. 다만 28일에는 온화한 1월 예보로 난방 수요 기대가 꺾이며 2월물도 약 11% 내렸다. 한 달 하락의 원인은 날씨이고, 예보가 추워지는지가 전환 조건이다.",
+     "tags": [
       "천연가스",
-      "원유"
-     ],
-     "kind": "mixed"
-    },
-    {
-     "title": "유가는 공급 위험에도 오르지 못했다",
-     "body": "유조선 피격과 이란의 협상 거부에도 한산한 연말 거래와 차익 실현, 재고 증가 부담이 더 컸다. 월간·3개월이 모두 하락이므로 장중 반등은 추세 속 되돌림에 그쳤다. 천연가스는 1월 초까지 온화하다는 예보와 사상 최대 수준의 생산이 원인이며 급락은 월요일에 집중됐다. 날씨 재료인 만큼 예보가 바뀌면 방향도 빨리 바뀔 수 있다.",
-     "tags": [
-      "원유",
       "날씨"
      ],
-     "kind": "news"
+     "kind": "mixed"
     },
     {
-     "title": "조합은 경기 둔화 쪽이지만 공포는 아니다",
-     "body": "달러 강세와 구리·금 동반 약세는 성장 기대와 유동성이 함께 줄 때 나오는 조합이다. 하이일드는 월간 보합으로 신용 불안은 드러나지 않았고, VIX는 한 달 새 크게 낮아졌다. 위험선호 회복이라기보다 긴축에 민감한 자산만 골라 파는 국면으로 읽힌다. 비트코인의 월·3개월 약세도 같은 맥락이며, 알루미늄 급락은 원인 미확인이다.",
+     "title": "금·은은 금리에 눌리고 구리는 하락 추세 속 반등",
+     "body": "높은 금리와 강한 달러가 이자 없는 금의 부담으로 지목되며 금은 세 축 모두 약세다. 구리는 이날 올랐지만 3개월로는 크게 내려 추세 속 반등에 해당하며, 당일 상승 원인은 미확인이다. 달러 강세, 금·구리 동반 약세, 비트코인 급락의 조합은 안전자산 선호보다 유동성 축소에 가까운 위험회피로 읽힌다.",
      "tags": [
-      "위험선호",
-      "구리"
-     ],
-     "kind": "data"
-    },
-    {
-     "title": "원화는 달러 강세 속 예외이나 하루는 밀렸다",
-     "body": "30일 원/달러는 외국인 주식 매도와 연준 의사록 경계로 2.7원 오른 1,333.0원에 마쳤다. 그래도 월간·3개월은 하락이고 올해 종가 범위(1,314.4~1,555.8원)의 저점에 가깝다. 엔·유로가 달러에 약한 것과 반대 방향이다. 원화 강세에도 외국인이 반도체를 팔고 있어, 최근 매도는 환율보다 업황과 규제 때문일 가능성이 크다.",
-     "tags": [
-      "원달러",
-      "외국인"
+      "금",
+      "구리",
+      "위험선호"
      ],
      "kind": "mixed"
+    },
+    {
+     "title": "VIX와 신용은 아직 차분, 원/달러는 달러 강세를 덜 따라간다",
+     "body": "VIX는 하루 올랐지만 한 달 전보다 크게 낮고 하이일드 채권의 한 달 낙폭도 작아, 공포성 매도 단계로 보기는 어렵다. 원/달러는 달러 인덱스가 52주 고점인데도 30주선 아래에 머물렀고, 이날 50일선 위로 올라섰다. 원화가 상대적으로 버틴 이유는 확인하지 못했다. 30주선까지 넘으면 달러 강세가 원화로 번지는 신호가 된다.",
+     "tags": [
+      "VIX",
+      "하이일드",
+      "원/달러"
+     ],
+     "kind": "data"
     }
    ],
    "watch": [
-    "연준 12월 의사록의 추가 인상 논의 수위",
-    "달러지수가 52주 고점을 넘어서는지",
-    "미국 주간 원유 재고와 호르무즈 선박 피격 추이",
-    "월물 교체가 끝난 뒤 브렌트·천연가스의 추세 위치"
+    "10년물 금리의 5.08% 상향 돌파 여부",
+    "원/달러의 30주선 돌파 여부",
+    "새 근월물 기준 브렌트유·천연가스의 며칠간 흐름",
+    "VIX 상승에 하이일드 약세가 동반되는지"
    ],
    "sources": [
     {
-     "title": "원·달러 환율, 1333원 마감…美 추가 긴축 우려에 상승 (직썰)",
-     "url": "https://www.ziksir.com/news/articleView.html?idxno=159100",
+     "title": "Dollar holds gains after Fed meeting minutes",
+     "url": "https://wtvbam.com/2026/12/30/dollar-gains-before-fed-meeting-minutes/",
      "date": "2026-12-30"
     },
     {
-     "title": "Oil Prices Fall as Geopolitical Risks Rise Ahead of EIA Data (fxbrokertrust)",
-     "url": "https://www.fxbrokertrust.com/insights/oil-prices-fall-as-geopolitical-risks-rise-ahead-of-eia-data",
+     "title": "Fed Minutes: Almost All Officials See More Rate Hikes Ahead, a Couple Open to Bigger Moves",
+     "url": "https://political.org/2026/12/30/fed-minutes-almost-all-officials-see-more-rate-hikes-ahead-a-couple-open-to-bigger-moves/",
      "date": "2026-12-30"
     },
     {
-     "title": "Crude Oil Prices Fall as Futures Curve Flattens on Inventory Build (CMB News)",
-     "url": "https://commodity-board.com/crude-oil-prices-fall-as-futures-curve-flattens-on-inventory-build",
+     "title": "Brent and WTI fall after large US crude stock build",
+     "url": "https://invezz.com/news/2026/12/30/oil-price-today-brent-wti-fall-api-crude-stock-build/",
      "date": "2026-12-30"
     },
     {
-     "title": "Why oil prices are rising despite forecasts of cheaper crude in 2027 (Invezz)",
-     "url": "https://invezz.com/news/2026/12/29/oil-price-today-brent-wti-hormuz-attacks-eia-preview/",
+     "title": "Natural Gas News: Traders Eyeing Price Reversal as Short-Covering Lifts Futures",
+     "url": "https://www.fxempire.com/forecasts/article/natural-gas-news-traders-eyeing-price-reversal-as-short-covering-lifts-futures-1656397",
+     "date": "2026-12-30"
+    },
+    {
+     "title": "US Natural Gas Futures For January Fall 13 Percent",
+     "url": "https://dailycaller.com/2026/12/29/us-natural-gas-futures-henry-hub-january-weather-storage/",
      "date": "2026-12-29"
     },
     {
-     "title": "US natgas prices lower on mild weather outlook (Business Recorder)",
-     "url": "https://www.brecorder.com/news/40455903/us-natgas-prices-lower-on-mild-weather-outlook",
-     "date": "2026-12-30"
-    },
-    {
-     "title": "Closing Bell: Nasdaq Drops 0.6% as Micron Slides and 7-Year Note Sale Draws Weak Demand (Avalon)",
-     "url": "https://avaloncapitalresearch.substack.com/p/closing-bell-dec-29-2026",
-     "date": "2026-12-29"
-    },
-    {
-     "title": "Daily Gold Trading Report - Tuesday, December 29, 2026 (Investorideas)",
-     "url": "https://www.investorideas.com/news/2026/mining/12293-daily-gold-trading-report-tuesday-december-29-2026.asp",
-     "date": "2026-12-29"
-    },
-    {
-     "title": "US Natgas Futures Sink to Near Eight-Week Low (EnergyNow)",
-     "url": "https://energynow.com/2026/12/us-natgas-futures-sink-to-near-eight-week-low-on-bearish-weather-forecasts/",
-     "date": "2026-12-28"
-    },
-    {
-     "title": "[오늘의 원화] 달러-원 1,330.5원 출발 (토큰포스트)",
-     "url": "https://www.tokenpost.kr/news/insights/462126",
+     "title": "Gold Slips to $3,549 as Dollar Hits 106.90 Ahead of Fed Minutes",
+     "url": "https://finscans.com/news/2026/12/30/gold-slips-to-3549-as-dollar-hits-10690-ahead-of-fed-minutes",
      "date": "2026-12-30"
     }
    ]
@@ -378,45 +357,71 @@
    ]
   },
   "scan_us": {
-   "headline": "포착 0건 — 지수의 월간 반등이 개별 종목의 새 신호로 이어지지 않았다",
+   "headline": "포착 5건 전부 보안·데이터보호 관련 소프트웨어 — 약세장 속 한 테마 쏠림",
    "insights": [
     {
-     "title": "0건은 저변 축소와 방향이 같다",
-     "body": "S&P 1500의 2단계 종목 비중은 4주 전 40%에서 35%로 줄고 4단계는 48%로 늘었다. 지수가 한 달간 소폭 올랐어도 새로 돌파하는 종목은 줄어드는 상황이다. 일간 약세·월간 반등·3개월 하락이라는 지수 구도와 함께 보면 추세 전환보다 추세 속 반등에 가깝다.",
+     "title": "개별 실적이 아니라 테마 수급",
+     "body": "포착 종목이 모두 정보기술이고 5개 중 4개가 시스템 소프트웨어다. 구글 AI 모델 코드 유출과 와이오밍주 사이버공격이라는 공통 재료로 함께 움직여 섹터 수급 성격이 뚜렷하다. 같은 날 지수는 하락했고 다른 섹터에서는 한 건도 잡히지 않아, 시장 전반의 돌파가 아니라 좁은 쏠림이다.",
      "tags": [
-      "시장폭",
-      "추세"
-     ],
-     "kind": "data"
-    },
-    {
-     "title": "같은 날 한국 36건과의 대비",
-     "body": "한국은 업종 순환매로 30주선 돌파와 거래량 급증이 몰렸고, 미국은 하락이 대형 기술주에 집중되면서도 다른 업종의 돌파가 없었다. 미국 S&P 500 종목도 절반 넘게 내려 순환매의 증거가 약하다. 한국은 큰 낙폭 뒤 바닥 반등 구간, 미국은 고점 부근의 조정 구간이라는 위치 차이도 작용했을 수 있다.",
-     "tags": [
-      "한미비교"
+      "사이버보안",
+      "섹터 수급"
      ],
      "kind": "mixed"
     },
     {
-     "title": "데이터 품질: 유니버스는 정상, 0건은 보수적으로 해석한다",
-     "body": "유니버스 1,469종목은 S&P 1500과 비슷해 대량 누락의 흔적은 없다. 다만 사이버보안 ETF가 52주 고점에 있는데 신고가 종목이 한 건도 잡히지 않은 점은 눈에 띈다. 거래량 조건이 연말의 얇은 거래에서 채워지지 않았을 수 있으나 이 자료만으로 확정할 수 없다. 포착 종목이 없어 섹터 쏠림과 반복 등장은 판단하지 않는다.",
+     "title": "Okta: 뉴스 재료에 앞서 실적 추세가 있었다",
+     "body": "포착 종목 중 시총이 가장 큰 Okta는 12월 초 시장 예상을 웃돈 분기 실적 뒤 이미 52주 고점을 새로 썼고, 이번 보안주 랠리로 이를 다시 넘었다. 다만 장중 8% 안팎까지 올랐다가 상승분 일부를 반납하고 마감했다. 종가가 직전 고점 244.99달러 위를 지키는지가 돌파 유지의 기준이다.",
      "tags": [
-      "데이터품질",
-      "사이버보안"
+      "Okta",
+      "52주 신고가"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "Gen Digital은 사상 최고, 복수 조건은 AvePoint뿐",
+     "body": "Gen Digital은 1989년 시만텍 상장 이후 최고가를 기록했고, 보안주 동반 상승 외의 개별 사유는 확인하지 못했다. 신고가와 RS 선두 조건을 함께 채운 종목은 AvePoint 하나이며 거래량도 평소의 2배를 넘었다. 다만 AvePoint만의 급등 사유는 원인 미확인이다. 나머지 네 종목은 거래량 증가가 1.3~1.5배에 그쳐, 연말 얇은 거래 속 돌파라는 점을 감안해야 한다.",
+     "tags": [
+      "Gen Digital",
+      "AvePoint",
+      "거래량"
+     ],
+     "kind": "mixed"
+    },
+    {
+     "title": "포착 수가 적은 것 자체가 신호",
+     "body": "유니버스 1,468개에서 5건만 잡혔고 30주선·200일선 돌파는 없다. S&P 1500 기준으로 결손이 크지 않아 데이터 누락보다 새로 돌아서는 종목이 드문 장세로 해석된다. 하락 단계 종목이 늘어난 흐름과도 맞는다. 보안 외 섹터에서 30주선 돌파가 다시 나와야 저변 확대로 볼 수 있다.",
+     "tags": [
+      "시장 폭",
+      "데이터 품질"
      ],
      "kind": "data"
     }
    ],
    "watch": [
-    "거래가 정상화되는 1월 첫 주의 포착 건수",
-    "S&P 1500 2단계 비중이 35%에서 돌아서는지",
-    "사이버보안·에너지에서 개별 종목 신호가 나오는지"
+    "연초 거래 정상화 뒤 보안주가 신고가를 종가로 지키는지",
+    "보안 외 섹터에서 30주선 돌파가 다시 나오는지",
+    "구글 코드 유출·와이오밍 사태의 후속 발표"
    ],
    "sources": [
     {
-     "title": "Stocks close lower on Wall Street as another pullback in big tech shares weighs on market (AP)",
-     "url": "https://www.post-gazette.com/business/economy/stock-markets-today-december-29-2026-V27NEM334B3E5T2WCBUPFT24R4/",
-     "date": "2026-12-29"
+     "title": "Stocks making the biggest moves Wednesday: SpaceX, Okta, United Airlines, Snap & more",
+     "url": "https://www.cnbc.com/2026/12/30/stocks-moving-the-most-today-live-updates.html",
+     "date": "2026-12-30"
+    },
+    {
+     "title": "Okta adds 7% amid cybersecurity rally, sets 52-week high",
+     "url": "https://seekingalpha.com/news/4687587-okta-adds-7-percent-amid-cybersecurity-rally-sets-52-week-high?feed_item_type=news",
+     "date": "2026-12-30"
+    },
+    {
+     "title": "Okta Stock Hits 52-Week High With $5 Billion Backlog Despite Slower Growth Outlook",
+     "url": "https://www.ebc.com/forex/okta-stock-52-week-high-revenue-outlook",
+     "date": "2026-12"
+    },
+    {
+     "title": "Commvault climbs 6% amid cybersecurity stocks' advance after Google AI-code breach",
+     "url": "https://seekingalpha.com/news/4687696-commvault-climbs-6-percent-amid-cybersecurity-stocks-advance-after-google-ai-code-breach?feed_item_type=news",
+     "date": "2026-12-30"
     }
    ]
   },
@@ -589,5 +594,5 @@
    ]
   }
  },
- "generated_at": "2026-12-30T19:38:02+09:00"
+ "generated_at": "2026-12-31T06:37:07+09:00"
 }
